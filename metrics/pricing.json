@@ -1,0 +1,15 @@
+{
+  "source": "Anthropic first-party API price list, claude-api skill reference cached 2026-11-03",
+  "unit": "USD per million tokens",
+  "assumptions": [
+    "Cache writes are priced at 2x the input price (1-hour cache TTL used by Claude Code sessions); the reference does not list them.",
+    "Haiku 5.5 cache reads are not listed: 0.1x the input price is assumed.",
+    "The figures are API-equivalent costs; a subscription is not billed per token."
+  ],
+  "models": {
+    "claude-opus-5-5":   { "input": 4.00, "output": 20.00, "cacheWrite": 8.00,  "cacheRead": 0.20 },
+    "claude-fable-5-2":  { "input": 8.00, "output": 40.00, "cacheWrite": 16.00, "cacheRead": 0.20 },
+    "claude-sonnet-5-5": { "input": 2.00, "output": 10.00, "cacheWrite": 4.00,  "cacheRead": 0.10 },
+    "claude-haiku-5-5":  { "input": 0.10, "output": 0.50,  "cacheWrite": 0.20,  "cacheRead": 0.01 }
+  }
+}

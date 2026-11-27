@@ -1,0 +1,42 @@
+/*
+ * Headless harness: opens a project file with the original ProjectLibre engine, recalculates
+ * its schedule and writes the results as neutral JSON (the golden master of phase 2).
+ */
+plugins {
+    application
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation(project(":legacy:engine"))
+    testImplementation(platform("org.junit:junit-bom:5.13.4"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+// Fixed time zone and locale: the golden master must not depend on the machine that produced it
+val engineJvmArgs = listOf(
+    "-Djava.awt.headless=true",
+    "-Duser.timezone=UTC",
+    "-Duser.language=en",
+    "-Duser.country=US",
+)
+
+application {
+    mainClass = "migration.legacy.harness.Harness"
+    applicationDefaultJvmArgs = engineJvmArgs
+}
+
+tasks.test {
+    useJUnitPlatform()
+    jvmArgs(engineJvmArgs)
+    systemProperty("projectlibre.samples",
+        rootDir.resolve("legacy/projectlibre/projectlibre_build/resources/samples").absolutePath)
+}
+
+tasks.named<JavaExec>("run") {
+    workingDir = rootDir
+}
