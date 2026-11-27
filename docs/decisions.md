@@ -91,3 +91,19 @@ Décision du responsable, qui précise l'énoncé (« déterministe d'abord, IA 
   - une migration ne coûte rien ;
   - aucun code n'est envoyé à un service externe ;
   - le rapport de métriques mesure la part du résultat due à l'IA quand elle est activée.
+
+### Ce que promet chaque mode (précision du 2026-11-27)
+
+« Sans IA » est le **mode par défaut, pas la promesse** (décision du responsable) :
+
+| Mode | Promesse |
+|---|---|
+| Sans IA (par défaut) | Analyse complète. Inventaire des règles avec leur emplacement et leur degré d'enchevêtrement. Caractérisation. Extraction de tout ce qui suit un motif connu. Génération par gabarits. Vérification. **Et une liste précise et chiffrée de ce qui reste à traiter à la main** |
+| Avec IA (`ai.enabled: true`) | Conversion complète, sans intervention manuelle, avec preuve d'équivalence. C'est la définition de « terminé » de l'énoncé, et le mode de la démonstration sur ProjectLibre |
+
+Pourquoi :
+- le déterministe ne traite que les motifs prévus ;
+- démêler la logique mêlée à l'interface, découper les services et décrire les règles en termes métier demande du jugement ;
+- l'énoncé réserve précisément ce jugement à l'IA.
+
+La part réellement atteignable sans IA est mesurée sur le corpus dès la phase 1 : classement des méthodes en interface pure, délégation propre ou logique mêlée. Ce chiffre est publié dans les métriques et dans l'étude de cas.

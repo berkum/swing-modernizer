@@ -10,7 +10,9 @@ Il produit :
 5. un rapport d'équivalence ;
 6. un rapport de métriques : temps, jetons, coût, part déterministe et part IA.
 
-L'outil est générique : ce qui est propre à une application passe par sa configuration. Il est **déterministe** : il convertit une application sans appeler aucune IA. Une assistance par un modèle peut être activée par application (`ai.enabled: true`) pour améliorer descriptions, noms et cas difficiles, toujours dans la limite d'une estimation approuvée. Il ne convertit pas Swing vers un autre framework d'interface : il **sort la logique d'affaires dans des services indépendants**.
+L'outil est générique : ce qui est propre à une application passe par sa configuration. Il fonctionne en deux modes :
+- **Sans IA, par défaut** : analyse, inventaire, caractérisation, extraction de tout ce qui suit un motif connu, génération par gabarits et vérification. Le résultat est reproductible et gratuit, et le code ne quitte pas la machine. Ce que l'analyse statique ne sait pas trancher est listé précisément, à traiter à la main.
+- **Avec IA** (`ai.enabled: true`, par application) : conversion complète avec preuve d'équivalence. Un modèle démêle les cas enchevêtrés, nomme les services et décrit les règles, toujours dans la limite d'une estimation de jetons approuvée. Il ne convertit pas Swing vers un autre framework d'interface : il **sort la logique d'affaires dans des services indépendants**.
 
 ## État d'avancement
 
