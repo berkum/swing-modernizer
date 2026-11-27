@@ -15,6 +15,7 @@
 | Squelette du CLI | ✅ | `modernize` : 6 étapes, plus `estimate`, `approve`, `metrics` ; idempotent ; 70 tests ; couverture 96,2 % lignes / 93,5 % branches |
 | Journalisation des métriques | ✅ | `runs/<application>/metrics.jsonl`, rapport `modernize metrics` ; métriques de développement dans `scripts/dev-metrics` |
 | Estimation des jetons avant toute étape IA | ✅ | exigence ajoutée par le responsable, [decisions.md](decisions.md) D8 |
+| Fonctionnement sans IA | ✅ | décision du responsable, [decisions.md](decisions.md) D11 : l'IA est désactivée par défaut, aucune étape n'en dépend |
 
 L'outil tourne déjà sur les deux applications **sans modification de son code** : seule la configuration diffère.
 
@@ -95,9 +96,11 @@ L'outil tourne déjà sur les deux applications **sans modification de son code*
 
 Le fichier de configuration `%USERPROFILE%\unicentaopos.properties` n'a pas été créé, car le dialogue de premier lancement n'a pas reçu de réponse.
 
-## Estimation de l'étape de cartographie (phase 0, heuristique non calibrée)
+## Estimation de l'assistance IA (option, phase 0, heuristique non calibrée)
 
-Produite par `modernize estimate` (Opus 5.5, sans cache, donc borne haute) :
+Par défaut, l'outil est déterministe et l'estimation vaut **0 jeton** pour les deux applications (décision D11).
+
+Si l'on activait l'IA (`ai.enabled: true`), `modernize estimate` prévoirait pour la seule cartographie les chiffres ci-dessous (Opus 5.5, sans cache, donc borne haute). Ils ont été mesurés avant la décision D11 :
 
 | Application | Appels | Jetons d'entrée | Jetons de sortie | Coût estimé |
 |---|---:|---:|---:|---:|

@@ -1,37 +1,38 @@
 {
   "application" : "projectlibre",
-  "analyzeFingerprint" : "2575e3205be23a3e92c0bedb046c7a99748dc9bf58a34b31ff8874096ac0a71f",
+  "aiEnabled" : false,
+  "analyzeFingerprint" : "c598bad8405520d0ea5f9d566213f8655fa85197728fe48096b51ad3da6dc889",
   "model" : "claude-opus-5-5",
-  "method" : "heuristic: source bytes / ai.bytesPerToken + 500 instruction tokens per call; output = input x ai.outputTokensPerInput (not calibrated yet)",
-  "createdAt" : "2026-11-27T18:01:46.395933300Z",
+  "method" : "AI disabled (ai.enabled: false): every step runs deterministically",
+  "createdAt" : "2026-11-27T20:35:30.145196700Z",
   "steps" : [ {
     "step" : "map",
     "estimable" : true,
-    "basis" : "one call per source file of the application: 1180 files, 9116448 bytes",
-    "calls" : 1180,
-    "inputTokens" : 3194700,
-    "outputTokens" : 798675,
-    "costUsd" : 28.7523
+    "basis" : "deterministic only: no call to a model",
+    "calls" : 0,
+    "inputTokens" : 0,
+    "outputTokens" : 0,
+    "costUsd" : 0.0
   }, {
     "step" : "characterize",
-    "estimable" : false,
-    "basis" : "depends on the outputs of 'map': estimable once it has run",
+    "estimable" : true,
+    "basis" : "deterministic only: no call to a model",
     "calls" : 0,
     "inputTokens" : 0,
     "outputTokens" : 0,
     "costUsd" : 0.0
   }, {
     "step" : "extract",
-    "estimable" : false,
-    "basis" : "depends on the outputs of 'characterize': estimable once it has run",
+    "estimable" : true,
+    "basis" : "deterministic only: no call to a model",
     "calls" : 0,
     "inputTokens" : 0,
     "outputTokens" : 0,
     "costUsd" : 0.0
   }, {
     "step" : "generate",
-    "estimable" : false,
-    "basis" : "depends on the outputs of 'extract': estimable once it has run",
+    "estimable" : true,
+    "basis" : "deterministic only: no call to a model",
     "calls" : 0,
     "inputTokens" : 0,
     "outputTokens" : 0,

@@ -10,7 +10,7 @@ Il produit :
 5. un rapport d'équivalence ;
 6. un rapport de métriques : temps, jetons, coût, part déterministe et part IA.
 
-L'outil est générique : ce qui est propre à une application passe par sa configuration. Il ne convertit pas Swing vers un autre framework d'interface : il **sort la logique d'affaires dans des services indépendants**.
+L'outil est générique : ce qui est propre à une application passe par sa configuration. Il est **déterministe** : il convertit une application sans appeler aucune IA. Une assistance par un modèle peut être activée par application (`ai.enabled: true`) pour améliorer descriptions, noms et cas difficiles, toujours dans la limite d'une estimation approuvée. Il ne convertit pas Swing vers un autre framework d'interface : il **sort la logique d'affaires dans des services indépendants**.
 
 ## État d'avancement
 
@@ -31,15 +31,17 @@ Prérequis : JDK 21. Le wrapper Gradle télécharge Gradle.
 ./gradlew check                      # outil + tests (couverture minimale : 95 % lignes, 90 % branches)
 ./gradlew :tool:installDist          # → tool/build/install/modernize/bin/modernize
 
-modernize analyze  corpus/projectlibre.modernize.yaml   # 1. analyse (déterministe)
-modernize estimate corpus/projectlibre.modernize.yaml   # jetons et coût prévus des étapes IA ; rien n'est dépensé
-modernize approve  corpus/projectlibre.modernize.yaml   # plafond : l'estimé + 20 %, ou --max-tokens / --max-usd
-modernize map      corpus/projectlibre.modernize.yaml   # 2. cartographie (IA, dans la limite approuvée)
+modernize analyze  corpus/projectlibre.modernize.yaml   # 1. analyse
+modernize map      corpus/projectlibre.modernize.yaml   # 2. cartographie
 modernize metrics  corpus/projectlibre.modernize.yaml   # 7. rapport de métriques
+
+# Seulement pour une application qui active l'IA (ai.enabled: true) :
+modernize estimate corpus/projectlibre.modernize.yaml   # jetons et coût prévus ; rien n'est dépensé
+modernize approve  corpus/projectlibre.modernize.yaml   # plafond : l'estimé + 20 %, ou --max-tokens / --max-usd
 ```
 
 - **Idempotence** : chaque étape écrit ses sorties et un manifeste dans `runs/<application>/<NN-étape>/`. Elle n'est pas rejouée si ses entrées n'ont pas changé.
-- **Garde-fou** : aucune étape qui appelle un modèle ne démarre sans estimation approuvée, et elle s'arrête une fois le plafond atteint. Les identifiants de l'API Anthropic viennent de l'environnement (`ANTHROPIC_API_KEY`).
+- **IA en option** : avec `ai.enabled: true`, une étape assistée ne démarre pas sans estimation approuvée, et elle s'arrête une fois le plafond atteint. Les identifiants de l'API Anthropic viennent de l'environnement (`ANTHROPIC_API_KEY`).
 
 ## Configuration d'une application
 
@@ -51,7 +53,8 @@ classpath: [projectlibre/projectlibre_contrib/lib/**/*.jar]
 license:                               # recopiée dans tout ce qui est généré
   spdx: CPAL-1.0
   attribution: "ProjectLibre, open source project management software. ..."
-ai:                                    # facultatif
+ai:                                    # facultatif ; sans ce bloc, aucune IA n'est appelée
+  enabled: false
   model: claude-opus-5-5
   bytesPerToken: 3.5
   outputTokensPerInput: 0.25

@@ -46,16 +46,16 @@ JavaParser avec son *symbol solver* était l'alternative. Il est plus léger, ma
 
 OpenRewrite 8.90.4 pour les transformations déterministes de l'étape 4. Ses recettes sont testables, composables et rejouables, et il préserve la mise en forme du code. L'IA n'intervient que sur les cas que les recettes ne savent pas traiter.
 
-## D7 — IA : API Anthropic, SDK Java officiel (2026-11-27)
+## D7 — IA : API Anthropic, SDK Java officiel, en option (2026-11-27)
 
-- Choix du responsable : SDK `com.anthropic:anthropic-java` 3.8.0, modèle par défaut `claude-opus-5-5`, modifiable par application.
+- L'IA est **une option désactivée par défaut** (voir D11). Quand une application l'active, l'outil passe par le SDK `com.anthropic:anthropic-java` 3.8.0 (choix du responsable), avec le modèle `claude-opus-5-5` par défaut, modifiable par application.
 - L'API rend l'usage exact de chaque appel, ce que demande le rapport de métriques.
 - Tous les appels passent par `MeteredAiGateway`, qui enregistre jetons et coût, et refuse l'appel suivant une fois le budget approuvé atteint.
 - Les identifiants viennent de l'environnement (`ANTHROPIC_API_KEY` ou un profil `ant auth login`).
 
-## D8 — Aucune étape IA sans estimation approuvée (2026-11-27)
+## D8 — Aucun appel IA sans estimation approuvée (2026-11-27)
 
-Exigence du responsable : un estimé du nombre de jetons est fourni avant toute migration.
+Exigence du responsable : un estimé du nombre de jetons est fourni avant toute migration. Avec l'IA désactivée, l'estimé vaut zéro et aucune approbation n'est demandée. Ce qui suit s'applique aux applications qui activent l'IA.
 - `modernize estimate` chiffre les étapes IA à partir de l'analyse, sans appeler de modèle, et écrit `estimate.json`.
 - `modernize approve` fixe un plafond de jetons et de dollars : l'estimé plus une marge configurable (20 % par défaut), ou les limites données.
 - Une étape IA refuse de démarrer :
@@ -78,3 +78,16 @@ Exigence du responsable : un estimé du nombre de jetons est fourni avant toute 
 - **ProjectLibre 1.9.8** : sous-module git épinglé, `corpus/projectlibre`.
 - **uniCenta oPOS 5.0** (choix du responsable comme cas secondaire) : archive source officielle, vérifiée par SHA-256 et extraite sans modification dans `corpus/unicenta-opos`. Le projet n'a pas de dépôt git public. L'archive n'est pas versionnée ici ; la fiche de cadrage donne la procédure et les sommes de contrôle.
 - Les sources du corpus ne sont jamais modifiées. Ce qu'une application demande en plus pour compiler (JDK, dépendance absente des dépôts Maven) est apporté à côté, dans `tools/`, et documenté.
+
+## D11 — Déterministe par défaut, IA en option (2026-11-27)
+
+Décision du responsable, qui précise l'énoncé (« déterministe d'abord, IA ensuite ») : **l'outil convertit une application sans appeler aucune IA**.
+- Chaque étape produit ses sorties complètes par analyse statique, recettes de refactoring et gabarits.
+- Ce que l'analyse statique ne sait pas trancher est signalé explicitement dans les sorties, par exemple une logique trop enchevêtrée pour être extraite automatiquement. Ce n'est ni deviné, ni laissé de côté en silence.
+- `ai.enabled: true` dans la configuration d'une application active l'assistance d'un modèle sur les étapes 2 à 5 (cartographie, caractérisation, extraction, génération), dans la limite d'une estimation approuvée (D8).
+- Le modèle améliore alors ce que l'analyse statique a produit : descriptions des règles, noms, cas de test supplémentaires, cas enchevêtrés. Il n'est jamais nécessaire au fonctionnement d'une étape.
+- Conséquences :
+  - les résultats sont reproductibles à l'identique ;
+  - une migration ne coûte rien ;
+  - aucun code n'est envoyé à un service externe ;
+  - le rapport de métriques mesure la part du résultat due à l'IA quand elle est activée.

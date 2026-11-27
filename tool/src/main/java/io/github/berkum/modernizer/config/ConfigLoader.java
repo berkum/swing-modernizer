@@ -37,7 +37,8 @@ public final class ConfigLoader {
 
     record FileLicense(String spdx, String attribution) {}
 
-    record FileAi(String model, Double bytesPerToken, Double outputTokensPerInput, Double approvalMargin) {}
+    record FileAi(Boolean enabled, String model, Double bytesPerToken, Double outputTokensPerInput,
+                  Double approvalMargin) {}
 
     private ConfigLoader() {}
 
@@ -88,7 +89,7 @@ public final class ConfigLoader {
     }
 
     private static Ai ai(Path file, FileAi raw) {
-        FileAi ai = raw == null ? new FileAi(null, null, null, null) : raw;
+        FileAi ai = raw == null ? new FileAi(null, null, null, null, null) : raw;
         double bytesPerToken = positive(file, "bytesPerToken", ai.bytesPerToken(), DEFAULT_BYTES_PER_TOKEN);
         double outputRatio = positive(file, "outputTokensPerInput", ai.outputTokensPerInput(),
             DEFAULT_OUTPUT_TOKENS_PER_INPUT);
@@ -96,7 +97,8 @@ public final class ConfigLoader {
         if (margin < 0) {
             throw usage(MSG_POSITIVE, file, "approvalMargin");
         }
-        return new Ai(ai.model() == null ? DEFAULT_MODEL : ai.model(), bytesPerToken, outputRatio, margin);
+        return new Ai(Boolean.TRUE.equals(ai.enabled()), ai.model() == null ? DEFAULT_MODEL : ai.model(),
+            bytesPerToken, outputRatio, margin);
     }
 
     private static double positive(Path file, String field, Double value, double defaultValue) {

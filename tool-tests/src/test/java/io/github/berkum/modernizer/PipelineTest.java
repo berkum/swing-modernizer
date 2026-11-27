@@ -133,7 +133,8 @@ class PipelineTest {
     }
 
     @Test
-    void estimate_sizesTheMappingFromTheInventory_andMarksTheLaterStepsNotYetEstimable() {
+    void withAiEnabled_estimate_sizesTheMappingFromTheInventory_andMarksTheLaterStepsNotYetEstimable() {
+        app.writeConfig(FixtureApp.aiEnabledConfig());
         cli.run("analyze", app.config());
 
         Cli.Result result = cli.run("estimate", app.config());
@@ -151,7 +152,7 @@ class PipelineTest {
         assertThat(map.outputTokens()).isEqualTo((long) Math.ceil(
             expectedInput * io.github.berkum.modernizer.config.ConfigLoader.DEFAULT_OUTPUT_TOKENS_PER_INPUT));
         assertThat(estimate.steps()).extracting(StepEstimate::step)
-            .containsExactly(java.util.Arrays.stream(Step.aiSteps()).map(Step::id).toArray(String[]::new));
+            .containsExactly(java.util.Arrays.stream(Step.aiAssistableSteps()).map(Step::id).toArray(String[]::new));
         assertThat(estimate.steps().subList(1, estimate.steps().size())).allSatisfy(step -> {
             assertThat(step.estimable()).isFalse();
             assertThat(step.totalTokens()).isZero();
@@ -169,7 +170,8 @@ class PipelineTest {
     }
 
     @Test
-    void aiStepWithoutApproval_isRefusedBeforeDoingAnything() {
+    void withAiEnabled_assistedStepWithoutApproval_isRefusedBeforeDoingAnything() {
+        app.writeConfig(FixtureApp.aiEnabledConfig());
         cli.run("analyze", app.config());
         cli.run("estimate", app.config());
 
@@ -183,6 +185,7 @@ class PipelineTest {
 
     @Test
     void approve_allowsTheEstimatePlusTheMargin_orTheLimitsGiven() {
+        app.writeConfig(FixtureApp.aiEnabledConfig());
         cli.run("analyze", app.config());
         cli.run("estimate", app.config());
         Estimate estimate = Json.read(workspace.resolve("estimate.json"), Estimate.class);
@@ -205,7 +208,8 @@ class PipelineTest {
     }
 
     @Test
-    void approvedAiStepThatIsNotWrittenYet_reportsItAndRecordsIt() {
+    void withAiEnabled_approvedStepThatIsNotWrittenYet_reportsItAndRecordsIt() {
+        app.writeConfig(FixtureApp.aiEnabledConfig());
         cli.run("analyze", app.config());
         cli.run("estimate", app.config());
         cli.run("approve", app.config());
@@ -242,6 +246,7 @@ class PipelineTest {
 
     @Test
     void sourcesChangedAfterTheApproval_voidIt() {
+        app.writeConfig(FixtureApp.aiEnabledConfig());
         cli.run("analyze", app.config());
         cli.run("estimate", app.config());
         cli.run("approve", app.config());
@@ -269,6 +274,7 @@ class PipelineTest {
 
     @Test
     void metrics_reportsEachCommandWithItsEstimate_asJsonAndMarkdown() throws Exception {
+        app.writeConfig(FixtureApp.aiEnabledConfig());
         cli.run("analyze", app.config());
         cli.run("analyze", app.config());
         cli.run("estimate", app.config());
@@ -289,5 +295,47 @@ class PipelineTest {
             .containsExactly("analyze", "estimate", "approve", "map");
         String outcomes = events().stream().map(MetricEvent::outcome).collect(Collectors.joining(","));
         assertThat(outcomes).isEqualTo("succeeded,skipped,succeeded,succeeded,not-implemented");
+    }
+
+    @Test
+    void byDefault_estimateIsZero_becauseEveryStepIsDeterministic() {
+        cli.run("analyze", app.config());
+
+        Cli.Result result = cli.run("estimate", app.config());
+
+        assertThat(result.exitCode()).isEqualTo(ExitCode.SUCCESS);
+        Estimate estimate = Json.read(workspace.resolve("estimate.json"), Estimate.class);
+        assertThat(estimate.aiEnabled()).isFalse();
+        assertThat(estimate.method()).isEqualTo(Estimator.METHOD_AI_DISABLED);
+        assertThat(estimate.totalTokens()).isZero();
+        assertThat(estimate.totalCostUsd()).isZero();
+        assertThat(estimate.steps()).extracting(StepEstimate::step)
+            .containsExactly(java.util.Arrays.stream(Step.aiAssistableSteps()).map(Step::id).toArray(String[]::new));
+        assertThat(result.out()).contains("No approval is needed");
+    }
+
+    @Test
+    void byDefault_approveIsPointless_andSaysSo() {
+        cli.run("analyze", app.config());
+        cli.run("estimate", app.config());
+
+        Cli.Result result = cli.run("approve", app.config());
+
+        assertThat(result.exitCode()).isEqualTo(ExitCode.USAGE);
+        assertThat(result.err()).contains("AI is disabled").contains("nothing to approve");
+        assertThat(Files.exists(workspace.resolve("approval.json"))).isFalse();
+    }
+
+    @Test
+    void byDefault_assistableStepRunsWithoutEstimateNorApproval() {
+        cli.run("analyze", app.config());
+
+        Cli.Result result = cli.run("map", app.config());
+
+        assertThat(result.exitCode()).isEqualTo(ExitCode.NOT_IMPLEMENTED);
+        assertThat(events().getLast()).satisfies(event -> {
+            assertThat(event.outcome()).isEqualTo(MetricEvent.NOT_IMPLEMENTED);
+            assertThat(event.approval()).isNull();
+        });
     }
 }

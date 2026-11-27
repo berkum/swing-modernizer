@@ -16,8 +16,8 @@ import java.time.Instant;
 import java.util.Map;
 import java.util.concurrent.Callable;
 
-/** Sizes the AI steps before any of them runs. Calls no model. */
-@Command(name = "estimate", description = "Estimate the tokens and cost of the AI steps, before running them")
+/** Sizes the optional AI assistance before any step runs. Calls no model. */
+@Command(name = "estimate", description = "Estimate the tokens and cost of the AI assistance (zero when AI is disabled)")
 public final class EstimateCommand extends CommonOptions implements Callable<Integer> {
 
     static final String ROW = "%-14s %10s %14s %14s %12s  %s";
@@ -45,6 +45,8 @@ public final class EstimateCommand extends CommonOptions implements Callable<Int
         out.println(String.format("Total of the estimable steps: %d tokens, %.2f USD (without cache)",
             estimate.totalTokens(), estimate.totalCostUsd()));
         out.println("Method: " + estimate.method());
-        out.println("Nothing has been spent. Run 'modernize approve' to allow the AI steps within this estimate.");
+        out.println(estimate.aiEnabled()
+            ? "Nothing has been spent. Run 'modernize approve' to allow the AI assistance within this estimate."
+            : "No approval is needed: no step will call a model.");
     }
 }

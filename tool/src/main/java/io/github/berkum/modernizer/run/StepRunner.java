@@ -23,7 +23,8 @@ import java.util.function.Function;
 
 /**
  * Runs a step the same way every time: it checks the step's inputs, skips it when it is up to date,
- * requires an approved estimate before an AI step, writes the manifest and appends the metrics.
+ * requires an approved estimate before a step the model will assist (AI enabled), writes the
+ * manifest and appends the metrics.
  */
 public final class StepRunner {
 
@@ -59,10 +60,11 @@ public final class StepRunner {
             out.println(String.format(MSG_UP_TO_DATE, step.id()));
             return;
         }
-        Budget budget = step.usesAi() ? approvedBudget(step, start) : null;
+        boolean assisted = step.aiAssistable() && workspace.config().ai().enabled();
+        Budget budget = assisted ? approvedBudget(step, start) : null;
         StepCounters counters = new StepCounters();
-        StepContext context = new StepContext(step, workspace.config(), workspace, counters,
-            () -> new MeteredAiGateway(gatewayFactory.apply(workspace.config()), budget, counters, pricing));
+        StepContext context = new StepContext(step, workspace.config(), workspace, counters, !assisted ? null
+            : () -> new MeteredAiGateway(gatewayFactory.apply(workspace.config()), budget, counters, pricing));
         try {
             List<String> outputs = action.run(context);
             finish(step, fingerprint, StepManifest.Status.SUCCEEDED, start, outputs, counters, budget);

@@ -48,10 +48,31 @@ class StepRunnerTest {
     };
 
     @BeforeEach
-    void analyzedAndEstimated() {
-        workspace = new Workspace(ConfigLoader.load(FixtureApp.create(tmp).config()), tmp.resolve("runs"));
+    void analyzedAndEstimatedWithAiEnabled() {
+        FixtureApp app = FixtureApp.create(tmp);
+        app.writeConfig(FixtureApp.aiEnabledConfig());
+        workspace = new Workspace(ConfigLoader.load(app.config()), tmp.resolve("runs"));
         runner().run(Step.ANALYZE, new AnalyzeStep(), false);
         Json.write(workspace.estimateFile(), new Estimator(Pricing.load()).estimate(workspace));
+    }
+
+    @Test
+    void withAiDisabled_anAssistableStepRunsWithoutApproval_andHasNoModelToCall() {
+        FixtureApp app = FixtureApp.create(tmp.resolve("deterministic"));
+        workspace = new Workspace(ConfigLoader.load(app.config()), tmp.resolve("deterministic-runs"));
+        runner().run(Step.ANALYZE, new AnalyzeStep(), false);
+        java.util.List<Boolean> modelAvailable = new java.util.ArrayList<>();
+
+        runner().run(Step.MAP, context -> {
+            modelAvailable.add(context.ai().isPresent());
+            return List.of();
+        }, false);
+
+        assertThat(modelAvailable).containsExactly(false);
+        assertThat(workspace.manifest(Step.MAP).orElseThrow().status()).isEqualTo(StepManifest.Status.SUCCEEDED);
+        assertThat(events().getLast().approval()).isNull();
+        assertThat(events().getLast().ai()).isEqualTo(AiTotals.NONE);
+        assertThat(calls).hasValue(0);
     }
 
     private StepRunner runner() {
@@ -67,7 +88,7 @@ class StepRunnerTest {
     private static StepAction askingTheModel(int n) {
         return context -> {
             for (int i = 0; i < n; i++) {
-                context.ai().get().complete(REQUEST);
+                context.ai().orElseThrow().complete(REQUEST);
             }
             return List.of();
         };

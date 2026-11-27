@@ -23,6 +23,8 @@ public final class ApprovalGate {
     static final String MSG_NO_ESTIMATE = "No estimate for '%s': run 'modernize estimate' first";
     static final String MSG_OUTDATED_ESTIMATE =
         "The estimate of '%s' is based on an earlier analysis: run 'modernize estimate' again";
+    static final String MSG_AI_DISABLED =
+        "AI is disabled for '%s' (ai.enabled: false): the steps run deterministically, there is nothing to approve";
     static final String MSG_NOTHING_TO_APPROVE = "The estimate of '%s' has no estimable step yet";
     static final String MSG_NO_APPROVAL =
         "Step '%s' calls the model and no estimate has been approved: run 'modernize estimate', then 'modernize approve'";
@@ -44,6 +46,9 @@ public final class ApprovalGate {
         Estimate estimate = Json.read(workspace.estimateFile(), Estimate.class);
         if (!estimate.analyzeFingerprint().equals(currentAnalysis(workspace))) {
             throw refusal(MSG_OUTDATED_ESTIMATE, name);
+        }
+        if (!estimate.aiEnabled()) {
+            throw new ModernizerException(ExitCode.USAGE, String.format(MSG_AI_DISABLED, name));
         }
         if (estimate.estimableSteps().isEmpty()) {
             throw refusal(MSG_NOTHING_TO_APPROVE, name);

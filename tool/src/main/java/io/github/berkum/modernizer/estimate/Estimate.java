@@ -3,9 +3,10 @@ package io.github.berkum.modernizer.estimate;
 import java.util.List;
 
 /**
- * The tokens and cost the AI steps are expected to consume, computed before any of them runs.
+ * The tokens and cost the AI assistance is expected to consume, computed before any step runs.
  *
  * @param application        name of the application
+ * @param aiEnabled          false when the configuration leaves the AI off: nothing is planned
  * @param analyzeFingerprint input fingerprint of the analysis the estimate is based on
  * @param model              model the figures are priced for
  * @param method             how the token counts were obtained
@@ -14,6 +15,7 @@ import java.util.List;
  */
 public record Estimate(
     String application,
+    boolean aiEnabled,
     String analyzeFingerprint,
     String model,
     String method,

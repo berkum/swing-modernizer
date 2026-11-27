@@ -20,7 +20,7 @@ class ConfigLoaderTest {
     Path tmp;
 
     @Test
-    void validConfiguration_resolvesThePathsAgainstItsDirectory_andTakesTheAiDefaults() {
+    void validConfiguration_resolvesThePathsAgainstItsDirectory_andLeavesTheAiOff() {
         FixtureApp app = FixtureApp.create(tmp);
 
         ProjectConfig config = ConfigLoader.load(app.config());
@@ -32,7 +32,7 @@ class ConfigLoaderTest {
         assertThat(config.excludes()).containsExactly(FixtureApp.EXCLUDE);
         assertThat(config.classpath()).isEmpty();
         assertThat(config.license()).isEqualTo(new ProjectConfig.License(FixtureApp.LICENSE, FixtureApp.ATTRIBUTION));
-        assertThat(config.ai()).isEqualTo(new ProjectConfig.Ai(ConfigLoader.DEFAULT_MODEL,
+        assertThat(config.ai()).isEqualTo(new ProjectConfig.Ai(false, ConfigLoader.DEFAULT_MODEL,
             ConfigLoader.DEFAULT_BYTES_PER_TOKEN, ConfigLoader.DEFAULT_OUTPUT_TOKENS_PER_INPUT,
             ConfigLoader.DEFAULT_APPROVAL_MARGIN));
     }
@@ -43,6 +43,7 @@ class ConfigLoaderTest {
         app.writeConfig(FixtureApp.defaultConfig() + """
             classpath: ["lib/*.jar"]
             ai:
+              enabled: true
               model: claude-sonnet-5-5
               bytesPerToken: 4.0
               outputTokensPerInput: 0.5
@@ -52,7 +53,7 @@ class ConfigLoaderTest {
         ProjectConfig config = ConfigLoader.load(app.config());
 
         assertThat(config.classpath()).containsExactly("lib/*.jar");
-        assertThat(config.ai()).isEqualTo(new ProjectConfig.Ai("claude-sonnet-5-5", 4.0, 0.5, 0.0));
+        assertThat(config.ai()).isEqualTo(new ProjectConfig.Ai(true, "claude-sonnet-5-5", 4.0, 0.5, 0.0));
     }
 
     @Test

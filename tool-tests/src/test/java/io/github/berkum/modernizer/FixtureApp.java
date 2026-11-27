@@ -84,6 +84,11 @@ public final class FixtureApp {
             """.formatted(NAME, String.join(", ", ROOTS), EXCLUDE, LICENSE, ATTRIBUTION);
     }
 
+    /** The same application with the optional AI assistance turned on. */
+    public static String aiEnabledConfig() {
+        return defaultConfig() + "ai:\n  enabled: true\n";
+    }
+
     public Path dir() {
         return dir;
     }

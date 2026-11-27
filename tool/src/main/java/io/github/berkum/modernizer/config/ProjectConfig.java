@@ -14,7 +14,7 @@ import java.util.List;
  *                    application's own code (vendored libraries, tests)
  * @param classpath   JAR files or directories the sources compile against (globs allowed)
  * @param license     licence of the application, carried into everything generated from it
- * @param ai          the model used by the AI steps and the assumptions of the estimates
+ * @param ai          the optional AI assistance: off unless the configuration turns it on
  */
 public record ProjectConfig(
     String name,
@@ -32,13 +32,19 @@ public record ProjectConfig(
     public record License(String spdx, String attribution) {}
 
     /**
-     * @param model                  identifier of the model called by the AI steps
+     * The tool is deterministic: every step produces its complete outputs without a model. When
+     * enabled, the model only improves what the steps can do with judgement (descriptions, names,
+     * tangled cases), within an approved estimate.
+     *
+     * @param enabled                false by default: no call to any model is possible
+     * @param model                  identifier of the model called when enabled
      * @param bytesPerToken          bytes of source code per input token, used until the
      *                               estimate is calibrated with the token-counting API
      * @param outputTokensPerInput   output tokens expected per input token
      * @param approvalMargin         the approved budget is the estimate times (1 + this margin)
      */
-    public record Ai(String model, double bytesPerToken, double outputTokensPerInput, double approvalMargin) {}
+    public record Ai(boolean enabled, String model, double bytesPerToken, double outputTokensPerInput,
+                     double approvalMargin) {}
 
     /** The configuration without absolute paths: the same on every machine, so fit for fingerprints. */
     public record Portable(String name, List<String> sourceRoots, List<String> excludes, List<String> classpath,

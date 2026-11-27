@@ -16,7 +16,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Sizes the AI steps from the analysis, without calling the model.
+ * Sizes the AI assistance from the analysis, without calling the model. With AI disabled (the
+ * default), every step is deterministic and the estimate is zero.
  * <p>Phase 0 sizing: the mapping step reads every source file of the application once, in one call
  * per file; its input is the source size divided by {@code ai.bytesPerToken}, plus fixed
  * instructions per call, and its output a ratio of the input. The later steps depend on the map
@@ -31,6 +32,8 @@ public final class Estimator {
         "heuristic: source bytes / ai.bytesPerToken + " + INSTRUCTION_TOKENS_PER_CALL
             + " instruction tokens per call; output = input x ai.outputTokensPerInput (not calibrated yet)";
 
+    public static final String METHOD_AI_DISABLED = "AI disabled (ai.enabled: false): every step runs deterministically";
+    static final String BASIS_AI_DISABLED = "deterministic only: no call to a model";
     static final String MSG_ANALYZE_FIRST = "No successful analysis of '%s': run 'modernize analyze' first";
     static final String BASIS_MAP = "one call per source file of the application: %d files, %d bytes";
     static final String BASIS_LATER = "depends on the outputs of '%s': estimable once it has run";
@@ -50,12 +53,18 @@ public final class Estimator {
         SourceInventory inventory = Json.read(
             workspace.stepDirectory(Step.ANALYZE).resolve(AnalyzeStep.INVENTORY_FILE), SourceInventory.class);
 
+        boolean enabled = config.ai().enabled();
         List<StepEstimate> steps = new ArrayList<>();
-        for (Step step : Step.aiSteps()) {
-            steps.add(step == Step.MAP ? mapping(config, inventory) : notYetEstimable(step));
+        for (Step step : Step.aiAssistableSteps()) {
+            steps.add(!enabled ? deterministicOnly(step)
+                : step == Step.MAP ? mapping(config, inventory) : notYetEstimable(step));
         }
-        return new Estimate(config.name(), analysis.inputFingerprint(), config.ai().model(), METHOD,
-            Instant.now().toString(), steps);
+        return new Estimate(config.name(), enabled, analysis.inputFingerprint(), config.ai().model(),
+            enabled ? METHOD : METHOD_AI_DISABLED, Instant.now().toString(), steps);
+    }
+
+    private static StepEstimate deterministicOnly(Step step) {
+        return new StepEstimate(step.id(), true, BASIS_AI_DISABLED, 0, 0, 0, 0);
     }
 
     private StepEstimate mapping(ProjectConfig config, SourceInventory inventory) {
