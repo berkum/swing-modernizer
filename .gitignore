@@ -8,3 +8,5 @@ __pycache__/
 /corpus/unicenta-opos/
 # Facts of the analysis: large and regenerated identically by `modernize analyze`
 /runs/*/01-analyze/facts.json
+# Execution data, logs and compiled drivers of the characterization
+/runs/*/03-characterize/work/

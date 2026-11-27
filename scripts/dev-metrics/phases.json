@@ -26,6 +26,18 @@
       "title": "Analyse (Spoon) et cartographie déterministe des règles",
       "start": "2026-11-27T20:53:23Z",
       "end": "2026-11-27T21:39:39Z"
+    },
+    {
+      "id": "phase-2",
+      "title": "Caractérisation : cas générés, exécution isolée du code d'origine, scénarios, couverture JaCoCo",
+      "start": "2026-11-27T21:54:36Z",
+      "end": "2026-11-27T22:19:10Z"
+    },
+    {
+      "id": "phase-3",
+      "title": "Extraction et génération : back-end Spring Boot et front-end React",
+      "start": "2026-11-27T22:19:10Z",
+      "end": null
     }
   ]
 }

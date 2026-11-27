@@ -1,0 +1,5579 @@
+{
+  "application" : "unicenta-opos",
+  "summary" : {
+    "rules" : 602,
+    "rulesWithCases" : 124,
+    "cases" : 351,
+    "referenceCases" : 329,
+    "unstableCases" : 22,
+    "unrunnableCases" : 0,
+    "scenarioRuns" : 0,
+    "referenceScenarioRuns" : 0,
+    "rulesCovered" : 123,
+    "priorityRules" : 208,
+    "priorityRulesCovered" : 38
+  },
+  "domains" : [ {
+    "name" : "sales",
+    "priority" : true,
+    "rules" : 142,
+    "covered" : 27
+  }, {
+    "name" : "payment",
+    "priority" : true,
+    "rules" : 29,
+    "covered" : 11
+  }, {
+    "name" : "inventory",
+    "priority" : true,
+    "rules" : 23,
+    "covered" : 0
+  }, {
+    "name" : "customers",
+    "priority" : true,
+    "rules" : 14,
+    "covered" : 0
+  }, {
+    "name" : "data-access",
+    "priority" : false,
+    "rules" : 163,
+    "covered" : 21
+  }, {
+    "name" : "devices",
+    "priority" : false,
+    "rules" : 76,
+    "covered" : 16
+  }, {
+    "name" : "other",
+    "priority" : false,
+    "rules" : 155,
+    "covered" : 48
+  } ],
+  "scenarios" : [ ],
+  "rules" : [ {
+    "id" : "sales-0001",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0002",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0003",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0004",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0005",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0006",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0007",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0008",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0009",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0010",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0011",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0012",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0013",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0014",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0015",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0016",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0017",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0018",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0019",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0020",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0021",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0022",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0023",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0024",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0025",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0026",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0027",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0028",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0029",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0030",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0031",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0032",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0033",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0034",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0035",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0036",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0037",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0038",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0039",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0040",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0041",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0042",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0043",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0044",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0045",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0046",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0047",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0048",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0049",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0050",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0051",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0052",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0053",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0054",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0055",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0056",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0057",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0058",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0059",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0060",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0061",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0062",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0063",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0064",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0065",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0066",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0067",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0068",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0069",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0070",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0071",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0072",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0073",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 1,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0074",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0075",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0076",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0077",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0078",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0079",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0080",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0081",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0082",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0083",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0084",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0085",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0086",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0087",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0088",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0089",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0090",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0091",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0092",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0093",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0094",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0095",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0096",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0097",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0098",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0099",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0100",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0101",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0102",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0103",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0104",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0105",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0106",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0107",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0108",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0109",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0110",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0111",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0112",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0113",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 1,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0114",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 6,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0115",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0116",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0117",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0118",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0119",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0120",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0121",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0122",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0123",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0124",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0125",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0126",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0127",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0128",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0129",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0130",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0131",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0132",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0133",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0134",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0135",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0136",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0137",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0138",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0139",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0140",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "sales-0141",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "sales-0142",
+    "domain" : "sales",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0001",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0002",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0003",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0004",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0005",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "payment-0006",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 2,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "payment-0007",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "payment-0008",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "payment-0009",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "payment-0010",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "payment-0011",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 2,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "payment-0012",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 1,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0013",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0014",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0015",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0016",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0017",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0018",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0019",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "payment-0020",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0021",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0022",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0023",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0024",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0025",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0026",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "payment-0027",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "payment-0028",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "payment-0029",
+    "domain" : "payment",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0001",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0002",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0003",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0004",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0005",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0006",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0007",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0008",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0009",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0010",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0011",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0012",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0013",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0014",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0015",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0016",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0017",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0018",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0019",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0020",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0021",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0022",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "inventory-0023",
+    "domain" : "inventory",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "customers-0001",
+    "domain" : "customers",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "customers-0002",
+    "domain" : "customers",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "customers-0003",
+    "domain" : "customers",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "customers-0004",
+    "domain" : "customers",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "customers-0005",
+    "domain" : "customers",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "customers-0006",
+    "domain" : "customers",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "customers-0007",
+    "domain" : "customers",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "customers-0008",
+    "domain" : "customers",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "customers-0009",
+    "domain" : "customers",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "customers-0010",
+    "domain" : "customers",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "customers-0011",
+    "domain" : "customers",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "customers-0012",
+    "domain" : "customers",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "customers-0013",
+    "domain" : "customers",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "customers-0014",
+    "domain" : "customers",
+    "priority" : true,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0001",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0002",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0003",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0004",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0005",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0006",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0007",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0008",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0009",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0010",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0011",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0012",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0013",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0014",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0015",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0016",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0017",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0018",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0019",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0020",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0021",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0022",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0023",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0024",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0025",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0026",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0027",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0028",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0029",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0030",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0031",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0032",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0033",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 3,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0034",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0035",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 3,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0036",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0037",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0038",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0039",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0040",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0041",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0042",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0043",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0044",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0045",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0046",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0047",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0048",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0049",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0050",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0051",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0052",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 6,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0053",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 6,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0054",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0055",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0056",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0057",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0058",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0059",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0060",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0061",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0062",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0063",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0064",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0065",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0066",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0067",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0068",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0069",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0070",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0071",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0072",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0073",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0074",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0075",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0076",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0077",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0078",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0079",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0080",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0081",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0082",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0083",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0084",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0085",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0086",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0087",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0088",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0089",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0090",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0091",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0092",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0093",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0094",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0095",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0096",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0097",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0098",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0099",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0100",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0101",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0102",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0103",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0104",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0105",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0106",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0107",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0108",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0109",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0110",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0111",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0112",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0113",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0114",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0115",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0116",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0117",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0118",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0119",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0120",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0121",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0122",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0123",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0124",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0125",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0126",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0127",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0128",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0129",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0130",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0131",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0132",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0133",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0134",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0135",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0136",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 6,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0137",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 6,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0138",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0139",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0140",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "data-access-0141",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0142",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0143",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0144",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0145",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0146",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0147",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0148",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0149",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0150",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0151",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0152",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0153",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0154",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0155",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0156",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0157",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0158",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0159",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0160",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0161",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0162",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "data-access-0163",
+    "domain" : "data-access",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0001",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0002",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0003",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0004",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0005",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "devices-0006",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "devices-0007",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "devices-0008",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "devices-0009",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "devices-0010",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "devices-0011",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 2,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "devices-0012",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "devices-0013",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0014",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0015",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0016",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0017",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0018",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0019",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0020",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0021",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0022",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "devices-0023",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0024",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0025",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0026",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0027",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0028",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0029",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0030",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0031",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0032",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0033",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 2,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "devices-0034",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 2,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "devices-0035",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 2,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "devices-0036",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 2,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "devices-0037",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0038",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0039",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0040",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0041",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0042",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0043",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0044",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0045",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0046",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0047",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "devices-0048",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0049",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0050",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0051",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0052",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0053",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0054",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0055",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0056",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0057",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0058",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0059",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0060",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0061",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0062",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "devices-0063",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0064",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0065",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0066",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0067",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0068",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0069",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0070",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0071",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0072",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0073",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0074",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0075",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "devices-0076",
+    "domain" : "devices",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0001",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0002",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0003",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 3,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0004",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0005",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0006",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0007",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0008",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0009",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0010",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0011",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0012",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0013",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0014",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0015",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0016",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0017",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0018",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0019",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0020",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0021",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0022",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0023",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0024",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0025",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0026",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0027",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0028",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0029",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0030",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0031",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0032",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0033",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0034",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0035",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0036",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0037",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0038",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0039",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0040",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0041",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0042",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0043",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0044",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0045",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0046",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0047",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0048",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0049",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0050",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0051",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0052",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0053",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0054",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0055",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0056",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0057",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0058",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0059",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0060",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0061",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0062",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0063",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0064",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0065",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0066",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0067",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0068",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0069",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0070",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0071",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0072",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0073",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0074",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0075",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0076",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0077",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0078",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0079",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0080",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0081",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0082",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0083",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0084",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0085",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0086",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0087",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0088",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0089",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0090",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 6,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0091",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 6,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0092",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0093",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0094",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0095",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0096",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0097",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0098",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0099",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0100",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0101",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0102",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0103",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0104",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0105",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0106",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0107",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0108",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0109",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0110",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0111",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0112",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0113",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0114",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0115",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0116",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0117",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0118",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0119",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0120",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0121",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0122",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0123",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0124",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0125",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0126",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0127",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0128",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0129",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0130",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0131",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0132",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 3,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0133",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0134",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0135",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0136",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0137",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0138",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0139",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0140",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0141",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 1,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0142",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0143",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 5,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0144",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0145",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0146",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 3,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0147",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0148",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0149",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0150",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0151",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 4,
+    "executed" : [ "cases" ]
+  }, {
+    "id" : "other-0152",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0153",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0154",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  }, {
+    "id" : "other-0155",
+    "domain" : "other",
+    "priority" : false,
+    "cases" : 0,
+    "executed" : [ ]
+  } ],
+  "skipped" : [ {
+    "rule" : "sales-0001",
+    "method" : "com.unicenta.pos.sales.DataLogicReceipts#deleteSharedTicket(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0002",
+    "method" : "com.unicenta.pos.sales.DataLogicReceipts#getLockState(java.lang.String,java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0003",
+    "method" : "com.unicenta.pos.sales.DataLogicReceipts#getPickupId(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0004",
+    "method" : "com.unicenta.pos.sales.DataLogicReceipts#getServer(java.lang.String,java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0005",
+    "method" : "com.unicenta.pos.sales.DataLogicReceipts#getSharedTicket(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0006",
+    "method" : "com.unicenta.pos.sales.DataLogicReceipts#getSharedTicketPickupId(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0007",
+    "method" : "com.unicenta.pos.sales.DataLogicReceipts#getUserId(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0008",
+    "method" : "com.unicenta.pos.sales.DataLogicReceipts#insertRSharedTicket(java.lang.String,com.unicenta.pos.ticket.TicketInfo,int)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0009",
+    "method" : "com.unicenta.pos.sales.DataLogicReceipts#insertSharedTicket(java.lang.String,com.unicenta.pos.ticket.TicketInfo,int)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0010",
+    "method" : "com.unicenta.pos.sales.DataLogicReceipts#lockSharedTicket(java.lang.String,java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0011",
+    "method" : "com.unicenta.pos.sales.DataLogicReceipts#unlockSharedTicket(java.lang.String,java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0012",
+    "method" : "com.unicenta.pos.sales.DataLogicReceipts#updateRSharedTicket(java.lang.String,com.unicenta.pos.ticket.TicketInfo,int)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0013",
+    "method" : "com.unicenta.pos.sales.DataLogicReceipts#updateSharedTicket(java.lang.String,com.unicenta.pos.ticket.TicketInfo,int)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0014",
+    "method" : "com.unicenta.pos.sales.JMooringDetails#init(com.unicenta.data.loader.Session)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0015",
+    "method" : "com.unicenta.pos.sales.JMooringDetails#jTableSelectorMouseClicked(java.awt.event.MouseEvent)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0016",
+    "method" : "com.unicenta.pos.sales.JPanelButtons$ConfigurationHandler#startElement(java.lang.String,java.lang.String,java.lang.String,org.xml.sax.Attributes)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0017",
+    "method" : "com.unicenta.pos.sales.JPanelResetPickupId#activate()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0018",
+    "method" : "com.unicenta.pos.sales.JPanelResetPickupId#performReset()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0019",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#addTicketLine(com.unicenta.pos.ticket.ProductInfoExt,double,double)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0020",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#addTicketLine(com.unicenta.pos.ticket.TicketLineInfo)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0021",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#btnSplitActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0022",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#checkCustomer()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0023",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#checkStock()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0024",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#closeTicket(com.unicenta.pos.ticket.TicketInfo,java.lang.Object)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0025",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#countArticles()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0026",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#incProduct(com.unicenta.pos.ticket.ProductInfoExt)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0027",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#incProduct(double,com.unicenta.pos.ticket.ProductInfoExt)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0028",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#incProductByCodePrice(java.lang.String,double)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0029",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#includeTaxes(java.lang.String,double)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0030",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#jCheckStockActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0031",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#jCheckStockMouseClicked(java.awt.event.MouseEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0032",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#jEditAttributesActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0033",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#m_jEditLineActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0034",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#printPartialTotals()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0035",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#printTicket(java.lang.String,com.unicenta.pos.ticket.TicketInfo,java.lang.Object)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0036",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#refreshTicket()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0037",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#remoteOrderDisplay(java.lang.String,java.lang.Integer,boolean)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0038",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#remoteOrderId()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0039",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#removeTicketLine(int)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0040",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#setActiveTicket(com.unicenta.pos.ticket.TicketInfo,java.lang.Object)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0041",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#setSelectedIndex(int)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0042",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#stateTransition(char)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0043",
+    "method" : "com.unicenta.pos.sales.JPanelTicket#warrantyCheck(com.unicenta.pos.ticket.TicketInfo)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0044",
+    "method" : "com.unicenta.pos.sales.JPanelTicket$ScriptObject#evalScript(java.lang.String,com.unicenta.pos.sales.JPanelTicket$ScriptArg[])",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0045",
+    "method" : "com.unicenta.pos.sales.JPanelTicketSales$CatalogSelectionListener#valueChanged(javax.swing.event.ListSelectionEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0046",
+    "method" : "com.unicenta.pos.sales.JProductAttEdit#editAttributes(java.lang.String,java.lang.String)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0047",
+    "method" : "com.unicenta.pos.sales.JProductAttEdit#init(com.unicenta.data.loader.Session)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0048",
+    "method" : "com.unicenta.pos.sales.JProductAttEdit1#editAttributes(java.lang.String,java.lang.String)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0049",
+    "method" : "com.unicenta.pos.sales.JProductAttEdit1#init(com.unicenta.data.loader.Session)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0050",
+    "method" : "com.unicenta.pos.sales.JProductAttEdit2#editAttributes(java.lang.String,java.lang.String)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0051",
+    "method" : "com.unicenta.pos.sales.JProductAttEdit2#init(com.unicenta.data.loader.Session)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0052",
+    "method" : "com.unicenta.pos.sales.JProductLineEdit#m_jBtnPriceUpdateActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0053",
+    "method" : "com.unicenta.pos.sales.JProductLineEditTax#m_jBtnPriceUpdateActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0054",
+    "method" : "com.unicenta.pos.sales.JRefundLines#m_jbtnAddLineActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0055",
+    "method" : "com.unicenta.pos.sales.JRefundLines#m_jbtnAddOneActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0056",
+    "method" : "com.unicenta.pos.sales.JTicketLines$ColumnsHandler#startElement(java.lang.String,java.lang.String,java.lang.String,org.xml.sax.Attributes)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0057",
+    "method" : "com.unicenta.pos.sales.JTicketsBagTicket#m_jRefundActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0058",
+    "method" : "com.unicenta.pos.sales.JTicketsBagTicket#readTicket(int,int)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0059",
+    "method" : "com.unicenta.pos.sales.KitchenDisplay#addRecord(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0060",
+    "method" : "com.unicenta.pos.sales.SimpleReceipt#addSelectedLines(com.unicenta.pos.ticket.TicketLineInfo[])",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0061",
+    "method" : "com.unicenta.pos.sales.SimpleReceipt#printTotals()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0062",
+    "method" : "com.unicenta.pos.sales.SimpleReceipt#setTicket(com.unicenta.pos.ticket.TicketInfo,java.lang.Object)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0063",
+    "method" : "com.unicenta.pos.sales.TaxesLogic#calculateLineTaxes(double,com.unicenta.pos.sales.TaxesLogicElement)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "sales-0064",
+    "method" : "com.unicenta.pos.sales.TaxesLogic#getTaxInfo(java.lang.String,com.unicenta.pos.customers.CustomerInfoExt)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "sales-0065",
+    "method" : "com.unicenta.pos.sales.TaxesLogic#getTaxesApplied(com.unicenta.pos.ticket.TaxInfo)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "sales-0066",
+    "method" : "com.unicenta.pos.sales.TaxesLogic#searchTicketTax(java.util.List,java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "sales-0067",
+    "method" : "com.unicenta.pos.sales.TaxesLogic#sumTaxes(java.util.List)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "sales-0068",
+    "method" : "com.unicenta.pos.sales.TaxesLogic$1#compare(com.unicenta.pos.ticket.TaxInfo,com.unicenta.pos.ticket.TaxInfo)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "sales-0069",
+    "method" : "com.unicenta.pos.sales.restaurant.JTicketsBagRestaurant#printTicket(java.lang.String,com.unicenta.pos.ticket.TicketInfo,java.lang.String)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0070",
+    "method" : "com.unicenta.pos.sales.restaurant.JTicketsBagRestaurantMap#m_jbtnLayoutActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0071",
+    "method" : "com.unicenta.pos.sales.restaurant.JTicketsBagRestaurantMap#printState()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0072",
+    "method" : "com.unicenta.pos.sales.restaurant.JTicketsBagRestaurantMap$1#mouseDragged(java.awt.event.MouseEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0074",
+    "method" : "com.unicenta.pos.sales.restaurant.JTicketsBagRestaurantRes$DateChangeCalendarListener#propertyChange(java.beans.PropertyChangeEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0075",
+    "method" : "com.unicenta.pos.sales.restaurant.JTicketsBagRestaurantRes$DateChangeTimeListener#propertyChange(java.beans.PropertyChangeEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0076",
+    "method" : "com.unicenta.pos.sales.restaurant.JTicketsBagRestaurantRes$MyDateFilter#createValue()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "sales-0077",
+    "method" : "com.unicenta.pos.sales.restaurant.Place#setPeople(boolean)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0078",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#clearCustomerNameInTable(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0079",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#clearCustomerNameInTableById(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0080",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#clearGuestsInTable(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0081",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#clearGuestsTable(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0082",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#clearOccupied(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0083",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#clearOccupiedTable(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0084",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#clearTableMovedFlag(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0085",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#clearTicketIdInTable(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0086",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#clearTicketIdInTableById(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0087",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#clearWaiterNameInTable(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0088",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#clearWaiterNameInTableById(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0089",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#countTicketIdInTable(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0090",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#getCustomerNameInTable(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0091",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#getCustomerNameInTableById(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0092",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#getGuestsInTable(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0093",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#getOccupied(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0094",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#getTableDetails(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0095",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#getTableMovedFlag(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0096",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#getTableMovedName(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0097",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#getTicketIdInTable(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0098",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#getWaiterNameInTable(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0099",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#getWaiterNameInTableById(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0100",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#moveCustomer(java.lang.String,java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "sales-0101",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#setCustomerNameInTable(java.lang.String,java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0102",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#setCustomerNameInTableById(java.lang.String,java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0103",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#setCustomerNameInTableByTicketId(java.lang.String,java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0104",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#setGuestsInTable(java.lang.Integer,java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0105",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#setOccupied(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0106",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#setTableMovedFlag(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0107",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#setTicketIdInTable(java.lang.String,java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0108",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#setWaiterNameInTable(java.lang.String,java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0109",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#setWaiterNameInTableById(java.lang.String,java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0110",
+    "method" : "com.unicenta.pos.sales.restaurant.RestaurantDBUtils#updateGuestsInTable(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "sales-0111",
+    "method" : "com.unicenta.pos.sales.shared.JTicketsBagShared#saveCurrentTicket()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0112",
+    "method" : "com.unicenta.pos.sales.shared.JTicketsReprintList#printTicket(java.lang.String,com.unicenta.pos.ticket.TicketInfo,java.lang.Object)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "sales-0141",
+    "method" : "com.unicenta.pos.ticket.TicketTaxInfo#add(double)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "sales-0142",
+    "method" : "com.unicenta.pos.ticket.TicketTaxInfo#getTotal()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "payment-0001",
+    "method" : "com.unicenta.pos.payment.JPaymentDebt#printState()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "payment-0002",
+    "method" : "com.unicenta.pos.payment.JPaymentMagcard#executePayment()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "payment-0003",
+    "method" : "com.unicenta.pos.payment.JPaymentSelect#m_jTabPaymentStateChanged(javax.swing.event.ChangeEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "payment-0004",
+    "method" : "com.unicenta.pos.payment.JPaymentSelect#printState()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "payment-0013",
+    "method" : "com.unicenta.pos.payment.PaymentGatewayPaymentSense#execute(com.unicenta.pos.payment.PaymentInfoMagcard)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "payment-0014",
+    "method" : "com.unicenta.pos.payment.PaymentInfoCash#getChange()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "payment-0015",
+    "method" : "com.unicenta.pos.payment.PaymentInfoCash#hasPrePay()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "payment-0016",
+    "method" : "com.unicenta.pos.payment.PaymentInfoCash#printChange()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "payment-0017",
+    "method" : "com.unicenta.pos.payment.PaymentInfoCash_original#getChange()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "payment-0018",
+    "method" : "com.unicenta.pos.payment.PaymentInfoCash_original#printChange()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "payment-0020",
+    "method" : "com.unicenta.pos.payment.PaymentInfoMagcard#getCardName()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "payment-0021",
+    "method" : "com.unicenta.pos.payment.PaymentInfoMagcard#getCardType(java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "payment-0022",
+    "method" : "com.unicenta.pos.payment.PaymentInfoMagcard#getTrack1(boolean)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "payment-0023",
+    "method" : "com.unicenta.pos.payment.PaymentInfoMagcard#getTrack2(boolean)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "payment-0024",
+    "method" : "com.unicenta.pos.payment.PaymentInfoMagcard#getTrack3(boolean)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "payment-0025",
+    "method" : "com.unicenta.pos.payment.PaymentInfoMagcard#printCardNumber()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "payment-0028",
+    "method" : "com.unicenta.pos.payment.PaymentPanelFac#getPaymentPanel(java.lang.String,com.unicenta.pos.payment.JPaymentNotifier)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "payment-0029",
+    "method" : "com.unicenta.pos.payment.PaymentPanelMagCard#stateTransition(char)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "inventory-0001",
+    "method" : "com.unicenta.pos.catalog.JCatalog#getProductLabel(com.unicenta.pos.ticket.ProductInfoExt)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "inventory-0002",
+    "method" : "com.unicenta.pos.catalog.JCatalog#selectCategoryPanel(java.lang.String)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "inventory-0003",
+    "method" : "com.unicenta.pos.catalog.JCatalog#showProductPanel(java.lang.String)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "inventory-0004",
+    "method" : "com.unicenta.pos.inventory.AttributeFilter#init(com.unicenta.pos.forms.AppView)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "inventory-0005",
+    "method" : "com.unicenta.pos.inventory.AttributeSetFilter#init(com.unicenta.pos.forms.AppView)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "inventory-0006",
+    "method" : "com.unicenta.pos.inventory.AttributeValuesPanel#init()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "inventory-0007",
+    "method" : "com.unicenta.pos.inventory.CategoriesEditor#webSwtch_InCatalogActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "inventory-0008",
+    "method" : "com.unicenta.pos.inventory.InventoryLine#getSubValue()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "inventory-0009",
+    "method" : "com.unicenta.pos.inventory.InventoryLine#printPrice()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "inventory-0010",
+    "method" : "com.unicenta.pos.inventory.InventoryRecord#getSubTotal()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "inventory-0011",
+    "method" : "com.unicenta.pos.inventory.InventoryRecord#getTotalArticles()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "inventory-0012",
+    "method" : "com.unicenta.pos.inventory.MovementReason#getPrice(java.lang.Double,java.lang.Double)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "inventory-0013",
+    "method" : "com.unicenta.pos.inventory.MovementReason#samesignum(java.lang.Double)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "inventory-0014",
+    "method" : "com.unicenta.pos.inventory.ProductsEditor#calculateGP()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "inventory-0015",
+    "method" : "com.unicenta.pos.inventory.ProductsEditor#calculateMargin()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "inventory-0016",
+    "method" : "com.unicenta.pos.inventory.ProductsEditor#calculatePriceSellTax()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "inventory-0017",
+    "method" : "com.unicenta.pos.inventory.ProductsWarehousePanel$1#execInTransaction(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "inventory-0018",
+    "method" : "com.unicenta.pos.inventory.StockManagement#incProduct(com.unicenta.pos.ticket.ProductInfoExt,double)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "inventory-0019",
+    "method" : "com.unicenta.pos.suppliers.DataLogicSuppliers#updateSupplierExt(com.unicenta.pos.suppliers.SupplierInfoExt)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "inventory-0020",
+    "method" : "com.unicenta.pos.suppliers.JSupplierFinder#executeSearch()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "inventory-0021",
+    "method" : "com.unicenta.pos.suppliers.JSupplierFinder#search(com.unicenta.pos.suppliers.SupplierInfo)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "inventory-0022",
+    "method" : "com.unicenta.pos.suppliers.OrderSupplierList$1#run()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "inventory-0023",
+    "method" : "com.unicenta.pos.suppliers.SupplierInfoExt#updateCurDebt(java.lang.Double,java.util.Date)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "customers-0001",
+    "method" : "com.unicenta.pos.customers.CustomerInfoExt#printCurBal()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "customers-0002",
+    "method" : "com.unicenta.pos.customers.CustomerInfoExt#updateCurDebt(java.lang.Double,java.util.Date)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "customers-0003",
+    "method" : "com.unicenta.pos.customers.CustomersPayment#btnPayActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "customers-0004",
+    "method" : "com.unicenta.pos.customers.CustomersPayment#btnPrePayActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "customers-0005",
+    "method" : "com.unicenta.pos.customers.DataLogicCustomers#getVoucherNumber()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "customers-0006",
+    "method" : "com.unicenta.pos.customers.DataLogicCustomers#updateCustomerExt(com.unicenta.pos.customers.CustomerInfoExt)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "customers-0007",
+    "method" : "com.unicenta.pos.customers.DataLogicCustomers$2#execInTransaction(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "customers-0008",
+    "method" : "com.unicenta.pos.customers.DataLogicCustomers$3#execInTransaction(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "customers-0009",
+    "method" : "com.unicenta.pos.customers.DataLogicCustomers$4#execInTransaction(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "customers-0010",
+    "method" : "com.unicenta.pos.customers.JCustomerFinder#executeSearch()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "customers-0011",
+    "method" : "com.unicenta.pos.customers.JCustomerFinder#search(com.unicenta.pos.customers.CustomerInfo)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "customers-0012",
+    "method" : "com.unicenta.pos.customers.JDialogNewCustomer#m_jBtnOKActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "customers-0013",
+    "method" : "com.unicenta.pos.customers.OrderCustomerList$1#run()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "customers-0014",
+    "method" : "com.unicenta.pos.voucher.VoucherEditor#jCBCustomerActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "data-access-0001",
+    "method" : "com.unicenta.data.gui.FindInfo#match(java.lang.Object)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0002",
+    "method" : "com.unicenta.data.gui.JFind#init(com.unicenta.data.gui.FindInfo)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "data-access-0003",
+    "method" : "com.unicenta.data.gui.JListNavigator#valueChanged(javax.swing.event.ListSelectionEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "data-access-0004",
+    "method" : "com.unicenta.data.gui.JMessageDialog#showMessage(java.awt.Component,com.unicenta.data.gui.MessageInf)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "data-access-0005",
+    "method" : "com.unicenta.data.gui.JSort#jcmdOKActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "data-access-0006",
+    "method" : "com.unicenta.data.gui.ListKeyed#get(java.lang.Object)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0007",
+    "method" : "com.unicenta.data.gui.MessageInf#fillString(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0008",
+    "method" : "com.unicenta.data.gui.MessageInf#getErrorCodeMsg()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0009",
+    "method" : "com.unicenta.data.gui.MessageInf#getMessageMsg()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0010",
+    "method" : "com.unicenta.data.gui.MessageInf#getSignalWordIcon()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "data-access-0011",
+    "method" : "com.unicenta.data.gui.MessageInf#toHex(int,int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0012",
+    "method" : "com.unicenta.data.loader.BaseSentence#exec(java.lang.Object)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0013",
+    "method" : "com.unicenta.data.loader.BaseSentence#fetchAll(com.unicenta.data.loader.DataResultSet)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0014",
+    "method" : "com.unicenta.data.loader.BaseSentence#fetchOne(com.unicenta.data.loader.DataResultSet)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0015",
+    "method" : "com.unicenta.data.loader.BaseSentence#fetchPage(com.unicenta.data.loader.DataResultSet,int,int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0016",
+    "method" : "com.unicenta.data.loader.BasicSentenceEnum#getCurrent()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0017",
+    "method" : "com.unicenta.data.loader.BasicSentenceEnum#next()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0018",
+    "method" : "com.unicenta.data.loader.BatchSentence#openExec(java.lang.Object)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0019",
+    "method" : "com.unicenta.data.loader.BatchSentence$ExceptionsResultSet#getBoolean(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0020",
+    "method" : "com.unicenta.data.loader.BatchSentence$ExceptionsResultSet#getBytes(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0021",
+    "method" : "com.unicenta.data.loader.BatchSentence$ExceptionsResultSet#getCurrent()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0022",
+    "method" : "com.unicenta.data.loader.BatchSentence$ExceptionsResultSet#getDataField()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0023",
+    "method" : "com.unicenta.data.loader.BatchSentence$ExceptionsResultSet#getDouble(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0024",
+    "method" : "com.unicenta.data.loader.BatchSentence$ExceptionsResultSet#getInt(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0025",
+    "method" : "com.unicenta.data.loader.BatchSentence$ExceptionsResultSet#getObject(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0026",
+    "method" : "com.unicenta.data.loader.BatchSentence$ExceptionsResultSet#getString(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0027",
+    "method" : "com.unicenta.data.loader.BatchSentence$ExceptionsResultSet#getTimestamp(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0028",
+    "method" : "com.unicenta.data.loader.BatchSentence$VarParams#writeValues(com.unicenta.data.loader.DataWrite)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0029",
+    "method" : "com.unicenta.data.loader.BatchSentenceResource#getReader()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0030",
+    "method" : "com.unicenta.data.loader.ComparatorCreatorBasic#getHeaders()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0031",
+    "method" : "com.unicenta.data.loader.ComparatorCreatorBasic$ComparatorBasic#compare(java.lang.Object,java.lang.Object)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0037",
+    "method" : "com.unicenta.data.loader.JDBCSentence$JDBCDataResultSet#close()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0038",
+    "method" : "com.unicenta.data.loader.JDBCSentence$JDBCDataResultSet#getBoolean(int)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0039",
+    "method" : "com.unicenta.data.loader.JDBCSentence$JDBCDataResultSet#getBytes(int)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0040",
+    "method" : "com.unicenta.data.loader.JDBCSentence$JDBCDataResultSet#getDataField()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0041",
+    "method" : "com.unicenta.data.loader.JDBCSentence$JDBCDataResultSet#getDouble(int)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0042",
+    "method" : "com.unicenta.data.loader.JDBCSentence$JDBCDataResultSet#getInt(int)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0043",
+    "method" : "com.unicenta.data.loader.JDBCSentence$JDBCDataResultSet#getObject(int)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0044",
+    "method" : "com.unicenta.data.loader.JDBCSentence$JDBCDataResultSet#getString(int)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0045",
+    "method" : "com.unicenta.data.loader.JDBCSentence$JDBCDataResultSet#getTimestamp(int)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0046",
+    "method" : "com.unicenta.data.loader.JDBCSentence$JDBCDataResultSet#next()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0047",
+    "method" : "com.unicenta.data.loader.KeyGetterBasic#getKey(java.lang.Object)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0048",
+    "method" : "com.unicenta.data.loader.MetaSentence#openExec(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0056",
+    "method" : "com.unicenta.data.loader.NormalBuilder$NormalParameter#ensurePlace(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0057",
+    "method" : "com.unicenta.data.loader.NormalBuilder$NormalParameter#getSentence()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0058",
+    "method" : "com.unicenta.data.loader.NormalBuilder$NormalParameter#setBoolean(int,java.lang.Boolean)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0059",
+    "method" : "com.unicenta.data.loader.NormalBuilder$NormalParameter#setBytes(int,byte[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0060",
+    "method" : "com.unicenta.data.loader.NormalBuilder$NormalParameter#setDouble(int,java.lang.Double)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0061",
+    "method" : "com.unicenta.data.loader.NormalBuilder$NormalParameter#setInt(int,java.lang.Integer)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0062",
+    "method" : "com.unicenta.data.loader.NormalBuilder$NormalParameter#setObject(int,java.lang.Object)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0063",
+    "method" : "com.unicenta.data.loader.NormalBuilder$NormalParameter#setString(int,java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0064",
+    "method" : "com.unicenta.data.loader.NormalBuilder$NormalParameter#setTimestamp(int,java.util.Date)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0065",
+    "method" : "com.unicenta.data.loader.PreparedSentence#closeExec()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0066",
+    "method" : "com.unicenta.data.loader.PreparedSentence#moreResults()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0067",
+    "method" : "com.unicenta.data.loader.PreparedSentence#openExec(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0068",
+    "method" : "com.unicenta.data.loader.PreparedSentence$PreparedSentencePars#setBoolean(int,java.lang.Boolean)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0069",
+    "method" : "com.unicenta.data.loader.PreparedSentence$PreparedSentencePars#setBytes(int,byte[])",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0070",
+    "method" : "com.unicenta.data.loader.PreparedSentence$PreparedSentencePars#setDouble(int,java.lang.Double)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0071",
+    "method" : "com.unicenta.data.loader.PreparedSentence$PreparedSentencePars#setInt(int,java.lang.Integer)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0072",
+    "method" : "com.unicenta.data.loader.PreparedSentence$PreparedSentencePars#setObject(int,java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0073",
+    "method" : "com.unicenta.data.loader.PreparedSentence$PreparedSentencePars#setString(int,java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0074",
+    "method" : "com.unicenta.data.loader.PreparedSentence$PreparedSentencePars#setTimestamp(int,java.util.Date)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0075",
+    "method" : "com.unicenta.data.loader.QBFBuilder#getSQL(com.unicenta.data.loader.SerializerWrite,java.lang.Object)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0076",
+    "method" : "com.unicenta.data.loader.QBFBuilder$QBFParameter#getFilter()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0077",
+    "method" : "com.unicenta.data.loader.QBFBuilder$QBFParameter#setBoolean(int,java.lang.Boolean)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0078",
+    "method" : "com.unicenta.data.loader.QBFBuilder$QBFParameter#setBytes(int,byte[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0079",
+    "method" : "com.unicenta.data.loader.QBFBuilder$QBFParameter#setDouble(int,java.lang.Double)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0080",
+    "method" : "com.unicenta.data.loader.QBFBuilder$QBFParameter#setInt(int,java.lang.Integer)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0081",
+    "method" : "com.unicenta.data.loader.QBFBuilder$QBFParameter#setObject(int,java.lang.Object)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0082",
+    "method" : "com.unicenta.data.loader.QBFBuilder$QBFParameter#setString(int,java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0083",
+    "method" : "com.unicenta.data.loader.QBFBuilder$QBFParameter#setTimestamp(int,java.util.Date)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0084",
+    "method" : "com.unicenta.data.loader.RenderStringBasic#getRenderString(java.lang.Object)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0085",
+    "method" : "com.unicenta.data.loader.SentenceUpdateResultSet#getBoolean(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0086",
+    "method" : "com.unicenta.data.loader.SentenceUpdateResultSet#getBytes(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0087",
+    "method" : "com.unicenta.data.loader.SentenceUpdateResultSet#getCurrent()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0088",
+    "method" : "com.unicenta.data.loader.SentenceUpdateResultSet#getDataField()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0089",
+    "method" : "com.unicenta.data.loader.SentenceUpdateResultSet#getDouble(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0090",
+    "method" : "com.unicenta.data.loader.SentenceUpdateResultSet#getInt(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0091",
+    "method" : "com.unicenta.data.loader.SentenceUpdateResultSet#getObject(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0092",
+    "method" : "com.unicenta.data.loader.SentenceUpdateResultSet#getString(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0093",
+    "method" : "com.unicenta.data.loader.SentenceUpdateResultSet#getTimestamp(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0094",
+    "method" : "com.unicenta.data.loader.SentenceUpdateResultSet#next()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0095",
+    "method" : "com.unicenta.data.loader.SerializerReadBasic#readValues(com.unicenta.data.loader.DataRead)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0096",
+    "method" : "com.unicenta.data.loader.SerializerWriteBasic#writeValues(com.unicenta.data.loader.DataWrite,java.lang.Object[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0097",
+    "method" : "com.unicenta.data.loader.SerializerWriteBasicComposed#writeValues(com.unicenta.data.loader.DataWrite,java.lang.Object[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0098",
+    "method" : "com.unicenta.data.loader.SerializerWriteBasicExt#writeValues(com.unicenta.data.loader.DataWrite,java.lang.Object[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0099",
+    "method" : "com.unicenta.data.loader.SerializerWriteComposed$DataWriteComposed#setBoolean(int,java.lang.Boolean)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0100",
+    "method" : "com.unicenta.data.loader.SerializerWriteComposed$DataWriteComposed#setBytes(int,byte[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0101",
+    "method" : "com.unicenta.data.loader.SerializerWriteComposed$DataWriteComposed#setDouble(int,java.lang.Double)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0102",
+    "method" : "com.unicenta.data.loader.SerializerWriteComposed$DataWriteComposed#setInt(int,java.lang.Integer)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0103",
+    "method" : "com.unicenta.data.loader.SerializerWriteComposed$DataWriteComposed#setObject(int,java.lang.Object)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0104",
+    "method" : "com.unicenta.data.loader.SerializerWriteComposed$DataWriteComposed#setString(int,java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0105",
+    "method" : "com.unicenta.data.loader.SerializerWriteComposed$DataWriteComposed#setTimestamp(int,java.util.Date)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0107",
+    "method" : "com.unicenta.data.loader.Session#begin()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0108",
+    "method" : "com.unicenta.data.loader.Session#close()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0109",
+    "method" : "com.unicenta.data.loader.Session#commit()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0110",
+    "method" : "com.unicenta.data.loader.Session#connect()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0111",
+    "method" : "com.unicenta.data.loader.Session#ensureConnection()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0112",
+    "method" : "com.unicenta.data.loader.Session#getConnection()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0113",
+    "method" : "com.unicenta.data.loader.Session#getDiff()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0114",
+    "method" : "com.unicenta.data.loader.Session#getURL()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0115",
+    "method" : "com.unicenta.data.loader.Session#rollback()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0116",
+    "method" : "com.unicenta.data.loader.SessionDBMariaDB#resetSequenceSentence(com.unicenta.data.loader.Session,java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0117",
+    "method" : "com.unicenta.data.loader.SessionDBMySQL#resetSequenceSentence(com.unicenta.data.loader.Session,java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0118",
+    "method" : "com.unicenta.data.loader.SessionDBSQLite#resetSequenceSentence(com.unicenta.data.loader.Session,java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0119",
+    "method" : "com.unicenta.data.loader.StaticSentence#closeExec()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0120",
+    "method" : "com.unicenta.data.loader.StaticSentence#fixSqliteDate(java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0121",
+    "method" : "com.unicenta.data.loader.StaticSentence#moreResults()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0122",
+    "method" : "com.unicenta.data.loader.StaticSentence#openExec(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0123",
+    "method" : "com.unicenta.data.loader.TableDefinition#getAllFields()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0124",
+    "method" : "com.unicenta.data.loader.TableDefinition#getDeleteSQL()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0125",
+    "method" : "com.unicenta.data.loader.TableDefinition#getInsertSQL(int[])",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0126",
+    "method" : "com.unicenta.data.loader.TableDefinition#getKeyGetterBasic()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0127",
+    "method" : "com.unicenta.data.loader.TableDefinition#getListSQL()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0128",
+    "method" : "com.unicenta.data.loader.TableDefinition#getSerializerUpdateBasic(int[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0129",
+    "method" : "com.unicenta.data.loader.TableDefinition#getUpdateSQL(int[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0130",
+    "method" : "com.unicenta.data.loader.Transaction#execute()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0131",
+    "method" : "com.unicenta.data.loader.VectorerBasic#getHeaders()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0132",
+    "method" : "com.unicenta.data.loader.VectorerBasic#getValues(java.lang.Object)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0141",
+    "method" : "com.unicenta.data.model.Row#getDatas()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0142",
+    "method" : "com.unicenta.data.model.Row$1#writeValues(com.unicenta.data.loader.DataWrite,java.lang.Object[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0143",
+    "method" : "com.unicenta.data.model.Row$2#writeValues(com.unicenta.data.loader.DataWrite,java.lang.Object[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0144",
+    "method" : "com.unicenta.data.model.Row$3#writeValues(com.unicenta.data.loader.DataWrite,java.lang.Object[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0145",
+    "method" : "com.unicenta.data.model.Row$4#writeValues(com.unicenta.data.loader.DataWrite,java.lang.Object[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0146",
+    "method" : "com.unicenta.data.model.Row$RowComparatorCreator#getHeaders()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0147",
+    "method" : "com.unicenta.data.model.Row$RowComparatorCreator$1#compare(java.lang.Object,java.lang.Object)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0148",
+    "method" : "com.unicenta.data.model.Row$RowRenderString#getRenderString(java.lang.Object)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0149",
+    "method" : "com.unicenta.data.model.Row$RowSerializerRead#readValues(com.unicenta.data.loader.DataRead)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0150",
+    "method" : "com.unicenta.data.model.Row$RowVectorer#getHeaders()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0151",
+    "method" : "com.unicenta.data.model.Row$RowVectorer#getValues(java.lang.Object)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0152",
+    "method" : "com.unicenta.data.model.Table#getDeleteSQL()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0153",
+    "method" : "com.unicenta.data.model.Table#getInsertSQL()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "data-access-0154",
+    "method" : "com.unicenta.data.model.Table#getListSQL()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0155",
+    "method" : "com.unicenta.data.model.Table#getUpdateSQL()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0156",
+    "method" : "com.unicenta.data.user.BrowsableData#updateRecord(int,java.lang.Object)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "data-access-0157",
+    "method" : "com.unicenta.data.user.BrowsableEditableData#actionDelete()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "data-access-0158",
+    "method" : "com.unicenta.data.user.BrowsableEditableData#actionInsert()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "data-access-0159",
+    "method" : "com.unicenta.data.user.BrowsableEditableData#moveNext()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "data-access-0160",
+    "method" : "com.unicenta.data.user.BrowsableEditableData#movePrev()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0161",
+    "method" : "com.unicenta.data.user.BrowsableEditableData#moveTo(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "data-access-0162",
+    "method" : "com.unicenta.data.user.BrowsableEditableData#saveData()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "data-access-0163",
+    "method" : "com.unicenta.data.user.EditorCreatorComposed#createValue()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0001",
+    "method" : "com.unicenta.pos.comm.CommStream#init()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0002",
+    "method" : "com.unicenta.pos.printer.BlinkAnimator#setTiming(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0003",
+    "method" : "com.unicenta.pos.printer.CurtainAnimator#setTiming(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0004",
+    "method" : "com.unicenta.pos.printer.DeviceDisplayBase#writeVisor(int,java.lang.String,java.lang.String)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "devices-0013",
+    "method" : "com.unicenta.pos.printer.FlyerAnimator#setTiming(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0014",
+    "method" : "com.unicenta.pos.printer.ScrollAnimator#setTiming(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0015",
+    "method" : "com.unicenta.pos.printer.TicketParser#endElement(java.lang.String,java.lang.String,java.lang.String)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "devices-0016",
+    "method" : "com.unicenta.pos.printer.TicketParser#printTicket(java.io.Reader)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0017",
+    "method" : "com.unicenta.pos.printer.TicketParser#printTicket(java.lang.String,com.unicenta.pos.ticket.TicketInfo)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0018",
+    "method" : "com.unicenta.pos.printer.TicketParser#readString(java.lang.String,java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0019",
+    "method" : "com.unicenta.pos.printer.TicketParser#startElement(java.lang.String,java.lang.String,java.lang.String,org.xml.sax.Attributes)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0020",
+    "method" : "com.unicenta.pos.printer.escpos.Codes#printBarcode(com.unicenta.pos.printer.escpos.PrinterWritter,java.lang.String,java.lang.String,java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0021",
+    "method" : "com.unicenta.pos.printer.escpos.Codes#transImage(java.awt.image.BufferedImage)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "devices-0023",
+    "method" : "com.unicenta.pos.printer.escpos.CodesStar#transImage(java.awt.image.BufferedImage)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "devices-0024",
+    "method" : "com.unicenta.pos.printer.escpos.DevicePrinterESCPOS#beginLine(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0025",
+    "method" : "com.unicenta.pos.printer.escpos.DevicePrinterESCPOS#printText(int,java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0026",
+    "method" : "com.unicenta.pos.printer.escpos.DevicePrinterPlain#printBarCode(java.lang.String,java.lang.String,java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0027",
+    "method" : "com.unicenta.pos.printer.escpos.PrinterWritter#init(byte[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0028",
+    "method" : "com.unicenta.pos.printer.escpos.PrinterWritterFile#internalWrite(byte[])",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "devices-0029",
+    "method" : "com.unicenta.pos.printer.escpos.PrinterWritterRXTX#internalWrite(byte[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0030",
+    "method" : "com.unicenta.pos.printer.escpos.PrinterWritterRaw#concatByteArrays(byte[],byte[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0031",
+    "method" : "com.unicenta.pos.printer.escpos.PrinterWritterRaw$PrinterBuffer#getData()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0032",
+    "method" : "com.unicenta.pos.printer.escpos.UnicodeTranslator#transString(java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0037",
+    "method" : "com.unicenta.pos.printer.javapos.DevicePrinterJavaPOS#beginLine(int)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0038",
+    "method" : "com.unicenta.pos.printer.javapos.DevicePrinterJavaPOS#printBarCode(java.lang.String,java.lang.String,java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0039",
+    "method" : "com.unicenta.pos.printer.javapos.DevicePrinterJavaPOS#printImage(java.awt.image.BufferedImage)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "devices-0040",
+    "method" : "com.unicenta.pos.printer.javapos.DevicePrinterJavaPOS#printText(int,java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0041",
+    "method" : "com.unicenta.pos.printer.printer.DevicePrinterPrinter#endReceipt()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "devices-0042",
+    "method" : "com.unicenta.pos.printer.printer.PrintableBasicTicket#print(java.awt.Graphics,java.awt.print.PageFormat,int)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "devices-0043",
+    "method" : "com.unicenta.pos.printer.ticket.BasicTicket#draw(java.awt.Graphics2D,int,int,int)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "devices-0044",
+    "method" : "com.unicenta.pos.printer.ticket.BasicTicket#endLine()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0045",
+    "method" : "com.unicenta.pos.printer.ticket.BasicTicket#printBarCode(java.lang.String,java.lang.String,java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0046",
+    "method" : "com.unicenta.pos.printer.ticket.MyPrinterState#getFont(java.awt.Font,int)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "devices-0048",
+    "method" : "com.unicenta.pos.printer.ticket.PrintItemBarcode#getHeight()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0049",
+    "method" : "com.unicenta.pos.printer.ticket.PrintItemLine#draw(java.awt.Graphics2D,int,int,int)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "devices-0050",
+    "method" : "com.unicenta.pos.printer.ticket.PrintItemLine#getHeight()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0051",
+    "method" : "com.unicenta.pos.scale.DeviceScale#readWeight()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0052",
+    "method" : "com.unicenta.pos.scale.ScaleAcomPC100#readWeight()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0053",
+    "method" : "com.unicenta.pos.scale.ScaleAcomPC100#serialEvent(gnu.io.SerialPortEvent)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0054",
+    "method" : "com.unicenta.pos.scale.ScaleAvery#readWeight()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0055",
+    "method" : "com.unicenta.pos.scale.ScaleAvery#serialEvent(gnu.io.SerialPortEvent)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0056",
+    "method" : "com.unicenta.pos.scale.ScaleCASPDII#readWeight()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0057",
+    "method" : "com.unicenta.pos.scale.ScaleCASPDII#serialEvent(gnu.io.SerialPortEvent)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0058",
+    "method" : "com.unicenta.pos.scale.ScaleCasioPD1#readWeight()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0059",
+    "method" : "com.unicenta.pos.scale.ScaleCasioPD1#serialEvent(gnu.io.SerialPortEvent)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0060",
+    "method" : "com.unicenta.pos.scale.ScaleComm#readWeight()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0061",
+    "method" : "com.unicenta.pos.scale.ScaleComm#serialEvent(gnu.io.SerialPortEvent)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0063",
+    "method" : "com.unicenta.pos.scale.ScaleMTIND221#readWeight()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0064",
+    "method" : "com.unicenta.pos.scale.ScaleMTIND221#serialEvent(gnu.io.SerialPortEvent)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0065",
+    "method" : "com.unicenta.pos.scale.ScaleSamsungEsp#readWeight()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0066",
+    "method" : "com.unicenta.pos.scale.ScaleSamsungEsp#serialEvent(gnu.io.SerialPortEvent)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0067",
+    "method" : "com.unicenta.pos.scanpal2.DeviceScannerComm#calcCheckSum1(byte[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0068",
+    "method" : "com.unicenta.pos.scanpal2.DeviceScannerComm#checkCommand(byte[],byte[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0069",
+    "method" : "com.unicenta.pos.scanpal2.DeviceScannerComm#connectDevice()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0070",
+    "method" : "com.unicenta.pos.scanpal2.DeviceScannerComm#convert(java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0071",
+    "method" : "com.unicenta.pos.scanpal2.DeviceScannerComm#readCommand(byte[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0072",
+    "method" : "com.unicenta.pos.scanpal2.DeviceScannerComm#readLine()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0073",
+    "method" : "com.unicenta.pos.scanpal2.DeviceScannerComm#recieveProduct()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0074",
+    "method" : "com.unicenta.pos.scanpal2.DeviceScannerComm#serialEvent(gnu.io.SerialPortEvent)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "devices-0075",
+    "method" : "com.unicenta.pos.scanpal2.DeviceScannerComm#writeLine(byte[])",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0001",
+    "method" : "OWWatch#deviceArrival(com.dalsemi.onewire.application.monitor.DeviceMonitorEvent)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0002",
+    "method" : "OWWatch#deviceDeparture(com.dalsemi.onewire.application.monitor.DeviceMonitorEvent)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0005",
+    "method" : "com.unicenta.format.Formats#parseValue(java.lang.String,java.lang.Object)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0014",
+    "method" : "com.unicenta.format.FormatsValidate#parseValueInt(java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0015",
+    "method" : "com.unicenta.orderpop.OrderPop#getConnection()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0016",
+    "method" : "com.unicenta.orderpop.OrderPop$DBSetupTask#call()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0017",
+    "method" : "com.unicenta.orderpop.OrderPop$DBSetupTask#schemaExists(java.sql.Connection)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0018",
+    "method" : "com.unicenta.orderpop.OrderPop$FetchOrdersTask#call()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0019",
+    "method" : "com.unicenta.orderpop.OrderPop$FetchOrdersTask#fetchOrders(java.sql.Connection)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0020",
+    "method" : "com.unicenta.pos.admin.DataLogicAdmin#getPeopleList()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0021",
+    "method" : "com.unicenta.pos.admin.DataLogicAdmin#getRolesList()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0022",
+    "method" : "com.unicenta.pos.admin.ResourcesView#createValue()",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "other-0023",
+    "method" : "com.unicenta.pos.admin.ResourcesView#readFileAsString(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0024",
+    "method" : "com.unicenta.pos.admin.ResourcesView#writeValueDelete(java.lang.Object)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "other-0025",
+    "method" : "com.unicenta.pos.admin.ResourcesView#writeValueEdit(java.lang.Object)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "other-0026",
+    "method" : "com.unicenta.pos.config.JPanelConfigDatabase#dbConnectButtonActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0027",
+    "method" : "com.unicenta.pos.config.JPanelConfigDatabase#fillSchema()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0028",
+    "method" : "com.unicenta.pos.config.JPanelConfigDatabase#fillSchema1()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0029",
+    "method" : "com.unicenta.pos.config.JPanelConfigDatabase#jbtnConnect1ActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0030",
+    "method" : "com.unicenta.pos.config.JPanelConfigDatabase#jbtnCreateDBActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0031",
+    "method" : "com.unicenta.pos.config.JPanelTicketSetup#jbtnResetActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0036",
+    "method" : "com.unicenta.pos.epm.DataLogicPresenceManagement#getBreaksList()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0037",
+    "method" : "com.unicenta.pos.epm.DataLogicPresenceManagement#getEmployeeList()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0038",
+    "method" : "com.unicenta.pos.epm.DataLogicPresenceManagement#getLeavesList()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0039",
+    "method" : "com.unicenta.pos.epm.DataLogicPresenceManagement#init(com.unicenta.data.loader.Session)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0040",
+    "method" : "com.unicenta.pos.epm.DataLogicPresenceManagement#loadEmployeeExt(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0041",
+    "method" : "com.unicenta.pos.forms.AppConfig#load()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0042",
+    "method" : "com.unicenta.pos.forms.AppConfig#refreshProperties()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0043",
+    "method" : "com.unicenta.pos.forms.AppConfig#save()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0044",
+    "method" : "com.unicenta.pos.forms.AppConfig#saveWithExistingProperties()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0045",
+    "method" : "com.unicenta.pos.forms.AppConfig#setBoolean(java.lang.String,java.lang.Boolean)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0046",
+    "method" : "com.unicenta.pos.forms.AppUser$ConfigurationHandler#startElement(java.lang.String,java.lang.String,java.lang.String,org.xml.sax.Attributes)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0047",
+    "method" : "com.unicenta.pos.forms.AppViewConnection#createSession(com.unicenta.pos.forms.AppProperties)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0049",
+    "method" : "com.unicenta.pos.forms.BeanFactoryScript#init(com.unicenta.pos.forms.AppView)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0050",
+    "method" : "com.unicenta.pos.forms.DataLogicOrders#init(com.unicenta.data.loader.Session)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0051",
+    "method" : "com.unicenta.pos.forms.DataLogicSales#adjustStock(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0052",
+    "method" : "com.unicenta.pos.forms.DataLogicSales#findProductStock(java.lang.String,java.lang.String,java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0053",
+    "method" : "com.unicenta.pos.forms.DataLogicSales#getCatalogCategoryAdd()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0054",
+    "method" : "com.unicenta.pos.forms.DataLogicSales#getCatalogCategoryDel()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0055",
+    "method" : "com.unicenta.pos.forms.DataLogicSales#getDebtUpdate()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0056",
+    "method" : "com.unicenta.pos.forms.DataLogicSales#getFloorTablesList()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0057",
+    "method" : "com.unicenta.pos.forms.DataLogicSales#getFloorsList()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0058",
+    "method" : "com.unicenta.pos.forms.DataLogicSales#getProductImage()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0059",
+    "method" : "com.unicenta.pos.forms.DataLogicSales#getUomList()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0060",
+    "method" : "com.unicenta.pos.forms.DataLogicSales#getVoucherNonActive()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0061",
+    "method" : "com.unicenta.pos.forms.DataLogicSales#init(com.unicenta.data.loader.Session)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0062",
+    "method" : "com.unicenta.pos.forms.DataLogicSales#isCashActive(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0063",
+    "method" : "com.unicenta.pos.forms.DataLogicSales#loadTicket(int,int)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0064",
+    "method" : "com.unicenta.pos.forms.DataLogicSales#resetPickupId()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0065",
+    "method" : "com.unicenta.pos.forms.DataLogicSales#setVoucherPending()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0066",
+    "method" : "com.unicenta.pos.forms.DataLogicSales$10#execInTransaction(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0067",
+    "method" : "com.unicenta.pos.forms.DataLogicSales$11#execInTransaction(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0068",
+    "method" : "com.unicenta.pos.forms.DataLogicSales$12#execInTransaction(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0069",
+    "method" : "com.unicenta.pos.forms.DataLogicSales$13#execInTransaction(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0070",
+    "method" : "com.unicenta.pos.forms.DataLogicSales$14#execInTransaction(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0071",
+    "method" : "com.unicenta.pos.forms.DataLogicSales$2#transact()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0072",
+    "method" : "com.unicenta.pos.forms.DataLogicSales$2$4#writeValues()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0073",
+    "method" : "com.unicenta.pos.forms.DataLogicSales$3#transact()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0074",
+    "method" : "com.unicenta.pos.forms.DataLogicSales$4#execInTransaction(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0075",
+    "method" : "com.unicenta.pos.forms.DataLogicSales$5#execInTransaction(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0076",
+    "method" : "com.unicenta.pos.forms.DataLogicSales$6#execInTransaction(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0077",
+    "method" : "com.unicenta.pos.forms.DataLogicSales$7#execInTransaction(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0078",
+    "method" : "com.unicenta.pos.forms.DataLogicSales$8#execInTransaction(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0079",
+    "method" : "com.unicenta.pos.forms.DataLogicSales$9#execInTransaction(java.lang.Object)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0080",
+    "method" : "com.unicenta.pos.forms.DataLogicSystem#init(com.unicenta.data.loader.Session)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0082",
+    "method" : "com.unicenta.pos.forms.DriverWrapper#acceptsURL(java.lang.String)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0083",
+    "method" : "com.unicenta.pos.forms.DriverWrapper#connect(java.lang.String,java.util.Properties)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0084",
+    "method" : "com.unicenta.pos.forms.DriverWrapper#getMajorVersion()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0085",
+    "method" : "com.unicenta.pos.forms.DriverWrapper#getMinorVersion()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0086",
+    "method" : "com.unicenta.pos.forms.DriverWrapper#getPropertyInfo(java.lang.String,java.util.Properties)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0087",
+    "method" : "com.unicenta.pos.forms.DriverWrapper#jdbcCompliant()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0088",
+    "method" : "com.unicenta.pos.forms.JRootApp#initApp(com.unicenta.pos.forms.AppProperties)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0089",
+    "method" : "com.unicenta.pos.forms.JRootApp#tryToClose()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0092",
+    "method" : "com.unicenta.pos.imports.JPanelCSVCleardb#activate()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0093",
+    "method" : "com.unicenta.pos.imports.JPanelCSVCleardb#deactivate()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0094",
+    "method" : "com.unicenta.pos.imports.JPanelCSVCleardb#jBtnCleardbActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0095",
+    "method" : "com.unicenta.pos.imports.JPanelCSVImport#addStockCurrent(java.lang.String,java.lang.String,java.lang.Double)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0096",
+    "method" : "com.unicenta.pos.imports.JPanelCSVImport#jComboCategoryItemStateChanged(java.awt.event.ItemEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "other-0097",
+    "method" : "com.unicenta.pos.imports.JPanelCSVImport#jComboSupplierItemStateChanged(java.awt.event.ItemEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "other-0098",
+    "method" : "com.unicenta.pos.imports.StockQtyImport#addStockCurrent(java.lang.String,java.lang.String,java.lang.Double)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0099",
+    "method" : "com.unicenta.pos.imports.StockQtyImport#deleteStockCurrent(java.lang.String,java.lang.String,java.lang.Double)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0100",
+    "method" : "com.unicenta.pos.imports.StockQtyImport#updateStockCurrent(java.lang.String,java.lang.String,java.lang.Double)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0101",
+    "method" : "com.unicenta.pos.panels.JPanelCloseMoney#CloseCash()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0102",
+    "method" : "com.unicenta.pos.panels.JPanelCloseMoney#loadData()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0103",
+    "method" : "com.unicenta.pos.panels.JPanelCloseMoney#m_jCloseCashActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0104",
+    "method" : "com.unicenta.pos.panels.JPanelCloseMoneyReprint#loadData()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0105",
+    "method" : "com.unicenta.pos.panels.PaymentsEditor$PaymentReasonNegative#addSignum(java.lang.Double)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0106",
+    "method" : "com.unicenta.pos.panels.PaymentsEditor$PaymentReasonPositive#addSignum(java.lang.Double)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0117",
+    "method" : "com.unicenta.pos.panels.SQLTableModel#addRow(com.unicenta.data.loader.DataRead)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "other-0118",
+    "method" : "com.unicenta.pos.reports.JRDataSourceBasic#getFieldValue(net.sf.jasperreports.engine.JRField)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0119",
+    "method" : "com.unicenta.pos.reports.JRDataSourceBasic#next()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0120",
+    "method" : "com.unicenta.pos.reports.ReportFieldsArray#getField(java.lang.Object,java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0124",
+    "method" : "com.unicenta.pos.transfer.Transfer#activate()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0125",
+    "method" : "com.unicenta.pos.transfer.Transfer#clearData()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0126",
+    "method" : "com.unicenta.pos.transfer.Transfer#doTransfer()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0127",
+    "method" : "com.unicenta.pos.transfer.Transfer#fillSchema()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0128",
+    "method" : "com.unicenta.pos.transfer.Transfer#getSource()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0129",
+    "method" : "com.unicenta.pos.transfer.Transfer#jbtnConnectjButtonTestConnectionActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0130",
+    "method" : "com.unicenta.pos.transfer.Transfer#jbtnSetActionPerformed(java.awt.event.ActionEvent)",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0134",
+    "method" : "com.unicenta.pos.util.FtpUpload#run()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0137",
+    "method" : "com.unicenta.pos.util.JRViewer400#pnlTabsStateChanged(javax.swing.event.ChangeEvent)",
+    "reason" : "belongs to an interface class"
+  }, {
+    "rule" : "other-0140",
+    "method" : "com.unicenta.pos.util.PropertyUtils#load()",
+    "reason" : "reaches stored data (JDBC, SQL, files): run it through a scenario"
+  }, {
+    "rule" : "other-0144",
+    "method" : "com.unicenta.pos.util.SessionKeepAlive#run()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0145",
+    "method" : "com.unicenta.pos.util.StringParser#nextToken(char)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0152",
+    "method" : "com.unicenta.pos.util.ValidateBuilder#getValid()",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0153",
+    "method" : "com.unicenta.pos.util.ValidateBuilder#setValidate(java.lang.String,int,java.lang.String)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0154",
+    "method" : "com.unicenta.pos.util.uOWWatch#deviceArrival(com.dalsemi.onewire.application.monitor.DeviceMonitorEvent)",
+    "reason" : "its class has no constructor without parameter"
+  }, {
+    "rule" : "other-0155",
+    "method" : "com.unicenta.pos.util.uOWWatch#deviceDeparture(com.dalsemi.onewire.application.monitor.DeviceMonitorEvent)",
+    "reason" : "its class has no constructor without parameter"
+  } ]
+}

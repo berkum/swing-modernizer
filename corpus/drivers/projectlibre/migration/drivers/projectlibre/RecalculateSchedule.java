@@ -1,4 +1,4 @@
-package migration.legacy.harness;
+package migration.drivers.projectlibre;
 
 import com.projectlibre1.company.DefaultUser;
 import com.projectlibre1.exchange.MicrosoftImporter;
@@ -21,17 +21,18 @@ import java.util.Iterator;
 import java.util.List;
 
 /**
- * Opens a project file with the original engine, without its Swing interface, recalculates the
- * schedule and prints the computed values as JSON.
- * <p>Usage: {@code Harness <project file> [<output.json>]}
+ * Scenario driver of ProjectLibre for the characterization: opens a project file with the original
+ * engine, without its Swing interface, recalculates the schedule and prints the computed values as
+ * JSON. Written for ProjectLibre, so it belongs with its configuration, not with the tool.
+ * <p>Usage: {@code RecalculateSchedule <project file> [<output.json>]}
  */
-public final class Harness {
+public final class RecalculateSchedule {
 
-    private Harness() {}
+    private RecalculateSchedule() {}
 
     public static void main(String[] args) throws Exception {
         if (args.length < 1) {
-            System.err.println("Usage: Harness <project file (.mpp, .xml)> [<output.json>]");
+            System.err.println("Usage: RecalculateSchedule <project file (.mpp, .xml)> [<output.json>]");
             System.exit(2);
         }
         Path input = Path.of(args[0]).toAbsolutePath();

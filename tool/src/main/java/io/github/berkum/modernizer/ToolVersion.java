@@ -1,5 +1,6 @@
 package io.github.berkum.modernizer;
 
+import io.github.berkum.modernizer.runner.Runner;
 import picocli.CommandLine.IVersionProvider;
 
 import java.io.IOException;
@@ -29,17 +30,20 @@ public final class ToolVersion implements IVersionProvider {
         return version == null ? DEVELOPMENT : version;
     }
 
-    /** SHA-256 of the tool's JAR, or of its class files when it runs from a directory. */
+    /**
+     * SHA-256 of the tool's code: its own JAR and the runner's (the runner shapes the reference
+     * outputs), or their class files when they run from directories.
+     */
     public static synchronized String codeFingerprint() {
         if (codeFingerprint == null) {
-            codeFingerprint = fingerprintOf(codeLocation());
+            codeFingerprint = fingerprintOf(codeLocation(ToolVersion.class)) + fingerprintOf(codeLocation(Runner.class));
         }
         return codeFingerprint;
     }
 
-    static Path codeLocation() {
+    static Path codeLocation(Class<?> type) {
         try {
-            return Path.of(ToolVersion.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+            return Path.of(type.getProtectionDomain().getCodeSource().getLocation().toURI());
         } catch (URISyntaxException e) {
             throw new IllegalStateException(e);
         }

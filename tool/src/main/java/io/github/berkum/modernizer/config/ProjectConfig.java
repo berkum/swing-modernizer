@@ -16,6 +16,8 @@ import java.util.List;
  * @param license     licence of the application, carried into everything generated from it
  * @param analysis    how to read the sources
  * @param domains     the business domains, in the order the inventory presents them
+ * @param runtime     how to run the original code (characterization); null when not configured
+ * @param characterization what the characterization runs
  * @param ai          the optional AI assistance: off unless the configuration turns it on
  */
 public record ProjectConfig(
@@ -27,6 +29,8 @@ public record ProjectConfig(
     License license,
     Analysis analysis,
     List<Domain> domains,
+    Runtime runtime,
+    Characterization characterization,
     Ai ai) {
 
     /**
@@ -55,6 +59,36 @@ public record ProjectConfig(
     public record Domain(String name, List<String> packages, boolean priority) {}
 
     /**
+     * The JVM that runs the original code, never the tool's own.
+     *
+     * @param javaHome  JDK to run it with (relative to the configuration file); null: the tool's JDK
+     * @param classes   compiled code of the application (JAR files or directories, globs allowed)
+     * @param libraries its libraries (globs allowed)
+     * @param jvmArgs   options of that JVM (headless, time zone, locale...)
+     * @param release   Java release the scenario drivers are compiled for
+     */
+    public record Runtime(String javaHome, List<String> classes, List<String> libraries, List<String> jvmArgs, int release) {}
+
+    /**
+     * @param maxCasesPerMethod generated cases per rule method, at most
+     * @param timeoutMs         time a case may take before it is abandoned
+     * @param scenarios         whole use cases run by a driver of the application
+     */
+    public record Characterization(int maxCasesPerMethod, long timeoutMs, List<Scenario> scenarios) {}
+
+    /**
+     * A use case of the application, run by a small driver program written for it: it belongs with
+     * the configuration, not with the tool. The driver gets an input file as its argument and prints
+     * the results as JSON on its standard output.
+     *
+     * @param name          identifier of the scenario
+     * @param driverSources directory of the driver's Java sources, relative to the configuration file
+     * @param mainClass     class with the driver's {@code main} method
+     * @param inputs        input files, relative to the configuration file (globs allowed)
+     */
+    public record Scenario(String name, String driverSources, String mainClass, List<String> inputs) {}
+
+    /**
      * The tool is deterministic: every step produces its complete outputs without a model. When
      * enabled, the model only improves what the steps can do with judgement (descriptions, names,
      * tangled cases), within an approved estimate.
@@ -71,12 +105,13 @@ public record ProjectConfig(
 
     /** The configuration without absolute paths: the same on every machine, so fit for fingerprints. */
     public record Portable(String name, List<String> sourceRoots, List<String> excludes, List<String> classpath,
-                           License license, Analysis analysis, List<Domain> domains, Ai ai) {}
+                           License license, Analysis analysis, List<Domain> domains, Runtime runtime,
+                           Characterization characterization, Ai ai) {}
 
     public Portable withoutBaseDir() {
         List<String> roots = sourceRoots.stream()
             .map(root -> baseDir.relativize(root).toString().replace('\\', '/'))
             .toList();
-        return new Portable(name, roots, excludes, classpath, license, analysis, domains, ai);
+        return new Portable(name, roots, excludes, classpath, license, analysis, domains, runtime, characterization, ai);
     }
 }

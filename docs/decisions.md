@@ -129,3 +129,12 @@ Le chargeur de classes de Spoon est limité au JDK. Les bibliothèques de l'appl
 - Le tirage de l'échantillon de validation se fait par hachage des identifiants de méthode.
 - L'empreinte d'une étape inclut l'empreinte du code de l'outil lui-même : une nouvelle version de l'outil rejoue les étapes.
 
+## D15 — Caractérisation par exécution isolée du code d'origine (2026-11-27)
+
+- Les cas sont générés de façon déterministe pour les règles exécutables seules. Des scénarios propres à chaque application, écrits comme des pilotes déclarés dans sa configuration, couvrent les cas d'usage complets.
+- Tout s'exécute dans une JVM séparée, avec le JDK et le classpath de l'application et un répertoire personnel isolé. L'agent JaCoCo mesure ce qui est exécuté.
+- Seuls les résultats identiques sur deux exécutions sont gardés comme référence.
+- Le lanceur (`tool-runner`) est un module sans dépendance compilé pour Java 11. Il partage le classpath de l'application sans risque de conflit, et tourne sur le JDK qu'elle exige.
+- L'empreinte des étapes inclut le code du lanceur : il façonne les références.
+- Le critère « chaque règle prioritaire couverte » n'est atteint qu'à 65,9 % pour ProjectLibre. Le périmètre de la vérification est réduit aux références obtenues ; voir [phase-2-caracterisation.md](phase-2-caracterisation.md).
+

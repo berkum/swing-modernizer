@@ -14,6 +14,8 @@ import java.util.List;
  * @param ui         an interface type: extends or implements an interface type, directly or not
  * @param model      a Swing data model (table, list, tree, combo box, document)
  * @param methods    number of methods analysed
+ * @param instantiable a concrete class, top-level or static nested, with a constructor without
+ *                   parameter: a test can create one to call its methods
  */
 public record TypeFact(
     String name,
@@ -24,4 +26,5 @@ public record TypeFact(
     List<String> interfaces,
     boolean ui,
     boolean model,
-    int methods) {}
+    int methods,
+    boolean instantiable) {}

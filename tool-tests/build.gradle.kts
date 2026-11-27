@@ -15,11 +15,14 @@ dependencies {
     testImplementation("tools.jackson.core:jackson-databind:3.2.4")
     testImplementation("info.picocli:picocli:4.7.7")
     testImplementation("com.anthropic:anthropic-java:3.8.0")
+    testImplementation(project(":tool-runner"))
+    testImplementation("org.jacoco:org.jacoco.core:0.8.16")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 val toolProject = project(":tool")
-val toolClasses = files(toolProject.layout.buildDirectory.dir("classes/java/main"))
+val toolClasses = files(toolProject.layout.buildDirectory.dir("classes/java/main"),
+    project(":tool-runner").layout.buildDirectory.dir("classes/java/main"))
 
 tasks.test {
     useJUnitPlatform()
@@ -29,7 +32,8 @@ tasks.test {
 tasks.jacocoTestReport {
     dependsOn(tasks.test)
     classDirectories.setFrom(toolClasses)
-    sourceDirectories.setFrom(toolProject.layout.projectDirectory.dir("src/main/java"))
+    sourceDirectories.setFrom(toolProject.layout.projectDirectory.dir("src/main/java"),
+        project(":tool-runner").layout.projectDirectory.dir("src/main/java"))
     reports {
         xml.required = true
         html.required = true

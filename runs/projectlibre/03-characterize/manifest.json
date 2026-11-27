@@ -1,0 +1,9 @@
+{
+  "step" : "characterize",
+  "toolVersion" : "0.1.0-SNAPSHOT",
+  "inputFingerprint" : "d9fb2fe751f1bdc00a36dd44f80b667481f0cd884ec7cafeb40cb099f031e723",
+  "status" : "SUCCEEDED",
+  "startedAt" : "2026-11-27T22:17:12.793716600Z",
+  "finishedAt" : "2026-11-27T22:17:59.316995600Z",
+  "outputs" : [ "cases.jsonl", "golden.jsonl", "unstable.jsonl", "characterization.json", "characterization.md", "scenarios/recalculate/Commercial_construction_project_plan.mpp.json", "scenarios/recalculate/Microsoft_Office_Project_2003_deployment.mpp.json", "scenarios/recalculate/New_Product.mpp.json" ]
+}

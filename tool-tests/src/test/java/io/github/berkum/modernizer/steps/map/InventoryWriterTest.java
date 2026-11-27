@@ -78,7 +78,7 @@ class InventoryWriterTest {
     @Test
     void anonymousClassDeclaredInAConstructor_isDescribedThroughTheConstructor() {
         var method = new io.github.berkum.modernizer.steps.analyze.facts.MethodFact("a.B$1#run()", "a.B$1", "runNow",
-            "f", 1, 2, 3, null, Mapper.CONSTRUCTOR, false, false, false, false, 0, 1, 0, 0, List.of(), List.of(),
+            "f", 1, 2, 3, null, false, List.of(), "void", Mapper.CONSTRUCTOR, false, false, false, false, 0, 1, 0, 0, List.of(), List.of(),
             List.of(), List.of(), false, false, List.of());
 
         assertThat(Mapper.describe(method)).isEqualTo("run now, dans le constructeur (B)");

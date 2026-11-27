@@ -383,7 +383,9 @@ public final class SpoonAnalyzer {
             position.isValidPosition() ? position.getLine() : 0,
             position.isValidPosition() ? position.getEndLine() : 0,
             position.isValidPosition() ? position.getSourceEnd() - position.getSourceStart() + 1 : 0,
-            summary(method.getDocComment()), enclosingMethod(owner), usesUi, uiContext, listenerCallback, registersListeners, inputReads,
+            summary(method.getDocComment()), method.isStatic(),
+            method.getParameters().stream().map(p -> erasure(p.getType())).toList(), erasure(method.getType()),
+            enclosingMethod(owner), usesUi, uiContext, listenerCallback, registersListeners, inputReads,
             decisions.business, decisions.ui, arithmetic(method, uiContext), decisions.conditions, thrown(method),
             sql, List.copyOf(tables), jdbc, fileAccess, List.copyOf(calls));
     }
@@ -666,6 +668,33 @@ public final class SpoonAnalyzer {
 
     // --- helpers ---------------------------------------------------------------------------
 
+    /** The erased qualified name of a type: {@code java.util.List}, {@code int[]}, {@code java.lang.Object} for a type variable. */
+    static String erasure(CtTypeReference<?> type) {
+        if (type == null) {
+            return "java.lang.Object";
+        }
+        if (type instanceof CtArrayTypeReference<?> array) {
+            return erasure(array.getComponentType()) + "[]";
+        }
+        if (type instanceof spoon.reflect.reference.CtTypeParameterReference parameter) {
+            CtTypeReference<?> bound = parameter.getBoundingType();
+            return bound == null || bound == parameter ? "java.lang.Object" : erasure(bound);
+        }
+        return type.getQualifiedName();
+    }
+
+    /** A concrete class, top-level or static nested, with a constructor without parameter. */
+    private static boolean instantiable(CtType<?> type) {
+        if (!(type instanceof spoon.reflect.declaration.CtClass<?> clazz) || type instanceof CtEnum<?>
+            || type instanceof CtRecord || clazz.isAbstract() || clazz.isAnonymous() || clazz.isLocalType()) {
+            return false;
+        }
+        if (!clazz.isTopLevel() && !clazz.isStatic()) {
+            return false;
+        }
+        return clazz.getConstructors().stream().anyMatch(c -> c.getParameters().isEmpty());
+    }
+
     /** The method that declares an anonymous or local class; null for a member or top-level type. */
     private static String enclosingMethod(CtType<?> type) {
         if (!type.isAnonymous() && !type.isLocalType()) {
@@ -741,7 +770,7 @@ public final class SpoonAnalyzer {
         SourcePosition position = type.getPosition();
         return new TypeFact(type.getQualifiedName(), file(position), position.isValidPosition() ? position.getLine() : 0,
             kind, superclass == null ? null : superclass.getQualifiedName(), interfaces,
-            isUi(type.getReference()), isModel(type), methods);
+            isUi(type.getReference()), isModel(type), methods, instantiable(type));
     }
 
     private AnalysisFacts.Summary summary(List<TypeFact> types, List<MethodFact> methods) {

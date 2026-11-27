@@ -36,3 +36,9 @@ domains:
     packages: ["com.unicenta.data.**"]
   - name: devices
     packages: ["com.unicenta.pos.printer.**", "com.unicenta.pos.scale.**", "com.unicenta.pos.scanpal2.**", "com.unicenta.pos.comm.**"]
+# How to run the original code: the Maven build of tools/ (JDK 11, see docs/phase-0-cadrage.md)
+runtime:
+  javaHome: ../tools/jdk-11.0.33.1+1
+  classes: ["unicenta-opos/target/classes"]
+  libraries: ["unicenta-opos/target/lib/*.jar"]
+  jvmArgs: ["-Djava.awt.headless=true", "-Duser.timezone=UTC", "-Duser.language=en", "-Duser.country=US"]

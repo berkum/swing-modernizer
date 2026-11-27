@@ -70,3 +70,14 @@ domains:
     packages: ["com.projectlibre1.exchange.**", "com.projectlibre1.server.**"]
   - name: interface
     packages: ["com.projectlibre1.pm.graphic.**", "com.projectlibre1.graphic.**", "com.projectlibre1.dialog.**", "com.projectlibre1.menu.**", "com.projectlibre1.toolbar.**"]
+# How to run the original code for the characterization (compiled by `gradlew :spikes:projectlibre-headless:engine:jar`)
+runtime:
+  classes: ["../spikes/projectlibre-headless/engine/build/libs/*.jar"]
+  libraries: ["projectlibre/projectlibre_contrib/lib/**/*.jar"]
+  jvmArgs: ["-Djava.awt.headless=true", "-Duser.timezone=UTC", "-Duser.language=en", "-Duser.country=US"]
+characterization:
+  scenarios:
+    - name: recalculate
+      driverSources: drivers/projectlibre
+      mainClass: migration.drivers.projectlibre.RecalculateSchedule
+      inputs: ["projectlibre/projectlibre_build/resources/samples/*.mpp"]

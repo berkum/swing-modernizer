@@ -1,4 +1,4 @@
-package migration.legacy.harness;
+package migration.drivers.projectlibre;
 
 /** Minimal, dependency-free JSON writer: the harness must not add libraries to the original classpath. */
 final class Json {

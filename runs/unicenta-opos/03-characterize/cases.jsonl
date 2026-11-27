@@ -1,0 +1,351 @@
+{"id":"sales-0073#1","type":"com.unicenta.pos.sales.restaurant.JTicketsBagRestaurantRes$CompareReservations","method":"compare","parameters":["java.lang.Object","java.lang.Object"],"args":[null,null]}
+{"id":"sales-0113#1","type":"com.unicenta.pos.ticket.ProductInfoExt","method":"getPriceSellTax","parameters":["com.unicenta.pos.ticket.TaxInfo"],"args":[null]}
+{"id":"sales-0114#1","type":"com.unicenta.pos.ticket.Signumprovider","method":"correctSignum","parameters":["java.lang.Object","java.lang.Double"],"args":[null,1.0]}
+{"id":"sales-0114#2","type":"com.unicenta.pos.ticket.Signumprovider","method":"correctSignum","parameters":["java.lang.Object","java.lang.Double"],"args":[null,-1.0]}
+{"id":"sales-0114#3","type":"com.unicenta.pos.ticket.Signumprovider","method":"correctSignum","parameters":["java.lang.Object","java.lang.Double"],"args":[null,0.5]}
+{"id":"sales-0114#4","type":"com.unicenta.pos.ticket.Signumprovider","method":"correctSignum","parameters":["java.lang.Object","java.lang.Double"],"args":[null,100.0]}
+{"id":"sales-0114#5","type":"com.unicenta.pos.ticket.Signumprovider","method":"correctSignum","parameters":["java.lang.Object","java.lang.Double"],"args":[null,null]}
+{"id":"sales-0114#6","type":"com.unicenta.pos.ticket.Signumprovider","method":"correctSignum","parameters":["java.lang.Object","java.lang.Double"],"args":[null,0.0]}
+{"id":"sales-0115#1","type":"com.unicenta.pos.ticket.TicketInfo","method":"VoucherReturned","parameters":[],"args":[]}
+{"id":"sales-0116#1","type":"com.unicenta.pos.ticket.TicketInfo","method":"getArticlesCount","parameters":[],"args":[]}
+{"id":"sales-0117#1","type":"com.unicenta.pos.ticket.TicketInfo","method":"getName","parameters":["java.lang.Object"],"args":[null]}
+{"id":"sales-0118#1","type":"com.unicenta.pos.ticket.TicketInfo","method":"getReturnMessage","parameters":[],"args":[]}
+{"id":"sales-0119#1","type":"com.unicenta.pos.ticket.TicketInfo","method":"getServiceCharge","parameters":[],"args":[]}
+{"id":"sales-0120#1","type":"com.unicenta.pos.ticket.TicketInfo","method":"getSubTotal","parameters":[],"args":[]}
+{"id":"sales-0121#1","type":"com.unicenta.pos.ticket.TicketInfo","method":"getTax","parameters":[],"args":[]}
+{"id":"sales-0122#1","type":"com.unicenta.pos.ticket.TicketInfo","method":"getTaxLine","parameters":["com.unicenta.pos.ticket.TaxInfo"],"args":[null]}
+{"id":"sales-0123#1","type":"com.unicenta.pos.ticket.TicketInfo","method":"getTaxLines","parameters":[],"args":[]}
+{"id":"sales-0124#1","type":"com.unicenta.pos.ticket.TicketInfo","method":"getTotal","parameters":[],"args":[]}
+{"id":"sales-0125#1","type":"com.unicenta.pos.ticket.TicketInfo","method":"getTotalPaid","parameters":[],"args":[]}
+{"id":"sales-0126#1","type":"com.unicenta.pos.ticket.TicketInfo","method":"getTransactionID","parameters":[],"args":[]}
+{"id":"sales-0127#1","type":"com.unicenta.pos.ticket.TicketInfo","method":"printId","parameters":[],"args":[]}
+{"id":"sales-0128#1","type":"com.unicenta.pos.ticket.TicketInfo","method":"refreshLines","parameters":[],"args":[]}
+{"id":"sales-0129#1","type":"com.unicenta.pos.ticket.TicketInfo","method":"setTicketStatus","parameters":["int"],"args":[0]}
+{"id":"sales-0129#2","type":"com.unicenta.pos.ticket.TicketInfo","method":"setTicketStatus","parameters":["int"],"args":[1]}
+{"id":"sales-0129#3","type":"com.unicenta.pos.ticket.TicketInfo","method":"setTicketStatus","parameters":["int"],"args":[-1]}
+{"id":"sales-0129#4","type":"com.unicenta.pos.ticket.TicketInfo","method":"setTicketStatus","parameters":["int"],"args":[7]}
+{"id":"sales-0129#5","type":"com.unicenta.pos.ticket.TicketInfo","method":"setTicketStatus","parameters":["int"],"args":[100]}
+{"id":"sales-0130#1","type":"com.unicenta.pos.ticket.TicketLineInfo","method":"getNewPrice","parameters":[],"args":[]}
+{"id":"sales-0131#1","type":"com.unicenta.pos.ticket.TicketLineInfo","method":"getPriceTax","parameters":[],"args":[]}
+{"id":"sales-0132#1","type":"com.unicenta.pos.ticket.TicketLineInfo","method":"getSubValue","parameters":[],"args":[]}
+{"id":"sales-0133#1","type":"com.unicenta.pos.ticket.TicketLineInfo","method":"getTax","parameters":[],"args":[]}
+{"id":"sales-0134#1","type":"com.unicenta.pos.ticket.TicketLineInfo","method":"getValue","parameters":[],"args":[]}
+{"id":"sales-0135#1","type":"com.unicenta.pos.ticket.TicketLineInfo","method":"setPriceTax","parameters":["double"],"args":[0.0]}
+{"id":"sales-0135#2","type":"com.unicenta.pos.ticket.TicketLineInfo","method":"setPriceTax","parameters":["double"],"args":[1.0]}
+{"id":"sales-0135#3","type":"com.unicenta.pos.ticket.TicketLineInfo","method":"setPriceTax","parameters":["double"],"args":[-1.0]}
+{"id":"sales-0135#4","type":"com.unicenta.pos.ticket.TicketLineInfo","method":"setPriceTax","parameters":["double"],"args":[0.5]}
+{"id":"sales-0135#5","type":"com.unicenta.pos.ticket.TicketLineInfo","method":"setPriceTax","parameters":["double"],"args":[100.0]}
+{"id":"sales-0136#1","type":"com.unicenta.pos.ticket.TicketLineInfo1","method":"getPriceTax","parameters":[],"args":[]}
+{"id":"sales-0137#1","type":"com.unicenta.pos.ticket.TicketLineInfo1","method":"getSubValue","parameters":[],"args":[]}
+{"id":"sales-0138#1","type":"com.unicenta.pos.ticket.TicketLineInfo1","method":"getTax","parameters":[],"args":[]}
+{"id":"sales-0139#1","type":"com.unicenta.pos.ticket.TicketLineInfo1","method":"getValue","parameters":[],"args":[]}
+{"id":"sales-0140#1","type":"com.unicenta.pos.ticket.TicketLineInfo1","method":"setPriceTax","parameters":["double"],"args":[0.0]}
+{"id":"sales-0140#2","type":"com.unicenta.pos.ticket.TicketLineInfo1","method":"setPriceTax","parameters":["double"],"args":[1.0]}
+{"id":"sales-0140#3","type":"com.unicenta.pos.ticket.TicketLineInfo1","method":"setPriceTax","parameters":["double"],"args":[-1.0]}
+{"id":"sales-0140#4","type":"com.unicenta.pos.ticket.TicketLineInfo1","method":"setPriceTax","parameters":["double"],"args":[0.5]}
+{"id":"sales-0140#5","type":"com.unicenta.pos.ticket.TicketLineInfo1","method":"setPriceTax","parameters":["double"],"args":[100.0]}
+{"id":"payment-0005#1","type":"com.unicenta.pos.payment.MagCardReaderFac","method":"getMagCardReader","parameters":["java.lang.String"],"args":[""]}
+{"id":"payment-0005#2","type":"com.unicenta.pos.payment.MagCardReaderFac","method":"getMagCardReader","parameters":["java.lang.String"],"args":["a"]}
+{"id":"payment-0005#3","type":"com.unicenta.pos.payment.MagCardReaderFac","method":"getMagCardReader","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"payment-0005#4","type":"com.unicenta.pos.payment.MagCardReaderFac","method":"getMagCardReader","parameters":["java.lang.String"],"args":[null]}
+{"id":"payment-0006#1","type":"com.unicenta.pos.payment.MagCardReaderGeneric","method":"appendChar","parameters":["char"],"args":["a"]}
+{"id":"payment-0006#2","type":"com.unicenta.pos.payment.MagCardReaderGeneric","method":"appendChar","parameters":["char"],"args":["0"]}
+{"id":"payment-0007#1","type":"com.unicenta.pos.payment.MagCardReaderGeneric","method":"checkTracks","parameters":[],"args":[]}
+{"id":"payment-0008#1","type":"com.unicenta.pos.payment.MagCardReaderGeneric","method":"formatHolderName","parameters":["java.lang.String"],"args":[""]}
+{"id":"payment-0008#2","type":"com.unicenta.pos.payment.MagCardReaderGeneric","method":"formatHolderName","parameters":["java.lang.String"],"args":["a"]}
+{"id":"payment-0008#3","type":"com.unicenta.pos.payment.MagCardReaderGeneric","method":"formatHolderName","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"payment-0008#4","type":"com.unicenta.pos.payment.MagCardReaderGeneric","method":"formatHolderName","parameters":["java.lang.String"],"args":[null]}
+{"id":"payment-0009#1","type":"com.unicenta.pos.payment.MagCardReaderGeneric","method":"getEncryptedCardData","parameters":[],"args":[]}
+{"id":"payment-0010#1","type":"com.unicenta.pos.payment.MagCardReaderGeneric","method":"getEncryptionKey","parameters":[],"args":[]}
+{"id":"payment-0011#1","type":"com.unicenta.pos.payment.MagCardReaderIntelligent","method":"appendChar","parameters":["char"],"args":["a"]}
+{"id":"payment-0011#2","type":"com.unicenta.pos.payment.MagCardReaderIntelligent","method":"appendChar","parameters":["char"],"args":["0"]}
+{"id":"payment-0012#1","type":"com.unicenta.pos.payment.PaymentGatewayFac","method":"getPaymentGateway","parameters":["com.unicenta.pos.forms.AppProperties"],"args":[null]}
+{"id":"payment-0019#1","type":"com.unicenta.pos.payment.PaymentInfoList","method":"getTotal","parameters":[],"args":[]}
+{"id":"payment-0026#1","type":"com.unicenta.pos.payment.PaymentInfoTicket","method":"getChange","parameters":[],"args":[]}
+{"id":"payment-0027#1","type":"com.unicenta.pos.payment.PaymentInfoTicket","method":"printChange","parameters":[],"args":[]}
+{"id":"data-access-0032#1","type":"com.unicenta.data.loader.DataWriteUtils","method":"getEscaped","parameters":["java.lang.String"],"args":[""]}
+{"id":"data-access-0032#2","type":"com.unicenta.data.loader.DataWriteUtils","method":"getEscaped","parameters":["java.lang.String"],"args":["a"]}
+{"id":"data-access-0032#3","type":"com.unicenta.data.loader.DataWriteUtils","method":"getEscaped","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"data-access-0032#4","type":"com.unicenta.data.loader.DataWriteUtils","method":"getEscaped","parameters":["java.lang.String"],"args":[null]}
+{"id":"data-access-0033#1","type":"com.unicenta.data.loader.DataWriteUtils","method":"getSQLValue","parameters":["java.lang.Boolean"],"args":[true]}
+{"id":"data-access-0033#2","type":"com.unicenta.data.loader.DataWriteUtils","method":"getSQLValue","parameters":["java.lang.Boolean"],"args":[false]}
+{"id":"data-access-0033#3","type":"com.unicenta.data.loader.DataWriteUtils","method":"getSQLValue","parameters":["java.lang.Boolean"],"args":[null]}
+{"id":"data-access-0034#1","type":"com.unicenta.data.loader.DataWriteUtils","method":"getSQLValue","parameters":["java.lang.Object"],"args":[null]}
+{"id":"data-access-0035#1","type":"com.unicenta.data.loader.ImageUtils","method":"bytes2hex","parameters":["byte[]"],"args":[[]]}
+{"id":"data-access-0035#2","type":"com.unicenta.data.loader.ImageUtils","method":"bytes2hex","parameters":["byte[]"],"args":[[0,1]]}
+{"id":"data-access-0035#3","type":"com.unicenta.data.loader.ImageUtils","method":"bytes2hex","parameters":["byte[]"],"args":[null]}
+{"id":"data-access-0036#1","type":"com.unicenta.data.loader.ImageUtils","method":"readStream","parameters":["java.io.InputStream"],"args":[null]}
+{"id":"data-access-0049#1","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"ensurePlace","parameters":["int"],"args":[0]}
+{"id":"data-access-0049#2","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"ensurePlace","parameters":["int"],"args":[1]}
+{"id":"data-access-0049#3","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"ensurePlace","parameters":["int"],"args":[-1]}
+{"id":"data-access-0049#4","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"ensurePlace","parameters":["int"],"args":[7]}
+{"id":"data-access-0049#5","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"ensurePlace","parameters":["int"],"args":[100]}
+{"id":"data-access-0050#1","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setBoolean","parameters":["int","java.lang.Boolean"],"args":[0,false]}
+{"id":"data-access-0050#2","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setBoolean","parameters":["int","java.lang.Boolean"],"args":[1,null]}
+{"id":"data-access-0050#3","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setBoolean","parameters":["int","java.lang.Boolean"],"args":[-1,true]}
+{"id":"data-access-0050#4","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setBoolean","parameters":["int","java.lang.Boolean"],"args":[7,false]}
+{"id":"data-access-0050#5","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setBoolean","parameters":["int","java.lang.Boolean"],"args":[100,null]}
+{"id":"data-access-0051#1","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setBytes","parameters":["int","byte[]"],"args":[0,[0,1]]}
+{"id":"data-access-0051#2","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setBytes","parameters":["int","byte[]"],"args":[1,null]}
+{"id":"data-access-0051#3","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setBytes","parameters":["int","byte[]"],"args":[-1,[]]}
+{"id":"data-access-0051#4","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setBytes","parameters":["int","byte[]"],"args":[7,[0,1]]}
+{"id":"data-access-0051#5","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setBytes","parameters":["int","byte[]"],"args":[100,null]}
+{"id":"data-access-0052#1","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setDouble","parameters":["int","java.lang.Double"],"args":[0,1.0]}
+{"id":"data-access-0052#2","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setDouble","parameters":["int","java.lang.Double"],"args":[1,-1.0]}
+{"id":"data-access-0052#3","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setDouble","parameters":["int","java.lang.Double"],"args":[-1,0.5]}
+{"id":"data-access-0052#4","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setDouble","parameters":["int","java.lang.Double"],"args":[7,100.0]}
+{"id":"data-access-0052#5","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setDouble","parameters":["int","java.lang.Double"],"args":[100,null]}
+{"id":"data-access-0052#6","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setDouble","parameters":["int","java.lang.Double"],"args":[0,0.0]}
+{"id":"data-access-0053#1","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setInt","parameters":["int","java.lang.Integer"],"args":[0,1]}
+{"id":"data-access-0053#2","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setInt","parameters":["int","java.lang.Integer"],"args":[1,-1]}
+{"id":"data-access-0053#3","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setInt","parameters":["int","java.lang.Integer"],"args":[-1,7]}
+{"id":"data-access-0053#4","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setInt","parameters":["int","java.lang.Integer"],"args":[7,100]}
+{"id":"data-access-0053#5","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setInt","parameters":["int","java.lang.Integer"],"args":[100,null]}
+{"id":"data-access-0053#6","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setInt","parameters":["int","java.lang.Integer"],"args":[0,0]}
+{"id":"data-access-0054#1","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setString","parameters":["int","java.lang.String"],"args":[0,"a"]}
+{"id":"data-access-0054#2","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setString","parameters":["int","java.lang.String"],"args":[1,"Test 1"]}
+{"id":"data-access-0054#3","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setString","parameters":["int","java.lang.String"],"args":[-1,null]}
+{"id":"data-access-0054#4","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setString","parameters":["int","java.lang.String"],"args":[7,""]}
+{"id":"data-access-0054#5","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setString","parameters":["int","java.lang.String"],"args":[100,"a"]}
+{"id":"data-access-0055#1","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setTimestamp","parameters":["int","java.util.Date"],"args":[0,null]}
+{"id":"data-access-0055#2","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setTimestamp","parameters":["int","java.util.Date"],"args":[1,null]}
+{"id":"data-access-0055#3","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setTimestamp","parameters":["int","java.util.Date"],"args":[-1,null]}
+{"id":"data-access-0055#4","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setTimestamp","parameters":["int","java.util.Date"],"args":[7,null]}
+{"id":"data-access-0055#5","type":"com.unicenta.data.loader.MetaSentence$MetaParameter","method":"setTimestamp","parameters":["int","java.util.Date"],"args":[100,null]}
+{"id":"data-access-0106#1","type":"com.unicenta.data.loader.SerializerWriteString","method":"writeValues","parameters":["com.unicenta.data.loader.DataWrite","java.lang.Object"],"args":[null,null]}
+{"id":"data-access-0133#1","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"ensurePlace","parameters":["int"],"args":[0]}
+{"id":"data-access-0133#2","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"ensurePlace","parameters":["int"],"args":[1]}
+{"id":"data-access-0133#3","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"ensurePlace","parameters":["int"],"args":[-1]}
+{"id":"data-access-0133#4","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"ensurePlace","parameters":["int"],"args":[7]}
+{"id":"data-access-0133#5","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"ensurePlace","parameters":["int"],"args":[100]}
+{"id":"data-access-0134#1","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setBoolean","parameters":["int","java.lang.Boolean"],"args":[0,false]}
+{"id":"data-access-0134#2","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setBoolean","parameters":["int","java.lang.Boolean"],"args":[1,null]}
+{"id":"data-access-0134#3","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setBoolean","parameters":["int","java.lang.Boolean"],"args":[-1,true]}
+{"id":"data-access-0134#4","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setBoolean","parameters":["int","java.lang.Boolean"],"args":[7,false]}
+{"id":"data-access-0134#5","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setBoolean","parameters":["int","java.lang.Boolean"],"args":[100,null]}
+{"id":"data-access-0135#1","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setBytes","parameters":["int","byte[]"],"args":[0,[0,1]]}
+{"id":"data-access-0135#2","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setBytes","parameters":["int","byte[]"],"args":[1,null]}
+{"id":"data-access-0135#3","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setBytes","parameters":["int","byte[]"],"args":[-1,[]]}
+{"id":"data-access-0135#4","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setBytes","parameters":["int","byte[]"],"args":[7,[0,1]]}
+{"id":"data-access-0135#5","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setBytes","parameters":["int","byte[]"],"args":[100,null]}
+{"id":"data-access-0136#1","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setDouble","parameters":["int","java.lang.Double"],"args":[0,1.0]}
+{"id":"data-access-0136#2","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setDouble","parameters":["int","java.lang.Double"],"args":[1,-1.0]}
+{"id":"data-access-0136#3","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setDouble","parameters":["int","java.lang.Double"],"args":[-1,0.5]}
+{"id":"data-access-0136#4","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setDouble","parameters":["int","java.lang.Double"],"args":[7,100.0]}
+{"id":"data-access-0136#5","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setDouble","parameters":["int","java.lang.Double"],"args":[100,null]}
+{"id":"data-access-0136#6","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setDouble","parameters":["int","java.lang.Double"],"args":[0,0.0]}
+{"id":"data-access-0137#1","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setInt","parameters":["int","java.lang.Integer"],"args":[0,1]}
+{"id":"data-access-0137#2","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setInt","parameters":["int","java.lang.Integer"],"args":[1,-1]}
+{"id":"data-access-0137#3","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setInt","parameters":["int","java.lang.Integer"],"args":[-1,7]}
+{"id":"data-access-0137#4","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setInt","parameters":["int","java.lang.Integer"],"args":[7,100]}
+{"id":"data-access-0137#5","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setInt","parameters":["int","java.lang.Integer"],"args":[100,null]}
+{"id":"data-access-0137#6","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setInt","parameters":["int","java.lang.Integer"],"args":[0,0]}
+{"id":"data-access-0138#1","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setObject","parameters":["int","java.lang.Object"],"args":[0,null]}
+{"id":"data-access-0138#2","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setObject","parameters":["int","java.lang.Object"],"args":[1,null]}
+{"id":"data-access-0138#3","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setObject","parameters":["int","java.lang.Object"],"args":[-1,null]}
+{"id":"data-access-0138#4","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setObject","parameters":["int","java.lang.Object"],"args":[7,null]}
+{"id":"data-access-0138#5","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setObject","parameters":["int","java.lang.Object"],"args":[100,null]}
+{"id":"data-access-0139#1","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setString","parameters":["int","java.lang.String"],"args":[0,"a"]}
+{"id":"data-access-0139#2","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setString","parameters":["int","java.lang.String"],"args":[1,"Test 1"]}
+{"id":"data-access-0139#3","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setString","parameters":["int","java.lang.String"],"args":[-1,null]}
+{"id":"data-access-0139#4","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setString","parameters":["int","java.lang.String"],"args":[7,""]}
+{"id":"data-access-0139#5","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setString","parameters":["int","java.lang.String"],"args":[100,"a"]}
+{"id":"data-access-0140#1","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setTimestamp","parameters":["int","java.util.Date"],"args":[0,null]}
+{"id":"data-access-0140#2","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setTimestamp","parameters":["int","java.util.Date"],"args":[1,null]}
+{"id":"data-access-0140#3","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setTimestamp","parameters":["int","java.util.Date"],"args":[-1,null]}
+{"id":"data-access-0140#4","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setTimestamp","parameters":["int","java.util.Date"],"args":[7,null]}
+{"id":"data-access-0140#5","type":"com.unicenta.data.loader.VectorerBuilder$SerializableToArray","method":"setTimestamp","parameters":["int","java.util.Date"],"args":[100,null]}
+{"id":"devices-0005#1","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignBarCode","parameters":["java.lang.String","int"],"args":["",1]}
+{"id":"devices-0005#2","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignBarCode","parameters":["java.lang.String","int"],"args":["a",-1]}
+{"id":"devices-0005#3","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignBarCode","parameters":["java.lang.String","int"],"args":["Test 1",7]}
+{"id":"devices-0005#4","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignBarCode","parameters":["java.lang.String","int"],"args":[null,100]}
+{"id":"devices-0005#5","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignBarCode","parameters":["java.lang.String","int"],"args":["",0]}
+{"id":"devices-0006#1","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignCenter","parameters":["java.lang.String","int"],"args":["",1]}
+{"id":"devices-0006#2","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignCenter","parameters":["java.lang.String","int"],"args":["a",-1]}
+{"id":"devices-0006#3","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignCenter","parameters":["java.lang.String","int"],"args":["Test 1",7]}
+{"id":"devices-0006#4","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignCenter","parameters":["java.lang.String","int"],"args":[null,100]}
+{"id":"devices-0006#5","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignCenter","parameters":["java.lang.String","int"],"args":["",0]}
+{"id":"devices-0007#1","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignLeft","parameters":["java.lang.String","int"],"args":["",1]}
+{"id":"devices-0007#2","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignLeft","parameters":["java.lang.String","int"],"args":["a",-1]}
+{"id":"devices-0007#3","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignLeft","parameters":["java.lang.String","int"],"args":["Test 1",7]}
+{"id":"devices-0007#4","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignLeft","parameters":["java.lang.String","int"],"args":[null,100]}
+{"id":"devices-0007#5","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignLeft","parameters":["java.lang.String","int"],"args":["",0]}
+{"id":"devices-0008#1","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignRight","parameters":["java.lang.String","int"],"args":["",1]}
+{"id":"devices-0008#2","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignRight","parameters":["java.lang.String","int"],"args":["a",-1]}
+{"id":"devices-0008#3","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignRight","parameters":["java.lang.String","int"],"args":["Test 1",7]}
+{"id":"devices-0008#4","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignRight","parameters":["java.lang.String","int"],"args":[null,100]}
+{"id":"devices-0008#5","type":"com.unicenta.pos.printer.DeviceTicket","method":"alignRight","parameters":["java.lang.String","int"],"args":["",0]}
+{"id":"devices-0009#1","type":"com.unicenta.pos.printer.DeviceTicket","method":"getWhiteString","parameters":["int","char"],"args":[0,"0"]}
+{"id":"devices-0009#2","type":"com.unicenta.pos.printer.DeviceTicket","method":"getWhiteString","parameters":["int","char"],"args":[1,"a"]}
+{"id":"devices-0009#3","type":"com.unicenta.pos.printer.DeviceTicket","method":"getWhiteString","parameters":["int","char"],"args":[-1,"0"]}
+{"id":"devices-0009#4","type":"com.unicenta.pos.printer.DeviceTicket","method":"getWhiteString","parameters":["int","char"],"args":[7,"a"]}
+{"id":"devices-0009#5","type":"com.unicenta.pos.printer.DeviceTicket","method":"getWhiteString","parameters":["int","char"],"args":[100,"0"]}
+{"id":"devices-0010#1","type":"com.unicenta.pos.printer.DeviceTicket","method":"transNumber","parameters":["java.lang.String"],"args":[""]}
+{"id":"devices-0010#2","type":"com.unicenta.pos.printer.DeviceTicket","method":"transNumber","parameters":["java.lang.String"],"args":["a"]}
+{"id":"devices-0010#3","type":"com.unicenta.pos.printer.DeviceTicket","method":"transNumber","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"devices-0010#4","type":"com.unicenta.pos.printer.DeviceTicket","method":"transNumber","parameters":["java.lang.String"],"args":[null]}
+{"id":"devices-0011#1","type":"com.unicenta.pos.printer.DeviceTicket","method":"transNumberChar","parameters":["char"],"args":["a"]}
+{"id":"devices-0011#2","type":"com.unicenta.pos.printer.DeviceTicket","method":"transNumberChar","parameters":["char"],"args":["0"]}
+{"id":"devices-0012#1","type":"com.unicenta.pos.printer.DeviceTicket$PrinterWritterPool","method":"getPrinterWritter","parameters":["java.lang.String","java.lang.String"],"args":["","a"]}
+{"id":"devices-0012#2","type":"com.unicenta.pos.printer.DeviceTicket$PrinterWritterPool","method":"getPrinterWritter","parameters":["java.lang.String","java.lang.String"],"args":["a","Test 1"]}
+{"id":"devices-0012#3","type":"com.unicenta.pos.printer.DeviceTicket$PrinterWritterPool","method":"getPrinterWritter","parameters":["java.lang.String","java.lang.String"],"args":["Test 1",null]}
+{"id":"devices-0012#4","type":"com.unicenta.pos.printer.DeviceTicket$PrinterWritterPool","method":"getPrinterWritter","parameters":["java.lang.String","java.lang.String"],"args":[null,""]}
+{"id":"devices-0022#1","type":"com.unicenta.pos.printer.escpos.CodesStar","method":"printBarcode","parameters":["com.unicenta.pos.printer.escpos.PrinterWritter","java.lang.String","java.lang.String","java.lang.String"],"args":[null,"a","Test 1",null]}
+{"id":"devices-0022#2","type":"com.unicenta.pos.printer.escpos.CodesStar","method":"printBarcode","parameters":["com.unicenta.pos.printer.escpos.PrinterWritter","java.lang.String","java.lang.String","java.lang.String"],"args":[null,"Test 1",null,""]}
+{"id":"devices-0022#3","type":"com.unicenta.pos.printer.escpos.CodesStar","method":"printBarcode","parameters":["com.unicenta.pos.printer.escpos.PrinterWritter","java.lang.String","java.lang.String","java.lang.String"],"args":[null,null,"","a"]}
+{"id":"devices-0022#4","type":"com.unicenta.pos.printer.escpos.CodesStar","method":"printBarcode","parameters":["com.unicenta.pos.printer.escpos.PrinterWritter","java.lang.String","java.lang.String","java.lang.String"],"args":[null,"","a","Test 1"]}
+{"id":"devices-0033#1","type":"com.unicenta.pos.printer.escpos.UnicodeTranslatorEur","method":"transChar","parameters":["char"],"args":["a"]}
+{"id":"devices-0033#2","type":"com.unicenta.pos.printer.escpos.UnicodeTranslatorEur","method":"transChar","parameters":["char"],"args":["0"]}
+{"id":"devices-0034#1","type":"com.unicenta.pos.printer.escpos.UnicodeTranslatorInt","method":"transChar","parameters":["char"],"args":["a"]}
+{"id":"devices-0034#2","type":"com.unicenta.pos.printer.escpos.UnicodeTranslatorInt","method":"transChar","parameters":["char"],"args":["0"]}
+{"id":"devices-0035#1","type":"com.unicenta.pos.printer.escpos.UnicodeTranslatorStar","method":"transChar","parameters":["char"],"args":["a"]}
+{"id":"devices-0035#2","type":"com.unicenta.pos.printer.escpos.UnicodeTranslatorStar","method":"transChar","parameters":["char"],"args":["0"]}
+{"id":"devices-0036#1","type":"com.unicenta.pos.printer.escpos.UnicodeTranslatorSurePOS","method":"transChar","parameters":["char"],"args":["a"]}
+{"id":"devices-0036#2","type":"com.unicenta.pos.printer.escpos.UnicodeTranslatorSurePOS","method":"transChar","parameters":["char"],"args":["0"]}
+{"id":"devices-0047#1","type":"com.unicenta.pos.printer.ticket.MyPrinterState","method":"getLineMult","parameters":["int"],"args":[0]}
+{"id":"devices-0047#2","type":"com.unicenta.pos.printer.ticket.MyPrinterState","method":"getLineMult","parameters":["int"],"args":[1]}
+{"id":"devices-0047#3","type":"com.unicenta.pos.printer.ticket.MyPrinterState","method":"getLineMult","parameters":["int"],"args":[-1]}
+{"id":"devices-0047#4","type":"com.unicenta.pos.printer.ticket.MyPrinterState","method":"getLineMult","parameters":["int"],"args":[7]}
+{"id":"devices-0047#5","type":"com.unicenta.pos.printer.ticket.MyPrinterState","method":"getLineMult","parameters":["int"],"args":[100]}
+{"id":"devices-0062#1","type":"com.unicenta.pos.scale.ScaleFake","method":"readWeight","parameters":[],"args":[]}
+{"id":"devices-0076#1","type":"com.unicenta.pos.scanpal2.DeviceScannerFactory","method":"createInstance","parameters":["com.unicenta.pos.forms.AppProperties"],"args":[null]}
+{"id":"other-0003#1","type":"OWWatch","method":"main","parameters":["java.lang.String[]"],"args":[[]]}
+{"id":"other-0003#2","type":"OWWatch","method":"main","parameters":["java.lang.String[]"],"args":[["","a"]]}
+{"id":"other-0003#3","type":"OWWatch","method":"main","parameters":["java.lang.String[]"],"args":[null]}
+{"id":"other-0004#1","type":"com.unicenta.format.DoubleUtils","method":"fixDecimals","parameters":["java.lang.Number"],"args":[null]}
+{"id":"other-0006#1","type":"com.unicenta.format.Formats","method":"setCurrencyPattern","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0006#2","type":"com.unicenta.format.Formats","method":"setCurrencyPattern","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0006#3","type":"com.unicenta.format.Formats","method":"setCurrencyPattern","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0006#4","type":"com.unicenta.format.Formats","method":"setCurrencyPattern","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0007#1","type":"com.unicenta.format.Formats","method":"setDatePattern","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0007#2","type":"com.unicenta.format.Formats","method":"setDatePattern","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0007#3","type":"com.unicenta.format.Formats","method":"setDatePattern","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0007#4","type":"com.unicenta.format.Formats","method":"setDatePattern","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0008#1","type":"com.unicenta.format.Formats","method":"setDateTimePattern","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0008#2","type":"com.unicenta.format.Formats","method":"setDateTimePattern","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0008#3","type":"com.unicenta.format.Formats","method":"setDateTimePattern","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0008#4","type":"com.unicenta.format.Formats","method":"setDateTimePattern","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0009#1","type":"com.unicenta.format.Formats","method":"setDoublePattern","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0009#2","type":"com.unicenta.format.Formats","method":"setDoublePattern","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0009#3","type":"com.unicenta.format.Formats","method":"setDoublePattern","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0009#4","type":"com.unicenta.format.Formats","method":"setDoublePattern","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0010#1","type":"com.unicenta.format.Formats","method":"setIntegerPattern","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0010#2","type":"com.unicenta.format.Formats","method":"setIntegerPattern","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0010#3","type":"com.unicenta.format.Formats","method":"setIntegerPattern","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0010#4","type":"com.unicenta.format.Formats","method":"setIntegerPattern","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0011#1","type":"com.unicenta.format.Formats","method":"setPercentPattern","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0011#2","type":"com.unicenta.format.Formats","method":"setPercentPattern","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0011#3","type":"com.unicenta.format.Formats","method":"setPercentPattern","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0011#4","type":"com.unicenta.format.Formats","method":"setPercentPattern","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0012#1","type":"com.unicenta.format.Formats","method":"setTimePattern","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0012#2","type":"com.unicenta.format.Formats","method":"setTimePattern","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0012#3","type":"com.unicenta.format.Formats","method":"setTimePattern","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0012#4","type":"com.unicenta.format.Formats","method":"setTimePattern","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0013#1","type":"com.unicenta.format.Formats$FormatsPERCENT","method":"parseValueInt","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0013#2","type":"com.unicenta.format.Formats$FormatsPERCENT","method":"parseValueInt","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0013#3","type":"com.unicenta.format.Formats$FormatsPERCENT","method":"parseValueInt","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0013#4","type":"com.unicenta.format.Formats$FormatsPERCENT","method":"parseValueInt","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0032#1","type":"com.unicenta.pos.epm.DataLogicPresenceManagement","method":"BlockEmployee","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0032#2","type":"com.unicenta.pos.epm.DataLogicPresenceManagement","method":"BlockEmployee","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0032#3","type":"com.unicenta.pos.epm.DataLogicPresenceManagement","method":"BlockEmployee","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0032#4","type":"com.unicenta.pos.epm.DataLogicPresenceManagement","method":"BlockEmployee","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0033#1","type":"com.unicenta.pos.epm.DataLogicPresenceManagement","method":"IsCheckedIn","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0033#2","type":"com.unicenta.pos.epm.DataLogicPresenceManagement","method":"IsCheckedIn","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0033#3","type":"com.unicenta.pos.epm.DataLogicPresenceManagement","method":"IsCheckedIn","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0033#4","type":"com.unicenta.pos.epm.DataLogicPresenceManagement","method":"IsCheckedIn","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0034#1","type":"com.unicenta.pos.epm.DataLogicPresenceManagement","method":"IsOnBreak","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0034#2","type":"com.unicenta.pos.epm.DataLogicPresenceManagement","method":"IsOnBreak","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0034#3","type":"com.unicenta.pos.epm.DataLogicPresenceManagement","method":"IsOnBreak","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0034#4","type":"com.unicenta.pos.epm.DataLogicPresenceManagement","method":"IsOnBreak","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0035#1","type":"com.unicenta.pos.epm.DataLogicPresenceManagement","method":"IsOnLeave","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0035#2","type":"com.unicenta.pos.epm.DataLogicPresenceManagement","method":"IsOnLeave","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0035#3","type":"com.unicenta.pos.epm.DataLogicPresenceManagement","method":"IsOnLeave","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0035#4","type":"com.unicenta.pos.epm.DataLogicPresenceManagement","method":"IsOnLeave","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0048#1","type":"com.unicenta.pos.forms.BeanFactoryData","method":"init","parameters":["com.unicenta.pos.forms.AppView"],"args":[null]}
+{"id":"other-0081#1","type":"com.unicenta.pos.forms.DataLogicSystem","method":"setResource","parameters":["java.lang.String","int","byte[]"],"args":["",1,null]}
+{"id":"other-0081#2","type":"com.unicenta.pos.forms.DataLogicSystem","method":"setResource","parameters":["java.lang.String","int","byte[]"],"args":["a",-1,[]]}
+{"id":"other-0081#3","type":"com.unicenta.pos.forms.DataLogicSystem","method":"setResource","parameters":["java.lang.String","int","byte[]"],"args":["Test 1",7,[0,1]]}
+{"id":"other-0081#4","type":"com.unicenta.pos.forms.DataLogicSystem","method":"setResource","parameters":["java.lang.String","int","byte[]"],"args":[null,100,null]}
+{"id":"other-0081#5","type":"com.unicenta.pos.forms.DataLogicSystem","method":"setResource","parameters":["java.lang.String","int","byte[]"],"args":["",0,[]]}
+{"id":"other-0090#1","type":"com.unicenta.pos.forms.Payments","method":"addPayment","parameters":["java.lang.String","java.lang.Double","java.lang.Double","java.lang.String"],"args":["",1.0,-1.0,null]}
+{"id":"other-0090#2","type":"com.unicenta.pos.forms.Payments","method":"addPayment","parameters":["java.lang.String","java.lang.Double","java.lang.Double","java.lang.String"],"args":["a",-1.0,0.5,""]}
+{"id":"other-0090#3","type":"com.unicenta.pos.forms.Payments","method":"addPayment","parameters":["java.lang.String","java.lang.Double","java.lang.Double","java.lang.String"],"args":["Test 1",0.5,100.0,"a"]}
+{"id":"other-0090#4","type":"com.unicenta.pos.forms.Payments","method":"addPayment","parameters":["java.lang.String","java.lang.Double","java.lang.Double","java.lang.String"],"args":[null,100.0,null,"Test 1"]}
+{"id":"other-0090#5","type":"com.unicenta.pos.forms.Payments","method":"addPayment","parameters":["java.lang.String","java.lang.Double","java.lang.Double","java.lang.String"],"args":["",null,0.0,null]}
+{"id":"other-0090#6","type":"com.unicenta.pos.forms.Payments","method":"addPayment","parameters":["java.lang.String","java.lang.Double","java.lang.Double","java.lang.String"],"args":["a",0.0,1.0,""]}
+{"id":"other-0091#1","type":"com.unicenta.pos.forms.Payments","method":"addPayment","parameters":["java.lang.String","java.lang.Double","java.lang.Double","java.lang.String","java.lang.String","java.lang.String"],"args":["",1.0,-1.0,null,"","a"]}
+{"id":"other-0091#2","type":"com.unicenta.pos.forms.Payments","method":"addPayment","parameters":["java.lang.String","java.lang.Double","java.lang.Double","java.lang.String","java.lang.String","java.lang.String"],"args":["a",-1.0,0.5,"","a","Test 1"]}
+{"id":"other-0091#3","type":"com.unicenta.pos.forms.Payments","method":"addPayment","parameters":["java.lang.String","java.lang.Double","java.lang.Double","java.lang.String","java.lang.String","java.lang.String"],"args":["Test 1",0.5,100.0,"a","Test 1",null]}
+{"id":"other-0091#4","type":"com.unicenta.pos.forms.Payments","method":"addPayment","parameters":["java.lang.String","java.lang.Double","java.lang.Double","java.lang.String","java.lang.String","java.lang.String"],"args":[null,100.0,null,"Test 1",null,""]}
+{"id":"other-0091#5","type":"com.unicenta.pos.forms.Payments","method":"addPayment","parameters":["java.lang.String","java.lang.Double","java.lang.Double","java.lang.String","java.lang.String","java.lang.String"],"args":["",null,0.0,null,"","a"]}
+{"id":"other-0091#6","type":"com.unicenta.pos.forms.Payments","method":"addPayment","parameters":["java.lang.String","java.lang.Double","java.lang.Double","java.lang.String","java.lang.String","java.lang.String"],"args":["a",0.0,1.0,"","a","Test 1"]}
+{"id":"other-0107#1","type":"com.unicenta.pos.panels.PaymentsModel","method":"printSalesTotal","parameters":[],"args":[]}
+{"id":"other-0108#1","type":"com.unicenta.pos.panels.PaymentsModel$ProductSalesLine","method":"printProductPriceNet","parameters":[],"args":[]}
+{"id":"other-0109#1","type":"com.unicenta.pos.panels.PaymentsModel$ProductSalesLine","method":"printProductSubValue","parameters":[],"args":[]}
+{"id":"other-0110#1","type":"com.unicenta.pos.panels.PaymentsModel$ProductSalesLine","method":"readValues","parameters":["com.unicenta.data.loader.DataRead"],"args":[null]}
+{"id":"other-0111#1","type":"com.unicenta.pos.panels.PaymentsModel$SalesLine","method":"printTaxGross","parameters":[],"args":[]}
+{"id":"other-0112#1","type":"com.unicenta.pos.panels.PaymentsReprintModel","method":"printSalesTotal","parameters":[],"args":[]}
+{"id":"other-0113#1","type":"com.unicenta.pos.panels.PaymentsReprintModel$ProductSalesLine","method":"printProductPriceNet","parameters":[],"args":[]}
+{"id":"other-0114#1","type":"com.unicenta.pos.panels.PaymentsReprintModel$ProductSalesLine","method":"printProductSubValue","parameters":[],"args":[]}
+{"id":"other-0115#1","type":"com.unicenta.pos.panels.PaymentsReprintModel$ProductSalesLine","method":"readValues","parameters":["com.unicenta.data.loader.DataRead"],"args":[null]}
+{"id":"other-0116#1","type":"com.unicenta.pos.panels.PaymentsReprintModel$SalesLine","method":"printTaxGross","parameters":[],"args":[]}
+{"id":"other-0121#1","type":"com.unicenta.pos.scripting.ScriptEngineBeanshell","method":"eval","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0121#2","type":"com.unicenta.pos.scripting.ScriptEngineBeanshell","method":"eval","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0121#3","type":"com.unicenta.pos.scripting.ScriptEngineBeanshell","method":"eval","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0121#4","type":"com.unicenta.pos.scripting.ScriptEngineBeanshell","method":"eval","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0122#1","type":"com.unicenta.pos.scripting.ScriptEngineVelocity","method":"eval","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0122#2","type":"com.unicenta.pos.scripting.ScriptEngineVelocity","method":"eval","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0122#3","type":"com.unicenta.pos.scripting.ScriptEngineVelocity","method":"eval","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0122#4","type":"com.unicenta.pos.scripting.ScriptEngineVelocity","method":"eval","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0123#1","type":"com.unicenta.pos.scripting.ScriptFactory","method":"getScriptEngine","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0123#2","type":"com.unicenta.pos.scripting.ScriptFactory","method":"getScriptEngine","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0123#3","type":"com.unicenta.pos.scripting.ScriptFactory","method":"getScriptEngine","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0123#4","type":"com.unicenta.pos.scripting.ScriptFactory","method":"getScriptEngine","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0131#1","type":"com.unicenta.pos.util.ElapsedTimeBetweenDates","method":"computeDiff","parameters":["java.util.Date","java.util.Date"],"args":[null,null]}
+{"id":"other-0132#1","type":"com.unicenta.pos.util.ElapsedTimeBetweenDates","method":"main","parameters":["java.lang.String[]"],"args":[[]]}
+{"id":"other-0132#2","type":"com.unicenta.pos.util.ElapsedTimeBetweenDates","method":"main","parameters":["java.lang.String[]"],"args":[["","a"]]}
+{"id":"other-0132#3","type":"com.unicenta.pos.util.ElapsedTimeBetweenDates","method":"main","parameters":["java.lang.String[]"],"args":[null]}
+{"id":"other-0133#1","type":"com.unicenta.pos.util.FlatLookAndFeel","method":"getLafs","parameters":[],"args":[]}
+{"id":"other-0135#1","type":"com.unicenta.pos.util.Hashcypher","method":"authenticate","parameters":["java.lang.String","java.lang.String"],"args":["","a"]}
+{"id":"other-0135#2","type":"com.unicenta.pos.util.Hashcypher","method":"authenticate","parameters":["java.lang.String","java.lang.String"],"args":["a","Test 1"]}
+{"id":"other-0135#3","type":"com.unicenta.pos.util.Hashcypher","method":"authenticate","parameters":["java.lang.String","java.lang.String"],"args":["Test 1",null]}
+{"id":"other-0135#4","type":"com.unicenta.pos.util.Hashcypher","method":"authenticate","parameters":["java.lang.String","java.lang.String"],"args":[null,""]}
+{"id":"other-0136#1","type":"com.unicenta.pos.util.Hashcypher","method":"hashString","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0136#2","type":"com.unicenta.pos.util.Hashcypher","method":"hashString","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0136#3","type":"com.unicenta.pos.util.Hashcypher","method":"hashString","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0136#4","type":"com.unicenta.pos.util.Hashcypher","method":"hashString","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0138#1","type":"com.unicenta.pos.util.LuhnAlgorithm","method":"checkCC","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0138#2","type":"com.unicenta.pos.util.LuhnAlgorithm","method":"checkCC","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0138#3","type":"com.unicenta.pos.util.LuhnAlgorithm","method":"checkCC","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0138#4","type":"com.unicenta.pos.util.LuhnAlgorithm","method":"checkCC","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0139#1","type":"com.unicenta.pos.util.OSValidator","method":"getOS","parameters":[],"args":[]}
+{"id":"other-0141#1","type":"com.unicenta.pos.util.ReportUtils","method":"getPrintNames","parameters":[],"args":[]}
+{"id":"other-0142#1","type":"com.unicenta.pos.util.ReportUtils","method":"getPrintService","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0142#2","type":"com.unicenta.pos.util.ReportUtils","method":"getPrintService","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0142#3","type":"com.unicenta.pos.util.ReportUtils","method":"getPrintService","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0142#4","type":"com.unicenta.pos.util.ReportUtils","method":"getPrintService","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0143#1","type":"com.unicenta.pos.util.RoundUtils","method":"round","parameters":["double"],"args":[0.0]}
+{"id":"other-0143#2","type":"com.unicenta.pos.util.RoundUtils","method":"round","parameters":["double"],"args":[1.0]}
+{"id":"other-0143#3","type":"com.unicenta.pos.util.RoundUtils","method":"round","parameters":["double"],"args":[-1.0]}
+{"id":"other-0143#4","type":"com.unicenta.pos.util.RoundUtils","method":"round","parameters":["double"],"args":[0.5]}
+{"id":"other-0143#5","type":"com.unicenta.pos.util.RoundUtils","method":"round","parameters":["double"],"args":[100.0]}
+{"id":"other-0146#1","type":"com.unicenta.pos.util.StringUtils","method":"byte2hex","parameters":["byte[]"],"args":[[]]}
+{"id":"other-0146#2","type":"com.unicenta.pos.util.StringUtils","method":"byte2hex","parameters":["byte[]"],"args":[[0,1]]}
+{"id":"other-0146#3","type":"com.unicenta.pos.util.StringUtils","method":"byte2hex","parameters":["byte[]"],"args":[null]}
+{"id":"other-0147#1","type":"com.unicenta.pos.util.StringUtils","method":"encodeXML","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0147#2","type":"com.unicenta.pos.util.StringUtils","method":"encodeXML","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0147#3","type":"com.unicenta.pos.util.StringUtils","method":"encodeXML","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0147#4","type":"com.unicenta.pos.util.StringUtils","method":"encodeXML","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0148#1","type":"com.unicenta.pos.util.StringUtils","method":"getCardNumber","parameters":[],"args":[]}
+{"id":"other-0149#1","type":"com.unicenta.pos.util.StringUtils","method":"hex2byte","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0149#2","type":"com.unicenta.pos.util.StringUtils","method":"hex2byte","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0149#3","type":"com.unicenta.pos.util.StringUtils","method":"hex2byte","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0149#4","type":"com.unicenta.pos.util.StringUtils","method":"hex2byte","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0150#1","type":"com.unicenta.pos.util.StringUtils","method":"isNumber","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0150#2","type":"com.unicenta.pos.util.StringUtils","method":"isNumber","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0150#3","type":"com.unicenta.pos.util.StringUtils","method":"isNumber","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0150#4","type":"com.unicenta.pos.util.StringUtils","method":"isNumber","parameters":["java.lang.String"],"args":[null]}
+{"id":"other-0151#1","type":"com.unicenta.pos.util.StringUtils","method":"readResource","parameters":["java.lang.String"],"args":[""]}
+{"id":"other-0151#2","type":"com.unicenta.pos.util.StringUtils","method":"readResource","parameters":["java.lang.String"],"args":["a"]}
+{"id":"other-0151#3","type":"com.unicenta.pos.util.StringUtils","method":"readResource","parameters":["java.lang.String"],"args":["Test 1"]}
+{"id":"other-0151#4","type":"com.unicenta.pos.util.StringUtils","method":"readResource","parameters":["java.lang.String"],"args":[null]}

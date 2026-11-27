@@ -72,7 +72,7 @@ public abstract class StepCommand extends CommonOptions implements Callable<Inte
 
         @Override
         StepAction action() {
-            return planned(Step.CHARACTERIZE, 2);
+            return new io.github.berkum.modernizer.steps.characterize.CharacterizeStep();
         }
     }
 

@@ -25,8 +25,15 @@ val engineJvmArgs = listOf(
     "-Duser.country=US",
 )
 
+// The sources are the scenario driver of ProjectLibre, kept with its configuration in corpus/drivers
+sourceSets {
+    main {
+        java.setSrcDirs(listOf(rootDir.resolve("corpus/drivers/projectlibre")))
+    }
+}
+
 application {
-    mainClass = "migration.legacy.harness.Harness"
+    mainClass = "migration.drivers.projectlibre.RecalculateSchedule"
     applicationDefaultJvmArgs = engineJvmArgs
 }
 

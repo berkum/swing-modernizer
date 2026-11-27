@@ -15,8 +15,10 @@ class ToolVersionTest {
 
     @Test
     void codeFingerprint_isTheSha256OfTheToolsCode_computedOnce() {
-        assertThat(ToolVersion.codeFingerprint()).matches("[0-9a-f]{64}").isSameAs(ToolVersion.codeFingerprint());
-        assertThat(ToolVersion.codeFingerprint()).isEqualTo(ToolVersion.fingerprintOf(ToolVersion.codeLocation()));
+        assertThat(ToolVersion.codeFingerprint()).matches("[0-9a-f]{128}").isSameAs(ToolVersion.codeFingerprint());
+        assertThat(ToolVersion.codeFingerprint()).isEqualTo(
+            ToolVersion.fingerprintOf(ToolVersion.codeLocation(ToolVersion.class))
+                + ToolVersion.fingerprintOf(ToolVersion.codeLocation(io.github.berkum.modernizer.runner.Runner.class)));
     }
 
     @Test

@@ -33,6 +33,8 @@ public final class ConfigLoader {
     /** Lowest and highest language levels the parser reads. */
     public static final int MIN_SOURCE_LEVEL = 8;
     public static final int MAX_SOURCE_LEVEL = 21;
+    public static final int DEFAULT_MAX_CASES_PER_METHOD = 12;
+    public static final long DEFAULT_CASE_TIMEOUT_MS = 5_000;
 
     static final Pattern NAME = Pattern.compile("[a-z0-9][a-z0-9-]*");
     static final String MSG_NOT_FOUND = "Configuration file not found: %s";
@@ -46,10 +48,20 @@ public final class ConfigLoader {
     static final String MSG_ENCODING = "%s: 'analysis.encoding' %s is not a character set known to Java";
     static final String MSG_DOMAIN = "%s: every domain needs a 'name' matching %s and at least one entry in 'packages'";
     static final String MSG_DUPLICATE_DOMAIN = "%s: domain '%s' is declared twice";
+    static final String MSG_RUNTIME = "%s: 'runtime.classes' is required when 'runtime' is given: the compiled code to run";
+    static final String MSG_SCENARIO = "%s: every scenario needs a 'name' matching %s, a 'mainClass', 'driverSources' and 'inputs'";
+    static final String MSG_CHARACTERIZATION = "%s: 'characterization.maxCasesPerMethod' and 'timeoutMs' must be greater than 0";
 
     /** The YAML form of the file; absent values take their default. */
     record File(String name, List<String> sourceRoots, List<String> excludes, List<String> classpath,
-                FileLicense license, FileAnalysis analysis, List<FileDomain> domains, FileAi ai) {}
+                FileLicense license, FileAnalysis analysis, List<FileDomain> domains, FileRuntime runtime,
+                FileCharacterization characterization, FileAi ai) {}
+
+    record FileRuntime(String javaHome, List<String> classes, List<String> libraries, List<String> jvmArgs, Integer release) {}
+
+    record FileCharacterization(Integer maxCasesPerMethod, Long timeoutMs, List<FileScenario> scenarios) {}
+
+    record FileScenario(String name, String driverSources, String mainClass, List<String> inputs) {}
 
     record FileAnalysis(Integer sourceLevel, String encoding, List<String> uiPackages, List<String> uiApplicationPackages) {}
 
@@ -74,7 +86,7 @@ public final class ConfigLoader {
             throw new ModernizerException(ExitCode.USAGE, String.format(MSG_UNREADABLE, file, e.getMessage()), e);
         }
         if (yaml.isBlank()) {
-            return validate(file, new File(null, null, null, null, null, null, null, null));
+            return validate(file, new File(null, null, null, null, null, null, null, null, null, null));
         }
         try {
             return validate(file, YAMLMapper.builder().build().readValue(yaml, File.class));
@@ -105,7 +117,39 @@ public final class ConfigLoader {
         }
         return new ProjectConfig(raw.name(), baseDir, sourceRoots, orEmpty(raw.excludes()),
             orEmpty(raw.classpath()), new License(raw.license().spdx(), raw.license().attribution()),
-            analysis(file, raw.analysis()), domains(file, raw.domains()), ai(file, raw.ai()));
+            analysis(file, raw.analysis()), domains(file, raw.domains()),
+            runtime(file, raw.runtime(), raw.analysis()), characterization(file, raw.characterization()), ai(file, raw.ai()));
+    }
+
+    private static ProjectConfig.Runtime runtime(Path file, FileRuntime raw, FileAnalysis analysis) {
+        if (raw == null) {
+            return null;
+        }
+        if (orEmpty(raw.classes()).isEmpty()) {
+            throw usage(MSG_RUNTIME, file);
+        }
+        int release = raw.release() != null ? raw.release()
+            : analysis != null && analysis.sourceLevel() != null ? analysis.sourceLevel() : DEFAULT_SOURCE_LEVEL;
+        return new ProjectConfig.Runtime(raw.javaHome(), List.copyOf(raw.classes()), orEmpty(raw.libraries()),
+            orEmpty(raw.jvmArgs()), release);
+    }
+
+    private static ProjectConfig.Characterization characterization(Path file, FileCharacterization raw) {
+        FileCharacterization c = raw == null ? new FileCharacterization(null, null, null) : raw;
+        int maxCases = c.maxCasesPerMethod() == null ? DEFAULT_MAX_CASES_PER_METHOD : c.maxCasesPerMethod();
+        long timeout = c.timeoutMs() == null ? DEFAULT_CASE_TIMEOUT_MS : c.timeoutMs();
+        if (maxCases <= 0 || timeout <= 0) {
+            throw usage(MSG_CHARACTERIZATION, file);
+        }
+        List<ProjectConfig.Scenario> scenarios = new ArrayList<>();
+        for (FileScenario s : c.scenarios() == null ? List.<FileScenario>of() : c.scenarios()) {
+            if (s == null || s.name() == null || !NAME.matcher(s.name()).matches() || s.mainClass() == null
+                || s.driverSources() == null || orEmpty(s.inputs()).isEmpty()) {
+                throw usage(MSG_SCENARIO, file, NAME.pattern());
+            }
+            scenarios.add(new ProjectConfig.Scenario(s.name(), s.driverSources(), s.mainClass(), List.copyOf(s.inputs())));
+        }
+        return new ProjectConfig.Characterization(maxCases, timeout, List.copyOf(scenarios));
     }
 
     private static Analysis analysis(Path file, FileAnalysis raw) {

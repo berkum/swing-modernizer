@@ -14,6 +14,11 @@ dependencies {
     implementation("fr.inria.gforge.spoon:spoon-core:11.5.0")
     // Spoon logs through SLF4J: silence it, the tool reports through its own output and metrics
     runtimeOnly("org.slf4j:slf4j-nop:2.0.17")
+    // The runner, put on the class path of the sandbox JVM that runs the original code
+    implementation(project(":tool-runner"))
+    // Which methods of the original code the characterization executed
+    implementation("org.jacoco:org.jacoco.core:0.8.16")
+    runtimeOnly("org.jacoco:org.jacoco.agent:0.8.16:runtime")
 }
 
 application {

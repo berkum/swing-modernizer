@@ -453,6 +453,24 @@ public final class FixtureApp {
                 void notYet() {
                     throw new UnsupportedOperationException("Not supported yet.");
                 }
+
+                int halt(int code) {
+                    if (code > 50) {
+                        System.exit(code);
+                    }
+                    return code;
+                }
+
+                long pause(long millis) throws InterruptedException {
+                    if (millis > 100_000) {
+                        Thread.sleep(millis);
+                    }
+                    return millis;
+                }
+
+                long stamp() {
+                    return System.currentTimeMillis() + 1;
+                }
             }
             """, false, false, false),
         new SourceFile("more", "app/domain/ReportWriter.java", """
@@ -523,7 +541,10 @@ public final class FixtureApp {
         Map.entry("app.domain.Edge#neg(boolean)", new Expected(Category.DOMAIN, DOMAIN_ORDERS, Entanglement.NONE)),
         Map.entry("app.domain.Edge#several(app.domain.Order)", new Expected(Category.DOMAIN, DOMAIN_ORDERS, Entanglement.NONE)),
         Map.entry("app.domain.Edge#name(java.lang.String,int)", new Expected(Category.DOMAIN, null, null)),
-        Map.entry("app.domain.Edge#notYet()", new Expected(Category.DOMAIN, null, null)));
+        Map.entry("app.domain.Edge#notYet()", new Expected(Category.DOMAIN, null, null)),
+        Map.entry("app.domain.Edge#halt(int)", new Expected(Category.DOMAIN, DOMAIN_ORDERS, Entanglement.NONE)),
+        Map.entry("app.domain.Edge#pause(long)", new Expected(Category.DOMAIN, DOMAIN_ORDERS, Entanglement.NONE)),
+        Map.entry("app.domain.Edge#stamp()", new Expected(Category.DOMAIN, DOMAIN_ORDERS, Entanglement.NONE)));
 
     private final Path dir;
 

@@ -20,7 +20,7 @@ L'outil est générique : ce qui est propre à une application passe par sa conf
 |---|---|
 | 0. Cadrage | **terminée** : [docs/phase-0-cadrage.md](docs/phase-0-cadrage.md) |
 | 1. Analyse et cartographie | **terminée** : [docs/phase-1-analyse-cartographie.md](docs/phase-1-analyse-cartographie.md) ; inventaires de [ProjectLibre](runs/projectlibre/02-map/inventaire-regles.md) et d'[uniCenta](runs/unicenta-opos/02-map/inventaire-regles.md) |
-| 2. Caractérisation | à faire |
+| 2. Caractérisation | **terminée, périmètre réduit** : [docs/phase-2-caracterisation.md](docs/phase-2-caracterisation.md) ; 1 797 cas et 3 scénarios de référence pour ProjectLibre |
 | 3. Extraction et génération | à faire |
 | 4. Vérification | à faire |
 | 5. Publication | à faire |
@@ -53,6 +53,7 @@ modernize approve  corpus/projectlibre.modernize.yaml   # plafond : l'estimé + 
 | … mêlées à l'interface | 6,7 % | 22,8 % |
 | Règles extractibles sans IA | 93,3 % | 77,2 % |
 | Précision du classement (échantillon relu) | 89 % | 97 % |
+| Règles couvertes par la caractérisation | 68,9 % | 20,4 % |
 
 ## Configuration d'une application
 

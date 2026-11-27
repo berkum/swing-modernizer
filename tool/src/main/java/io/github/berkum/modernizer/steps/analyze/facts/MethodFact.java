@@ -14,6 +14,9 @@ import java.util.List;
  * @param endLine             last line of the declaration
  * @param bytes               size of the declaration in the source
  * @param summary             first sentence of its Javadoc, if any
+ * @param staticMethod        declared {@code static}
+ * @param parameterTypes      erased qualified types of the parameters ({@code int}, {@code java.lang.String}, {@code a.B[]})
+ * @param returnType          erased qualified type of the result ({@code void} for none)
  * @param enclosingMethod     for a method of an anonymous or local class, the method that declares
  *                            that class (the place a reader looks for it)
  * @param usesUi              refers to an interface type (Swing, AWT, configured toolkits, the
@@ -45,6 +48,9 @@ public record MethodFact(
     int endLine,
     int bytes,
     String summary,
+    boolean staticMethod,
+    List<String> parameterTypes,
+    String returnType,
     String enclosingMethod,
     boolean usesUi,
     boolean uiContext,

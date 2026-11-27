@@ -230,18 +230,32 @@ class PipelineTest {
     }
 
     @Test
-    void stepNotWrittenYet_reportsItAndRecordsIt() {
+    void characterizeWithoutRuntime_isAUsageError_namingWhatIsMissing() {
         cli.run("analyze", app.config());
         cli.run("map", app.config());
 
         Cli.Result result = cli.run("characterize", app.config());
 
+        assertThat(result.exitCode()).isEqualTo(ExitCode.USAGE);
+        assertThat(result.err()).contains("has no 'runtime' in its configuration");
+        assertThat(events().getLast().outcome()).isEqualTo(MetricEvent.FAILED);
+    }
+
+    @Test
+    void stepNotWrittenYet_reportsItAndRecordsIt() {
+        FixtureApp compiled = CompiledFixture.create(tmp.resolve("compiled"));
+        Cli compiledCli = new Cli(tmp.resolve("compiled-runs"));
+        compiledCli.run("analyze", compiled.config());
+        compiledCli.run("map", compiled.config());
+        compiledCli.run("characterize", compiled.config());
+
+        Cli.Result result = compiledCli.run("extract", compiled.config());
+
         assertThat(result.exitCode()).isEqualTo(ExitCode.NOT_IMPLEMENTED);
-        assertThat(result.err()).contains("'characterize' is not implemented yet (planned for phase 2)");
-        StepManifest manifest = Json.read(workspace.resolve(Step.CHARACTERIZE.directory()).resolve(StepManifest.FILE_NAME),
-            StepManifest.class);
+        assertThat(result.err()).contains("'extract' is not implemented yet (planned for phase 3)");
+        Path extract = tmp.resolve("compiled-runs").resolve(FixtureApp.NAME).resolve(Step.EXTRACT.directory());
+        StepManifest manifest = Json.read(extract.resolve(StepManifest.FILE_NAME), StepManifest.class);
         assertThat(manifest.status()).isEqualTo(StepManifest.Status.NOT_IMPLEMENTED);
-        assertThat(events().getLast().outcome()).isEqualTo(MetricEvent.NOT_IMPLEMENTED);
     }
 
     @Test

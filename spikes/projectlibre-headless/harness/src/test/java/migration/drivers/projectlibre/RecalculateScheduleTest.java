@@ -1,4 +1,4 @@
-package migration.legacy.harness;
+package migration.drivers.projectlibre;
 
 import com.projectlibre1.pm.task.Project;
 import net.sf.mpxj.ProjectFile;
@@ -20,7 +20,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * Exit criterion of phase 0: the original engine opens each sample project shipped with
  * ProjectLibre and recalculates its schedule without its interface, deterministically.
  */
-class HarnessTest {
+class RecalculateScheduleTest {
 
     private static final Path SAMPLES = Path.of(System.getProperty("projectlibre.samples"));
 
@@ -35,7 +35,7 @@ class HarnessTest {
     @ParameterizedTest(name = "{0}")
     @MethodSource("samples")
     void sampleIsOpenedAndRecalculatedWithAllItsTasks(Path sample) throws Exception {
-        Project project = Harness.open(sample);
+        Project project = RecalculateSchedule.open(sample);
         project.recalculate();
 
         // The same file read by MPXJ on its own (task 0 is MPXJ's project summary, not a task)
@@ -43,22 +43,22 @@ class HarnessTest {
         long declaredTasks = reference.getTasks().stream()
             .filter(task -> task.getID() != null && task.getID() != 0)
             .count();
-        assertEquals(declaredTasks, Harness.tasks(project).size());
+        assertEquals(declaredTasks, RecalculateSchedule.tasks(project).size());
 
         Instant start = Instant.ofEpochMilli(project.getStart());
         Instant finish = Instant.ofEpochMilli(project.getEnd());
         assertTrue(start.isBefore(finish), () -> "start " + start + " is not before finish " + finish);
-        assertTrue(Harness.tasks(project).stream().anyMatch(task -> task.isCritical()), "no critical task");
+        assertTrue(RecalculateSchedule.tasks(project).stream().anyMatch(task -> task.isCritical()), "no critical task");
     }
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("samples")
     void recalculatingTwiceGivesTheSameResults(Path sample) throws Exception {
-        Project first = Harness.open(sample);
+        Project first = RecalculateSchedule.open(sample);
         first.recalculate();
-        Project second = Harness.open(sample);
+        Project second = RecalculateSchedule.open(sample);
         second.recalculate();
 
-        assertEquals(Harness.toJson(first), Harness.toJson(second));
+        assertEquals(RecalculateSchedule.toJson(first), RecalculateSchedule.toJson(second));
     }
 }
