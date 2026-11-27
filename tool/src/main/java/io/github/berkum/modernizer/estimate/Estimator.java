@@ -1,0 +1,75 @@
+package io.github.berkum.modernizer.estimate;
+
+import io.github.berkum.modernizer.ExitCode;
+import io.github.berkum.modernizer.ModernizerException;
+import io.github.berkum.modernizer.ai.Pricing;
+import io.github.berkum.modernizer.config.ProjectConfig;
+import io.github.berkum.modernizer.run.Json;
+import io.github.berkum.modernizer.run.Step;
+import io.github.berkum.modernizer.run.StepManifest;
+import io.github.berkum.modernizer.run.Workspace;
+import io.github.berkum.modernizer.steps.analyze.AnalyzeStep;
+import io.github.berkum.modernizer.steps.analyze.SourceInventory;
+
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Sizes the AI steps from the analysis, without calling the model.
+ * <p>Phase 0 sizing: the mapping step reads every source file of the application once, in one call
+ * per file; its input is the source size divided by {@code ai.bytesPerToken}, plus fixed
+ * instructions per call, and its output a ratio of the input. The later steps depend on the map
+ * and are not estimable before it. Phase 1 replaces the ratio by the token-counting API on the
+ * prompts actually planned, and the metrics compare every estimate with what was spent.
+ */
+public final class Estimator {
+
+    /** Tokens of the instructions sent with each call, before the source itself. */
+    public static final long INSTRUCTION_TOKENS_PER_CALL = 500;
+    public static final String METHOD =
+        "heuristic: source bytes / ai.bytesPerToken + " + INSTRUCTION_TOKENS_PER_CALL
+            + " instruction tokens per call; output = input x ai.outputTokensPerInput (not calibrated yet)";
+
+    static final String MSG_ANALYZE_FIRST = "No successful analysis of '%s': run 'modernize analyze' first";
+    static final String BASIS_MAP = "one call per source file of the application: %d files, %d bytes";
+    static final String BASIS_LATER = "depends on the outputs of '%s': estimable once it has run";
+
+    private final Pricing pricing;
+
+    public Estimator(Pricing pricing) {
+        this.pricing = pricing;
+    }
+
+    public Estimate estimate(Workspace workspace) {
+        ProjectConfig config = workspace.config();
+        StepManifest analysis = workspace.manifest(Step.ANALYZE)
+            .filter(manifest -> manifest.status() == StepManifest.Status.SUCCEEDED)
+            .orElseThrow(() -> new ModernizerException(ExitCode.MISSING_INPUT,
+                String.format(MSG_ANALYZE_FIRST, config.name())));
+        SourceInventory inventory = Json.read(
+            workspace.stepDirectory(Step.ANALYZE).resolve(AnalyzeStep.INVENTORY_FILE), SourceInventory.class);
+
+        List<StepEstimate> steps = new ArrayList<>();
+        for (Step step : Step.aiSteps()) {
+            steps.add(step == Step.MAP ? mapping(config, inventory) : notYetEstimable(step));
+        }
+        return new Estimate(config.name(), analysis.inputFingerprint(), config.ai().model(), METHOD,
+            Instant.now().toString(), steps);
+    }
+
+    private StepEstimate mapping(ProjectConfig config, SourceInventory inventory) {
+        long calls = inventory.application().files();
+        long inputTokens = (long) Math.ceil(inventory.application().bytes() / config.ai().bytesPerToken())
+            + calls * INSTRUCTION_TOKENS_PER_CALL;
+        long outputTokens = (long) Math.ceil(inputTokens * config.ai().outputTokensPerInput());
+        String basis = String.format(BASIS_MAP, inventory.application().files(), inventory.application().bytes());
+        return new StepEstimate(Step.MAP.id(), true, basis, calls, inputTokens, outputTokens,
+            pricing.cost(config.ai().model(), inputTokens, outputTokens));
+    }
+
+    private static StepEstimate notYetEstimable(Step step) {
+        String dependsOn = step.previous().orElseThrow().id();
+        return new StepEstimate(step.id(), false, String.format(BASIS_LATER, dependsOn), 0, 0, 0, 0);
+    }
+}

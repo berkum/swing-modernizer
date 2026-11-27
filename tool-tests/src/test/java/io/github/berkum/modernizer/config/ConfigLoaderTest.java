@@ -1,0 +1,163 @@
+package io.github.berkum.modernizer.config;
+
+import io.github.berkum.modernizer.ExitCode;
+import io.github.berkum.modernizer.FixtureApp;
+import io.github.berkum.modernizer.ModernizerException;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
+import java.nio.file.Path;
+import java.util.List;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+class ConfigLoaderTest {
+
+    @TempDir
+    Path tmp;
+
+    @Test
+    void validConfiguration_resolvesThePathsAgainstItsDirectory_andTakesTheAiDefaults() {
+        FixtureApp app = FixtureApp.create(tmp);
+
+        ProjectConfig config = ConfigLoader.load(app.config());
+
+        assertThat(config.name()).isEqualTo(FixtureApp.NAME);
+        assertThat(config.baseDir()).isEqualTo(app.dir().toAbsolutePath().normalize());
+        assertThat(config.sourceRoots())
+            .containsExactlyElementsOf(FixtureApp.ROOTS.stream().map(r -> app.dir().resolve(r).toAbsolutePath().normalize()).toList());
+        assertThat(config.excludes()).containsExactly(FixtureApp.EXCLUDE);
+        assertThat(config.classpath()).isEmpty();
+        assertThat(config.license()).isEqualTo(new ProjectConfig.License(FixtureApp.LICENSE, FixtureApp.ATTRIBUTION));
+        assertThat(config.ai()).isEqualTo(new ProjectConfig.Ai(ConfigLoader.DEFAULT_MODEL,
+            ConfigLoader.DEFAULT_BYTES_PER_TOKEN, ConfigLoader.DEFAULT_OUTPUT_TOKENS_PER_INPUT,
+            ConfigLoader.DEFAULT_APPROVAL_MARGIN));
+    }
+
+    @Test
+    void aiSettingsAndClasspath_areReadWhenGiven() {
+        FixtureApp app = FixtureApp.create(tmp);
+        app.writeConfig(FixtureApp.defaultConfig() + """
+            classpath: ["lib/*.jar"]
+            ai:
+              model: claude-sonnet-5-5
+              bytesPerToken: 4.0
+              outputTokensPerInput: 0.5
+              approvalMargin: 0
+            """);
+
+        ProjectConfig config = ConfigLoader.load(app.config());
+
+        assertThat(config.classpath()).containsExactly("lib/*.jar");
+        assertThat(config.ai()).isEqualTo(new ProjectConfig.Ai("claude-sonnet-5-5", 4.0, 0.5, 0.0));
+    }
+
+    @Test
+    void portableForm_hasRootsRelativeToTheConfiguration_soItIsTheSameOnEveryMachine() {
+        ProjectConfig here = ConfigLoader.load(FixtureApp.create(tmp.resolve("one")).config());
+        ProjectConfig there = ConfigLoader.load(FixtureApp.create(tmp.resolve("two")).config());
+
+        assertThat(here.withoutBaseDir().sourceRoots()).containsExactlyElementsOf(FixtureApp.ROOTS);
+        assertThat(here.withoutBaseDir()).isEqualTo(there.withoutBaseDir());
+    }
+
+    @Test
+    void missingFile_isRefusedNamingIt() {
+        Path missing = tmp.resolve("missing.yaml");
+
+        assertRefused(missing, String.format(ConfigLoader.MSG_NOT_FOUND, missing.toAbsolutePath().normalize()));
+    }
+
+    @Test
+    void invalidYaml_isRefusedNamingTheFile() {
+        FixtureApp app = FixtureApp.create(tmp);
+        app.writeConfig("name: [unclosed");
+
+        assertThatThrownBy(() -> ConfigLoader.load(app.config()))
+            .isInstanceOfSatisfying(ModernizerException.class, e -> {
+                assertThat(e.exitCode()).isEqualTo(ExitCode.USAGE);
+                assertThat(e.getMessage()).startsWith(String.format(ConfigLoader.MSG_UNREADABLE,
+                    app.config().toAbsolutePath().normalize(), "").trim());
+            });
+    }
+
+    @Test
+    void emptyFile_isRefusedForItsName() {
+        FixtureApp app = FixtureApp.create(tmp);
+        app.writeConfig("");
+
+        assertRefused(app.config(), String.format(ConfigLoader.MSG_NAME, normalized(app), ConfigLoader.NAME.pattern()));
+    }
+
+    @ParameterizedTest(name = "name: {0}")
+    @ValueSource(strings = {"Upper", "-leading-dash", "with space", "under_score"})
+    void nameThatIsNotAPortableDirectoryName_isRefused(String name) {
+        FixtureApp app = FixtureApp.create(tmp);
+        app.writeConfig(FixtureApp.defaultConfig().replace("name: " + FixtureApp.NAME, "name: \"" + name + "\""));
+
+        assertRefused(app.config(), String.format(ConfigLoader.MSG_NAME, normalized(app), ConfigLoader.NAME.pattern()));
+    }
+
+    @Test
+    void configurationWithoutSourceRoot_isRefused() {
+        FixtureApp app = FixtureApp.create(tmp);
+        app.writeConfig("name: fixture\nlicense: {spdx: MIT}\n");
+
+        assertRefused(app.config(), String.format(ConfigLoader.MSG_NO_SOURCE_ROOT, normalized(app)));
+    }
+
+    @Test
+    void sourceRootThatDoesNotExist_isRefusedNamingIt() {
+        FixtureApp app = FixtureApp.create(tmp);
+        app.writeConfig("name: fixture\nsourceRoots: [nowhere]\nlicense: {spdx: MIT}\n");
+
+        assertRefused(app.config(), String.format(ConfigLoader.MSG_MISSING_SOURCE_ROOT, normalized(app),
+            app.dir().resolve("nowhere").toAbsolutePath().normalize()));
+    }
+
+    @ParameterizedTest(name = "license: {0}")
+    @ValueSource(strings = {"", "license: {attribution: x}\n", "license: {spdx: \" \"}\n"})
+    void configurationWithoutLicence_isRefused_becauseTheOutputsCarryIt(String license) {
+        FixtureApp app = FixtureApp.create(tmp);
+        app.writeConfig("name: fixture\nsourceRoots: [src]\n" + license);
+
+        assertRefused(app.config(), String.format(ConfigLoader.MSG_LICENSE, normalized(app)));
+    }
+
+    @ParameterizedTest(name = "{0}: {1}")
+    @org.junit.jupiter.params.provider.CsvSource({
+        "bytesPerToken, 0",
+        "bytesPerToken, -1",
+        "outputTokensPerInput, 0",
+        "approvalMargin, -0.1",
+    })
+    void aiSettingOutOfRange_isRefusedNamingIt(String field, String value) {
+        FixtureApp app = FixtureApp.create(tmp);
+        app.writeConfig(FixtureApp.defaultConfig() + "ai:\n  " + field + ": " + value + "\n");
+
+        assertRefused(app.config(), String.format(ConfigLoader.MSG_POSITIVE, normalized(app), field));
+    }
+
+    private static Path normalized(FixtureApp app) {
+        return app.config().toAbsolutePath().normalize();
+    }
+
+    private static void assertRefused(Path config, String message) {
+        assertThatThrownBy(() -> ConfigLoader.load(config))
+            .isInstanceOfSatisfying(ModernizerException.class, e -> {
+                assertThat(e.exitCode()).isEqualTo(ExitCode.USAGE);
+                assertThat(e.getMessage()).isEqualTo(message);
+            });
+    }
+
+    @Test
+    void listsOfTheConfiguration_cannotBeModified() {
+        ProjectConfig config = ConfigLoader.load(FixtureApp.create(tmp).config());
+
+        assertThatThrownBy(() -> config.excludes().add("x")).isInstanceOf(UnsupportedOperationException.class);
+        assertThat(List.copyOf(config.sourceRoots())).hasSize(FixtureApp.ROOTS.size());
+    }
+}

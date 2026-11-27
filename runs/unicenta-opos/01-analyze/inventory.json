@@ -1,0 +1,28 @@
+{
+  "roots" : [ {
+    "path" : "unicenta-opos/src/main/java",
+    "application" : {
+      "files" : 618,
+      "lines" : 133520,
+      "bytes" : 5010123
+    },
+    "excluded" : {
+      "files" : 1,
+      "lines" : 93,
+      "bytes" : 2874
+    }
+  } ],
+  "application" : {
+    "files" : 618,
+    "lines" : 133520,
+    "bytes" : 5010123
+  },
+  "excluded" : {
+    "files" : 1,
+    "lines" : 93,
+    "bytes" : 2874
+  },
+  "ui" : 299,
+  "sql" : 31,
+  "uiAndSql" : 20
+}

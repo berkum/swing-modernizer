@@ -1,6 +1,10 @@
 allprojects {
-    group = "migration"
+    group = "io.github.berkum.modernizer"
     version = "0.1.0-SNAPSHOT"
+
+    repositories {
+        mavenCentral()
+    }
 }
 
 subprojects {

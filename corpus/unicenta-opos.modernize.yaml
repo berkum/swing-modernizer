@@ -1,0 +1,12 @@
+# uniCenta oPOS 5.0 (official source archive, see docs/phase-0-fiche.md; builds with JDK 11 only)
+name: unicenta-opos
+sourceRoots:
+  - unicenta-opos/src/main/java
+excludes:
+  # Example code of the usb4java library, shipped with the sources
+  - "org/usb4java/**"
+classpath:
+  - unicenta-opos/target/lib/*.jar
+license:
+  spdx: GPL-3.0-or-later
+  attribution: uniCenta oPOS. Copyright 2009-2023 uniCenta. https://unicenta.com

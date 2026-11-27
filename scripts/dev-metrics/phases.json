@@ -1,0 +1,19 @@
+{
+  "sessions": [
+    "~/.claude/projects/C--Users-user-oauth2-platform/33cc180b-7079-49d9-8e73-aa32e118f6b0.jsonl"
+  ],
+  "phases": [
+    {
+      "id": "phase-0-first-brief",
+      "title": "Cadrage selon le premier énoncé (migration manuelle de ProjectLibre), remplacé ensuite",
+      "start": "2026-11-27T17:14:28Z",
+      "end": "2026-11-27T17:42:52Z"
+    },
+    {
+      "id": "phase-0",
+      "title": "Cadrage de l'outil : corpus, briques techniques, squelette du CLI et métriques",
+      "start": "2026-11-27T17:42:52Z",
+      "end": "2026-11-27T18:04:31Z"
+    }
+  ]
+}

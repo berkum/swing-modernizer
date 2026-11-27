@@ -1,0 +1,40 @@
+{
+  "application" : "unicenta-opos",
+  "analyzeFingerprint" : "8b2aebe82e189b2000b6cc9f00a2ee76c9b90b5b883b82390a576c5c0dc73c43",
+  "model" : "claude-opus-5-5",
+  "method" : "heuristic: source bytes / ai.bytesPerToken + 500 instruction tokens per call; output = input x ai.outputTokensPerInput (not calibrated yet)",
+  "createdAt" : "2026-11-27T18:01:49.096704900Z",
+  "steps" : [ {
+    "step" : "map",
+    "estimable" : true,
+    "basis" : "one call per source file of the application: 618 files, 5010123 bytes",
+    "calls" : 618,
+    "inputTokens" : 1740464,
+    "outputTokens" : 435116,
+    "costUsd" : 15.664176
+  }, {
+    "step" : "characterize",
+    "estimable" : false,
+    "basis" : "depends on the outputs of 'map': estimable once it has run",
+    "calls" : 0,
+    "inputTokens" : 0,
+    "outputTokens" : 0,
+    "costUsd" : 0.0
+  }, {
+    "step" : "extract",
+    "estimable" : false,
+    "basis" : "depends on the outputs of 'characterize': estimable once it has run",
+    "calls" : 0,
+    "inputTokens" : 0,
+    "outputTokens" : 0,
+    "costUsd" : 0.0
+  }, {
+    "step" : "generate",
+    "estimable" : false,
+    "basis" : "depends on the outputs of 'extract': estimable once it has run",
+    "calls" : 0,
+    "inputTokens" : 0,
+    "outputTokens" : 0,
+    "costUsd" : 0.0
+  } ]
+}

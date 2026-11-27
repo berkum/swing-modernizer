@@ -4,3 +4,5 @@ build/
 *.iml
 /tools/
 __pycache__/
+# uniCenta oPOS: official source archive, not redistributed here (see docs/phase-0-cadrage.md)
+/corpus/unicenta-opos/

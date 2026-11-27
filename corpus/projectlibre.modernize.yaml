@@ -1,0 +1,20 @@
+# ProjectLibre Desktop 1.9.8 (sub-module corpus/projectlibre, commit 0530be2)
+name: projectlibre
+sourceRoots:
+  - projectlibre/projectlibre_core/src
+  - projectlibre/projectlibre_ui/src
+  - projectlibre/projectlibre_reports/src
+  - projectlibre/projectlibre_exchange/src
+  - projectlibre/projectlibre_contrib/src
+excludes:
+  # MPXJ, the MS Project library vendored in the exchange module: not ProjectLibre's own code
+  - "net/sf/mpxj/**"
+  # The original tests (excluded from its own build as well)
+  - "test/**"
+classpath:
+  - projectlibre/projectlibre_contrib/lib/**/*.jar
+license:
+  spdx: CPAL-1.0
+  attribution: >-
+    ProjectLibre, open source project management software. Copyright © 2012-2025, ProjectLibre, Inc.
+    http://www.projectlibre.com

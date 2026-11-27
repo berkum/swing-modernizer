@@ -1,0 +1,80 @@
+# Décisions d'architecture
+
+Chaque décision indique son contexte, ce qui a été choisi et pourquoi. Une décision remplacée reste listée avec son remplaçant.
+
+## D1 — Un outil générique, piloté par configuration (2026-11-27)
+
+L'énoncé d'origine demandait de migrer ProjectLibre ; il a été remplacé le jour même par la construction d'un **outil** qui migre n'importe quelle application Swing.
+- Rien dans `tool/` n'est propre à une application. Ce qui diffère (racines des sources, code à exclure, classpath, licence, modèle IA, hypothèses d'estimation) vient d'un fichier YAML par application : `corpus/<application>.modernize.yaml`.
+- Les harnais propres à une application seront **générés** par l'outil en phase 2. Le harnais ProjectLibre écrit à la main en phase 0 est déplacé dans `spikes/projectlibre-headless`, comme preuve de faisabilité et référence de ce que le harnais généré devra savoir faire. Il ne fait pas partie de l'outil.
+
+## D2 — Langage et build : Java 21, Gradle multi-projets (2026-11-27)
+
+Java 21 (LTS), Gradle 9.9.1 en Kotlin DSL avec wrapper. Choix demandé par le responsable : tout le dépôt est un projet Gradle.
+
+Sous-projets :
+- `tool` : le CLI ;
+- `tool-tests` : les tests de l'outil, séparés de son code comme le propose l'énoncé ;
+- `spikes/projectlibre-headless/*`.
+
+L'outil analyse des applications compilées pour d'autres JDK (uniCenta exige le JDK 11). La version de Java d'une application sera donc un paramètre de sa configuration quand l'outil devra l'exécuter (phase 2), pas une hypothèse de l'outil.
+
+## D3 — CLI : picocli, une commande par étape, idempotente (2026-11-27)
+
+- Commandes : `modernize analyze | map | characterize | extract | generate | verify | estimate | approve | metrics <config>`.
+- Chaque étape écrit dans `runs/<application>/<NN-étape>/` ses sorties et un `manifest.json` : statut, version de l'outil, empreinte SHA-256 des entrées.
+- Les entrées d'une étape sont la version de l'outil, la configuration sans chemins absolus, et soit les sources (étape 1), soit le manifeste de l'étape précédente.
+- Une étape dont les entrées n'ont pas changé depuis son dernier succès n'est pas rejouée (`--force` pour la rejouer).
+- Une étape refuse de partir si la précédente n'a pas réussi.
+
+## D4 — Artefacts intermédiaires : JSON sur disque (2026-11-27)
+
+- Chaque étape lit et écrit des fichiers JSON indentés, lisibles, comparables entre exécutions et versionnables : la reprise et les tests isolés en découlent.
+- Les métriques forment un journal JSON Lines en ajout seul (`runs/<application>/metrics.jsonl`) : une ligne par commande exécutée, avec durée, compteurs déterministes, appels IA, jetons, coût et approbation.
+- Jackson 3.2.4 est utilisé pour le JSON et le YAML.
+
+## D5 — Analyse : Spoon (2026-11-27, mise en œuvre en phase 1)
+
+Spoon 11.5.0 (INRIA) pour l'AST Java, la résolution des types et le graphe d'appels :
+- il s'appuie sur le compilateur Eclipse JDT, qui résout les types sur de grosses bases de code ;
+- son mode *noclasspath* tolère les dépendances manquantes, fréquentes sur du code ancien ;
+- il offre aussi des transformations de code.
+
+JavaParser avec son *symbol solver* était l'alternative. Il est plus léger, mais sa résolution des types est moins fiable sur des bases de la taille de ProjectLibre (224 000 lignes). L'étape d'analyse de la phase 0 se limite à un inventaire textuel des sources (fichiers, lignes, imports Swing/AWT et JDBC).
+
+## D6 — Refactoring : OpenRewrite (2026-11-27, mise en œuvre en phase 3)
+
+OpenRewrite 8.90.4 pour les transformations déterministes de l'étape 4. Ses recettes sont testables, composables et rejouables, et il préserve la mise en forme du code. L'IA n'intervient que sur les cas que les recettes ne savent pas traiter.
+
+## D7 — IA : API Anthropic, SDK Java officiel (2026-11-27)
+
+- Choix du responsable : SDK `com.anthropic:anthropic-java` 3.8.0, modèle par défaut `claude-opus-5-5`, modifiable par application.
+- L'API rend l'usage exact de chaque appel, ce que demande le rapport de métriques.
+- Tous les appels passent par `MeteredAiGateway`, qui enregistre jetons et coût, et refuse l'appel suivant une fois le budget approuvé atteint.
+- Les identifiants viennent de l'environnement (`ANTHROPIC_API_KEY` ou un profil `ant auth login`).
+
+## D8 — Aucune étape IA sans estimation approuvée (2026-11-27)
+
+Exigence du responsable : un estimé du nombre de jetons est fourni avant toute migration.
+- `modernize estimate` chiffre les étapes IA à partir de l'analyse, sans appeler de modèle, et écrit `estimate.json`.
+- `modernize approve` fixe un plafond de jetons et de dollars : l'estimé plus une marge configurable (20 % par défaut), ou les limites données.
+- Une étape IA refuse de démarrer :
+  - sans approbation ;
+  - si l'approbation porte sur une analyse antérieure, c'est-à-dire si les sources ou la configuration ont changé ;
+  - si l'étape n'était pas estimable au moment de l'approbation ;
+  - si le budget est déjà consommé par des exécutions précédentes.
+- Pendant l'étape, l'appel qui suivrait l'épuisement du budget est refusé.
+- Une étape dont la taille dépend des sorties d'une étape antérieure n'est estimable qu'une fois celle-ci exécutée : l'estimation se fait donc par paliers.
+- En phase 0, l'estimation est une heuristique (octets ÷ 3,5 par jeton, sortie = 25 % de l'entrée). En phase 1, elle utilisera l'API de comptage des jetons sur les requêtes réellement prévues, et le rapport de métriques comparera chaque estimé au consommé pour la calibrer.
+
+## D9 — Licences (2026-11-27)
+
+- **L'outil** est sous Apache 2.0 (choix du responsable). Il ne contient aucun code du corpus.
+- **Les sorties de l'outil** pour une application portent la licence et l'attribution déclarées dans sa configuration : CPAL 1.0 pour ProjectLibre, GPL v3 pour uniCenta.
+- Cette décision remplace celle prise sous le premier énoncé, qui plaçait tout le dépôt sous CPAL.
+
+## D10 — Corpus (2026-11-27)
+
+- **ProjectLibre 1.9.8** : sous-module git épinglé, `corpus/projectlibre`.
+- **uniCenta oPOS 5.0** (choix du responsable comme cas secondaire) : archive source officielle, vérifiée par SHA-256 et extraite sans modification dans `corpus/unicenta-opos`. Le projet n'a pas de dépôt git public. L'archive n'est pas versionnée ici ; la fiche de cadrage donne la procédure et les sommes de contrôle.
+- Les sources du corpus ne sont jamais modifiées. Ce qu'une application demande en plus pour compiler (JDK, dépendance absente des dépôts Maven) est apporté à côté, dans `tools/`, et documenté.
