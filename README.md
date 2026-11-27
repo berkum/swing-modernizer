@@ -4,8 +4,8 @@ Démonstration de méthode : extraire les règles d'affaires d'une application J
 
 Seules les fonctions existantes de la version de bureau open source sont migrées. Le projet ne s'appuie en rien sur la version web commerciale de l'éditeur.
 
-> **ProjectLibre, open source project management software.** — Copyright (c) 2012, ProjectLibre, Inc. — http://www.projectlibre.com
-> Le code d'origine (`legacy/projectlibre`) est distribué sous la Common Public Attribution License 1.0.
+> **ProjectLibre, open source project management software.** — Copyright © 2012-2025, ProjectLibre, Inc. — http://www.projectlibre.com
+> Ce dépôt, comme le code d'origine, est distribué sous la Common Public Attribution License 1.0 : voir [LICENSE](LICENSE) et [NOTICE.md](NOTICE.md).
 
 ## État d'avancement
 

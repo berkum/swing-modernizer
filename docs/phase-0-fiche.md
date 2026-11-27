@@ -112,10 +112,11 @@ Le recalcul n'a pas été déclenché à la souris dans l'interface Swing : aucu
 
 ## Exigences d'attribution CPAL (Exhibit B)
 
-- Attribution : « Copyright (c) 2012, ProjectLibre, Inc. » ; phrase : « ProjectLibre, open source project management software. » ; URL : http://www.projectlibre.com.
+- Attribution : « Copyright © 2012-2025, ProjectLibre, Inc. » d'après `license.txt` (l'en-tête de `build.xml` indique encore 2012) ; phrase : « ProjectLibre, open source project management software. » ; URL : http://www.projectlibre.com.
 - Toute œuvre plus large qui combine du code couvert doit afficher ces informations.
 - Chaque écran d'interface doit montrer le logo `projectlibre-logo.png`, d'au moins 144 × 31 px, en haut à gauche, aligné sur la barre de menus et à côté du menu Fichier. Un clic sur le logo mène à http://www.projectlibre.com.
-- Pris en compte pour la phase 4 (React) ; la licence du code migré est à arrêter avant publication (phase 5).
+- Pris en compte pour la phase 4 (React).
+- Décision du responsable (2026-11-27) : le code migré est publié sous **CPAL 1.0**, sur le compte GitHub `berkum` (voir `NOTICE.md`).
 
 ## Décisions d'architecture prises en phase 0
 
