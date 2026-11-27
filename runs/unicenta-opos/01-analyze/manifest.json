@@ -1,9 +1,9 @@
 {
   "step" : "analyze",
   "toolVersion" : "0.1.0-SNAPSHOT",
-  "inputFingerprint" : "50b70af6dddc4b8e689491ab4c6b3ed554ed7f24f76cde63e6856abe62ff5ab2",
+  "inputFingerprint" : "f9a843519e6453ff96f45a4722fc003635f9a9c0afdacc19cd8e88fa59645638",
   "status" : "SUCCEEDED",
-  "startedAt" : "2026-11-27T20:35:31.634884400Z",
-  "finishedAt" : "2026-11-27T20:35:32.073826100Z",
-  "outputs" : [ "inventory.json" ]
+  "startedAt" : "2026-11-27T21:37:58.552261800Z",
+  "finishedAt" : "2026-11-27T21:38:17.874694800Z",
+  "outputs" : [ "inventory.json", "facts.json" ]
 }

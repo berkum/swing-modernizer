@@ -14,6 +14,18 @@
       "title": "Cadrage de l'outil : corpus, briques techniques, squelette du CLI et métriques",
       "start": "2026-11-27T17:42:52Z",
       "end": "2026-11-27T18:04:31Z"
+    },
+    {
+      "id": "phase-0-modes",
+      "title": "Décisions sur le mode sans IA (option b, promesse par mode)",
+      "start": "2026-11-27T18:04:31Z",
+      "end": "2026-11-27T20:53:23Z"
+    },
+    {
+      "id": "phase-1",
+      "title": "Analyse (Spoon) et cartographie déterministe des règles",
+      "start": "2026-11-27T20:53:23Z",
+      "end": "2026-11-27T21:39:39Z"
     }
   ]
 }

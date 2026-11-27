@@ -1,10 +1,10 @@
 {
   "application" : "unicenta-opos",
   "aiEnabled" : false,
-  "analyzeFingerprint" : "50b70af6dddc4b8e689491ab4c6b3ed554ed7f24f76cde63e6856abe62ff5ab2",
+  "analyzeFingerprint" : "e46138c00db82dda45597548a3781aa4b24d399f2a52e3f01cd28aa77096c844",
   "model" : "claude-opus-5-5",
   "method" : "AI disabled (ai.enabled: false): every step runs deterministically",
-  "createdAt" : "2026-11-27T20:35:32.801480200Z",
+  "createdAt" : "2026-11-27T21:24:36.424576300Z",
   "steps" : [ {
     "step" : "map",
     "estimable" : true,

@@ -14,6 +14,8 @@ import java.util.List;
  *                    application's own code (vendored libraries, tests)
  * @param classpath   JAR files or directories the sources compile against (globs allowed)
  * @param license     licence of the application, carried into everything generated from it
+ * @param analysis    how to read the sources
+ * @param domains     the business domains, in the order the inventory presents them
  * @param ai          the optional AI assistance: off unless the configuration turns it on
  */
 public record ProjectConfig(
@@ -23,6 +25,8 @@ public record ProjectConfig(
     List<String> excludes,
     List<String> classpath,
     License license,
+    Analysis analysis,
+    List<Domain> domains,
     Ai ai) {
 
     /**
@@ -30,6 +34,25 @@ public record ProjectConfig(
      * @param attribution notice that every generated artifact must carry
      */
     public record License(String spdx, String attribution) {}
+
+    /**
+     * @param sourceLevel Java language level of the sources (e.g. 11, 21)
+     * @param encoding    character set of the sources
+     * @param uiPackages  packages of interface toolkits used besides Swing, AWT and JavaFX
+     *                    (e.g. {@code org.jdesktop.swingx}); a type in one of them is interface code
+     * @param uiApplicationPackages globs on qualified names ({@code com.acme.ui.**}) of the
+     *                    application's own types that are interface code even when they do not
+     *                    extend an interface type (view models, display caches...)
+     */
+    public record Analysis(int sourceLevel, String encoding, List<String> uiPackages, List<String> uiApplicationPackages) {}
+
+    /**
+     * @param name     identifier of the domain (e.g. {@code scheduling})
+     * @param packages globs on qualified type names ({@code com.acme.billing.**}); the first
+     *                 domain that matches a type gets its rules
+     * @param priority whether the domain is a priority of the migration
+     */
+    public record Domain(String name, List<String> packages, boolean priority) {}
 
     /**
      * The tool is deterministic: every step produces its complete outputs without a model. When
@@ -48,12 +71,12 @@ public record ProjectConfig(
 
     /** The configuration without absolute paths: the same on every machine, so fit for fingerprints. */
     public record Portable(String name, List<String> sourceRoots, List<String> excludes, List<String> classpath,
-                           License license, Ai ai) {}
+                           License license, Analysis analysis, List<Domain> domains, Ai ai) {}
 
     public Portable withoutBaseDir() {
         List<String> roots = sourceRoots.stream()
             .map(root -> baseDir.relativize(root).toString().replace('\\', '/'))
             .toList();
-        return new Portable(name, roots, excludes, classpath, license, ai);
+        return new Portable(name, roots, excludes, classpath, license, analysis, domains, ai);
     }
 }

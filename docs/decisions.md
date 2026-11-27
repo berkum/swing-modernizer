@@ -107,3 +107,25 @@ Pourquoi :
 - l'énoncé réserve précisément ce jugement à l'IA.
 
 La part réellement atteignable sans IA est mesurée sur le corpus dès la phase 1 : classement des méthodes en interface pure, délégation propre ou logique mêlée. Ce chiffre est publié dans les métriques et dans l'étude de cas.
+
+## D12 — Règles de la cartographie déterministe (2026-11-27)
+
+- Une méthode est classée **domaine**, **déplaçable**, **délégation**, **interface** ou **mêlée**, selon trois questions : touche-t-elle l'interface ? vit-elle dans une classe d'interface ? porte-t-elle de la logique métier en propre ?
+- La part des méthodes « mêlées » est ce que le mode sans IA ne sait pas extraire seul. Elle est publiée pour chaque application.
+- Les règles qui séparent logique métier et logique d'interface ont été établies par cinq tours de relecture d'échantillons. Elles sont décrites, avec leur historique, dans [phase-1-analyse-cartographie.md](phase-1-analyse-cartographie.md).
+- Les particularités d'une application passent par sa configuration :
+  - `analysis.uiPackages` (boîtes à outils tierces) ;
+  - `analysis.uiApplicationPackages` (code d'interface de l'application) ;
+  - `domains` (où vit le métier) ;
+  - `excludes` (bibliothèques embarquées).
+
+## D13 — L'analyse n'exécute jamais le code analysé (2026-11-27)
+
+Le chargeur de classes de Spoon est limité au JDK. Les bibliothèques de l'application sont lues par le parseur, jamais chargées. L'outil tourne en mode `headless`.
+
+## D14 — Sorties reproductibles (2026-11-27)
+
+- Les sorties des étapes ne contiennent ni date ni identifiant aléatoire : des sources inchangées donnent des fichiers identiques.
+- Le tirage de l'échantillon de validation se fait par hachage des identifiants de méthode.
+- L'empreinte d'une étape inclut l'empreinte du code de l'outil lui-même : une nouvelle version de l'outil rejoue les étapes.
+

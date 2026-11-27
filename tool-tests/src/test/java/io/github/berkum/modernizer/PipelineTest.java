@@ -83,7 +83,7 @@ class PipelineTest {
         assertThat(manifest.status()).isEqualTo(StepManifest.Status.SUCCEEDED);
         assertThat(manifest.step()).isEqualTo(Step.ANALYZE.id());
         assertThat(manifest.inputFingerprint()).matches("[0-9a-f]{64}");
-        assertThat(manifest.outputs()).containsExactly(AnalyzeStep.INVENTORY_FILE);
+        assertThat(manifest.outputs()).containsExactly(AnalyzeStep.INVENTORY_FILE, AnalyzeStep.FACTS_FILE);
         assertThat(manifest.toolVersion()).isEqualTo(ToolVersion.current());
 
         MetricEvent event = events().getFirst();
@@ -93,7 +93,8 @@ class PipelineTest {
         assertThat(event.durationMs()).isNotNegative();
         assertThat(event.ai().calls()).isZero();
         assertThat(event.deterministic()).containsEntry(AnalyzeStep.COUNTER_FILES, (long) FixtureApp.FILES.size())
-            .containsEntry(AnalyzeStep.COUNTER_LINES, FixtureApp.FILES.stream().mapToLong(FixtureApp.SourceFile::lines).sum());
+            .containsEntry(AnalyzeStep.COUNTER_LINES, FixtureApp.FILES.stream().mapToLong(FixtureApp.SourceFile::lines).sum())
+            .containsEntry("methods-analysed", (long) FixtureApp.METHODS.size());
     }
 
     @Test
@@ -141,13 +142,14 @@ class PipelineTest {
 
         assertThat(result.exitCode()).isEqualTo(ExitCode.SUCCESS);
         Estimate estimate = Json.read(workspace.resolve("estimate.json"), Estimate.class);
-        Size own = sizeOf(FixtureApp.applicationFiles());
-        long expectedInput = (long) Math.ceil(own.bytes() / io.github.berkum.modernizer.config.ConfigLoader.DEFAULT_BYTES_PER_TOKEN)
-            + own.files() * Estimator.INSTRUCTION_TOKENS_PER_CALL;
+        var facts = Json.read(workspace.resolve(Step.ANALYZE.directory()).resolve(AnalyzeStep.FACTS_FILE),
+            io.github.berkum.modernizer.steps.analyze.facts.AnalysisFacts.class).summary();
+        long expectedInput = (long) Math.ceil(facts.withLogicBytes() / io.github.berkum.modernizer.config.ConfigLoader.DEFAULT_BYTES_PER_TOKEN)
+            + facts.withLogic() * Estimator.INSTRUCTION_TOKENS_PER_CALL;
         StepEstimate map = estimate.steps().getFirst();
         assertThat(map.step()).isEqualTo(Step.MAP.id());
         assertThat(map.estimable()).isTrue();
-        assertThat(map.calls()).isEqualTo(own.files());
+        assertThat(map.calls()).isEqualTo(facts.withLogic()).isPositive();
         assertThat(map.inputTokens()).isEqualTo(expectedInput);
         assertThat(map.outputTokens()).isEqualTo((long) Math.ceil(
             expectedInput * io.github.berkum.modernizer.config.ConfigLoader.DEFAULT_OUTPUT_TOKENS_PER_INPUT));
@@ -208,7 +210,7 @@ class PipelineTest {
     }
 
     @Test
-    void withAiEnabled_approvedStepThatIsNotWrittenYet_reportsItAndRecordsIt() {
+    void withAiEnabled_approvedMapRuns_underTheApproval() {
         app.writeConfig(FixtureApp.aiEnabledConfig());
         cli.run("analyze", app.config());
         cli.run("estimate", app.config());
@@ -216,16 +218,30 @@ class PipelineTest {
 
         Cli.Result result = cli.run("map", app.config());
 
-        assertThat(result.exitCode()).isEqualTo(ExitCode.NOT_IMPLEMENTED);
-        assertThat(result.err()).contains("'map' is not implemented yet (planned for phase 1)");
-        StepManifest manifest = Json.read(workspace.resolve(Step.MAP.directory()).resolve(StepManifest.FILE_NAME),
-            StepManifest.class);
-        assertThat(manifest.status()).isEqualTo(StepManifest.Status.NOT_IMPLEMENTED);
+        assertThat(result.exitCode()).isEqualTo(ExitCode.SUCCESS);
         Approval approval = Json.read(workspace.resolve("approval.json"), Approval.class);
         assertThat(events().getLast()).satisfies(event -> {
-            assertThat(event.outcome()).isEqualTo(MetricEvent.NOT_IMPLEMENTED);
+            assertThat(event.command()).isEqualTo(Step.MAP.id());
+            assertThat(event.outcome()).isEqualTo(MetricEvent.SUCCEEDED);
             assertThat(event.approval()).isEqualTo(approval.id());
+            assertThat(event.deterministic()).containsEntry(
+                io.github.berkum.modernizer.steps.map.MapStep.COUNTER_METHODS, (long) FixtureApp.METHODS.size());
         });
+    }
+
+    @Test
+    void stepNotWrittenYet_reportsItAndRecordsIt() {
+        cli.run("analyze", app.config());
+        cli.run("map", app.config());
+
+        Cli.Result result = cli.run("characterize", app.config());
+
+        assertThat(result.exitCode()).isEqualTo(ExitCode.NOT_IMPLEMENTED);
+        assertThat(result.err()).contains("'characterize' is not implemented yet (planned for phase 2)");
+        StepManifest manifest = Json.read(workspace.resolve(Step.CHARACTERIZE.directory()).resolve(StepManifest.FILE_NAME),
+            StepManifest.class);
+        assertThat(manifest.status()).isEqualTo(StepManifest.Status.NOT_IMPLEMENTED);
+        assertThat(events().getLast().outcome()).isEqualTo(MetricEvent.NOT_IMPLEMENTED);
     }
 
     @Test
@@ -294,7 +310,7 @@ class PipelineTest {
         assertThat(Json.MAPPER.readTree(json).get("commands").propertyNames())
             .containsExactly("analyze", "estimate", "approve", "map");
         String outcomes = events().stream().map(MetricEvent::outcome).collect(Collectors.joining(","));
-        assertThat(outcomes).isEqualTo("succeeded,skipped,succeeded,succeeded,not-implemented");
+        assertThat(outcomes).isEqualTo("succeeded,skipped,succeeded,succeeded,succeeded");
     }
 
     @Test
@@ -332,10 +348,11 @@ class PipelineTest {
 
         Cli.Result result = cli.run("map", app.config());
 
-        assertThat(result.exitCode()).isEqualTo(ExitCode.NOT_IMPLEMENTED);
+        assertThat(result.exitCode()).isEqualTo(ExitCode.SUCCESS);
         assertThat(events().getLast()).satisfies(event -> {
-            assertThat(event.outcome()).isEqualTo(MetricEvent.NOT_IMPLEMENTED);
+            assertThat(event.outcome()).isEqualTo(MetricEvent.SUCCEEDED);
             assertThat(event.approval()).isNull();
+            assertThat(event.ai()).isEqualTo(io.github.berkum.modernizer.metrics.AiTotals.NONE);
         });
     }
 }

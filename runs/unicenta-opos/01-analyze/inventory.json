@@ -2,27 +2,27 @@
   "roots" : [ {
     "path" : "unicenta-opos/src/main/java",
     "application" : {
-      "files" : 618,
-      "lines" : 133520,
-      "bytes" : 5010123
+      "files" : 617,
+      "lines" : 133465,
+      "bytes" : 5008730
     },
     "excluded" : {
-      "files" : 1,
-      "lines" : 93,
-      "bytes" : 2874
+      "files" : 2,
+      "lines" : 148,
+      "bytes" : 4267
     }
   } ],
   "application" : {
-    "files" : 618,
-    "lines" : 133520,
-    "bytes" : 5010123
+    "files" : 617,
+    "lines" : 133465,
+    "bytes" : 5008730
   },
   "excluded" : {
-    "files" : 1,
-    "lines" : 93,
-    "bytes" : 2874
+    "files" : 2,
+    "lines" : 148,
+    "bytes" : 4267
   },
-  "ui" : 299,
-  "sql" : 31,
-  "uiAndSql" : 20
+  "ui" : 298,
+  "sql" : 30,
+  "uiAndSql" : 19
 }

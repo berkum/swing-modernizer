@@ -6,6 +6,7 @@ import io.github.berkum.modernizer.run.Step;
 import io.github.berkum.modernizer.run.StepAction;
 import io.github.berkum.modernizer.run.Workspace;
 import io.github.berkum.modernizer.steps.analyze.AnalyzeStep;
+import io.github.berkum.modernizer.steps.map.MapStep;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Option;
 
@@ -59,7 +60,7 @@ public abstract class StepCommand extends CommonOptions implements Callable<Inte
 
         @Override
         StepAction action() {
-            return planned(Step.MAP, 1);
+            return new MapStep();
         }
     }
 

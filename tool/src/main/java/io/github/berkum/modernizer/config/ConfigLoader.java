@@ -3,14 +3,21 @@ package io.github.berkum.modernizer.config;
 import io.github.berkum.modernizer.ExitCode;
 import io.github.berkum.modernizer.ModernizerException;
 import io.github.berkum.modernizer.config.ProjectConfig.Ai;
+import io.github.berkum.modernizer.config.ProjectConfig.Analysis;
+import io.github.berkum.modernizer.config.ProjectConfig.Domain;
 import io.github.berkum.modernizer.config.ProjectConfig.License;
 import tools.jackson.core.JacksonException;
 import tools.jackson.dataformat.yaml.YAMLMapper;
 
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.regex.Pattern;
 
 /** Reads and validates the YAML configuration of an application. */
@@ -21,6 +28,11 @@ public final class ConfigLoader {
     public static final double DEFAULT_BYTES_PER_TOKEN = 3.5;
     public static final double DEFAULT_OUTPUT_TOKENS_PER_INPUT = 0.25;
     public static final double DEFAULT_APPROVAL_MARGIN = 0.2;
+    public static final int DEFAULT_SOURCE_LEVEL = 21;
+    public static final String DEFAULT_ENCODING = StandardCharsets.UTF_8.name();
+    /** Lowest and highest language levels the parser reads. */
+    public static final int MIN_SOURCE_LEVEL = 8;
+    public static final int MAX_SOURCE_LEVEL = 21;
 
     static final Pattern NAME = Pattern.compile("[a-z0-9][a-z0-9-]*");
     static final String MSG_NOT_FOUND = "Configuration file not found: %s";
@@ -30,10 +42,18 @@ public final class ConfigLoader {
     static final String MSG_MISSING_SOURCE_ROOT = "%s: source root %s does not exist";
     static final String MSG_LICENSE = "%s: 'license.spdx' is required: the outputs carry the licence of the application";
     static final String MSG_POSITIVE = "%s: 'ai.%s' must be greater than 0";
+    static final String MSG_SOURCE_LEVEL = "%s: 'analysis.sourceLevel' must be between %d and %d";
+    static final String MSG_ENCODING = "%s: 'analysis.encoding' %s is not a character set known to Java";
+    static final String MSG_DOMAIN = "%s: every domain needs a 'name' matching %s and at least one entry in 'packages'";
+    static final String MSG_DUPLICATE_DOMAIN = "%s: domain '%s' is declared twice";
 
     /** The YAML form of the file; absent values take their default. */
     record File(String name, List<String> sourceRoots, List<String> excludes, List<String> classpath,
-                FileLicense license, FileAi ai) {}
+                FileLicense license, FileAnalysis analysis, List<FileDomain> domains, FileAi ai) {}
+
+    record FileAnalysis(Integer sourceLevel, String encoding, List<String> uiPackages, List<String> uiApplicationPackages) {}
+
+    record FileDomain(String name, List<String> packages, Boolean priority) {}
 
     record FileLicense(String spdx, String attribution) {}
 
@@ -54,7 +74,7 @@ public final class ConfigLoader {
             throw new ModernizerException(ExitCode.USAGE, String.format(MSG_UNREADABLE, file, e.getMessage()), e);
         }
         if (yaml.isBlank()) {
-            return validate(file, new File(null, null, null, null, null, null));
+            return validate(file, new File(null, null, null, null, null, null, null, null));
         }
         try {
             return validate(file, YAMLMapper.builder().build().readValue(yaml, File.class));
@@ -85,7 +105,37 @@ public final class ConfigLoader {
         }
         return new ProjectConfig(raw.name(), baseDir, sourceRoots, orEmpty(raw.excludes()),
             orEmpty(raw.classpath()), new License(raw.license().spdx(), raw.license().attribution()),
-            ai(file, raw.ai()));
+            analysis(file, raw.analysis()), domains(file, raw.domains()), ai(file, raw.ai()));
+    }
+
+    private static Analysis analysis(Path file, FileAnalysis raw) {
+        FileAnalysis analysis = raw == null ? new FileAnalysis(null, null, null, null) : raw;
+        int level = analysis.sourceLevel() == null ? DEFAULT_SOURCE_LEVEL : analysis.sourceLevel();
+        if (level < MIN_SOURCE_LEVEL || level > MAX_SOURCE_LEVEL) {
+            throw usage(MSG_SOURCE_LEVEL, file, MIN_SOURCE_LEVEL, MAX_SOURCE_LEVEL);
+        }
+        String encoding = analysis.encoding() == null ? DEFAULT_ENCODING : analysis.encoding();
+        if (!Charset.isSupported(encoding)) {
+            throw usage(MSG_ENCODING, file, encoding);
+        }
+        return new Analysis(level, encoding, orEmpty(analysis.uiPackages()), orEmpty(analysis.uiApplicationPackages()));
+    }
+
+    private static List<Domain> domains(Path file, List<FileDomain> raw) {
+        List<Domain> domains = new ArrayList<>();
+        Set<String> names = new HashSet<>();
+        // Not orEmpty(): a YAML list may hold null entries, which are refused with a message below
+        for (FileDomain domain : raw == null ? List.<FileDomain>of() : raw) {
+            if (domain == null || domain.name() == null || !NAME.matcher(domain.name()).matches()
+                || orEmpty(domain.packages()).isEmpty()) {
+                throw usage(MSG_DOMAIN, file, NAME.pattern());
+            }
+            if (!names.add(domain.name())) {
+                throw usage(MSG_DUPLICATE_DOMAIN, file, domain.name());
+            }
+            domains.add(new Domain(domain.name(), List.copyOf(domain.packages()), Boolean.TRUE.equals(domain.priority())));
+        }
+        return List.copyOf(domains);
     }
 
     private static Ai ai(Path file, FileAi raw) {

@@ -6,3 +6,5 @@ build/
 __pycache__/
 # uniCenta oPOS: official source archive, not redistributed here (see docs/phase-0-cadrage.md)
 /corpus/unicenta-opos/
+# Facts of the analysis: large and regenerated identically by `modernize analyze`
+/runs/*/01-analyze/facts.json

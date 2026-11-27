@@ -19,7 +19,7 @@ L'outil est générique : ce qui est propre à une application passe par sa conf
 | Phase | Statut |
 |---|---|
 | 0. Cadrage | **terminée** : [docs/phase-0-cadrage.md](docs/phase-0-cadrage.md) |
-| 1. Analyse et cartographie | à faire |
+| 1. Analyse et cartographie | **terminée** : [docs/phase-1-analyse-cartographie.md](docs/phase-1-analyse-cartographie.md) ; inventaires de [ProjectLibre](runs/projectlibre/02-map/inventaire-regles.md) et d'[uniCenta](runs/unicenta-opos/02-map/inventaire-regles.md) |
 | 2. Caractérisation | à faire |
 | 3. Extraction et génération | à faire |
 | 4. Vérification | à faire |
@@ -45,6 +45,15 @@ modernize approve  corpus/projectlibre.modernize.yaml   # plafond : l'estimé + 
 - **Idempotence** : chaque étape écrit ses sorties et un manifeste dans `runs/<application>/<NN-étape>/`. Elle n'est pas rejouée si ses entrées n'ont pas changé.
 - **IA en option** : avec `ai.enabled: true`, une étape assistée ne démarre pas sans estimation approuvée, et elle s'arrête une fois le plafond atteint. Les identifiants de l'API Anthropic viennent de l'environnement (`ANTHROPIC_API_KEY`).
 
+## Premiers résultats (sans IA)
+
+| | ProjectLibre | uniCenta oPOS |
+|---|---:|---:|
+| Règles d'affaires inventoriées | 1 230 | 602 |
+| … mêlées à l'interface | 6,7 % | 22,8 % |
+| Règles extractibles sans IA | 93,3 % | 77,2 % |
+| Précision du classement (échantillon relu) | 89 % | 97 % |
+
 ## Configuration d'une application
 
 ```yaml
@@ -55,6 +64,14 @@ classpath: [projectlibre/projectlibre_contrib/lib/**/*.jar]
 license:                               # recopiée dans tout ce qui est généré
   spdx: CPAL-1.0
   attribution: "ProjectLibre, open source project management software. ..."
+analysis:                              # facultatif
+  sourceLevel: 21                      # niveau Java des sources
+  uiPackages: [org.pushingpixels]      # boîtes à outils d'interface en plus de Swing/AWT/JavaFX
+  uiApplicationPackages: ["com.projectlibre1.pm.graphic.**"]   # code d'interface de l'application
+domains:                               # où vit le métier ; ordre de l'inventaire
+  - name: scheduling
+    priority: true
+    packages: ["com.projectlibre1.pm.scheduling.**"]
 ai:                                    # facultatif ; sans ce bloc, aucune IA n'est appelée
   enabled: false
   model: claude-opus-5-5

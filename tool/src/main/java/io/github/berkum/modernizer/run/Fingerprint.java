@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.stream.Stream;
 
 /**
- * SHA-256 of what a step reads: the tool version, the configuration and either the source files
+ * SHA-256 of what a step reads: the tool (version and code), the configuration and either the source files
  * (first step) or the fingerprint of the previous step's outputs. Equal fingerprints mean the step
  * would produce the same outputs, so it does not need to run again.
  */
@@ -34,6 +34,7 @@ public final class Fingerprint {
     public static String of(Step step, ProjectConfig config, Workspace workspace) {
         Fingerprint fingerprint = new Fingerprint()
             .add(ToolVersion.current())
+            .add(ToolVersion.codeFingerprint())
             .add(step.id())
             .add(Json.line(config.withoutBaseDir()));
         if (step.previous().isEmpty()) {

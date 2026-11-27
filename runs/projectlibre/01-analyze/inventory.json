@@ -14,14 +14,14 @@
   }, {
     "path" : "projectlibre/projectlibre_ui/src",
     "application" : {
-      "files" : 445,
-      "lines" : 103700,
-      "bytes" : 3987292
+      "files" : 293,
+      "lines" : 63049,
+      "bytes" : 2631844
     },
     "excluded" : {
-      "files" : 0,
-      "lines" : 0,
-      "bytes" : 0
+      "files" : 152,
+      "lines" : 40651,
+      "bytes" : 1355448
     }
   }, {
     "path" : "projectlibre/projectlibre_reports/src",
@@ -50,27 +50,27 @@
   }, {
     "path" : "projectlibre/projectlibre_contrib/src",
     "application" : {
-      "files" : 10,
-      "lines" : 3658,
-      "bytes" : 117511
+      "files" : 6,
+      "lines" : 2592,
+      "bytes" : 83366
     },
     "excluded" : {
-      "files" : 0,
-      "lines" : 0,
-      "bytes" : 0
+      "files" : 4,
+      "lines" : 1066,
+      "bytes" : 34145
     }
   } ],
   "application" : {
-    "files" : 1180,
-    "lines" : 224155,
-    "bytes" : 9116448
+    "files" : 1024,
+    "lines" : 182438,
+    "bytes" : 7726855
   },
   "excluded" : {
-    "files" : 719,
-    "lines" : 326720,
-    "bytes" : 10573774
+    "files" : 875,
+    "lines" : 368437,
+    "bytes" : 11963367
   },
-  "ui" : 418,
+  "ui" : 291,
   "sql" : 0,
   "uiAndSql" : 0
 }

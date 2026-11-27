@@ -32,6 +32,11 @@ class ConfigLoaderTest {
         assertThat(config.excludes()).containsExactly(FixtureApp.EXCLUDE);
         assertThat(config.classpath()).isEmpty();
         assertThat(config.license()).isEqualTo(new ProjectConfig.License(FixtureApp.LICENSE, FixtureApp.ATTRIBUTION));
+        assertThat(config.analysis()).isEqualTo(new ProjectConfig.Analysis(ConfigLoader.DEFAULT_SOURCE_LEVEL,
+            ConfigLoader.DEFAULT_ENCODING, List.of(), List.of("app.view.**")));
+        assertThat(config.domains()).containsExactly(
+            new ProjectConfig.Domain(FixtureApp.DOMAIN_ORDERS, List.of("app.domain.**"), true),
+            new ProjectConfig.Domain(FixtureApp.DOMAIN_DATA, List.of("app.dao.**"), false));
         assertThat(config.ai()).isEqualTo(new ProjectConfig.Ai(false, ConfigLoader.DEFAULT_MODEL,
             ConfigLoader.DEFAULT_BYTES_PER_TOKEN, ConfigLoader.DEFAULT_OUTPUT_TOKENS_PER_INPUT,
             ConfigLoader.DEFAULT_APPROVAL_MARGIN));
@@ -140,6 +145,61 @@ class ConfigLoaderTest {
         app.writeConfig(FixtureApp.defaultConfig() + "ai:\n  " + field + ": " + value + "\n");
 
         assertRefused(app.config(), String.format(ConfigLoader.MSG_POSITIVE, normalized(app), field));
+    }
+
+    @Test
+    void analysisSettings_areReadWhenGiven_andTakeTheirDefaultsOtherwise() {
+        FixtureApp app = FixtureApp.create(tmp);
+        app.writeConfig("""
+            name: fixture
+            sourceRoots: [src]
+            license: {spdx: MIT}
+            analysis:
+              sourceLevel: 11
+              encoding: ISO-8859-1
+              uiPackages: [com.alee]
+            """);
+
+        ProjectConfig config = ConfigLoader.load(app.config());
+
+        assertThat(config.analysis()).isEqualTo(new ProjectConfig.Analysis(11, "ISO-8859-1", List.of("com.alee"), List.of()));
+        assertThat(config.domains()).isEmpty();
+    }
+
+    @ParameterizedTest(name = "sourceLevel: {0}")
+    @ValueSource(ints = {ConfigLoader.MIN_SOURCE_LEVEL - 1, ConfigLoader.MAX_SOURCE_LEVEL + 1})
+    void sourceLevelTheParserCannotRead_isRefused(int level) {
+        FixtureApp app = FixtureApp.create(tmp);
+        app.writeConfig("name: fixture\nsourceRoots: [src]\nlicense: {spdx: MIT}\nanalysis: {sourceLevel: " + level + "}\n");
+
+        assertRefused(app.config(), String.format(ConfigLoader.MSG_SOURCE_LEVEL, normalized(app),
+            ConfigLoader.MIN_SOURCE_LEVEL, ConfigLoader.MAX_SOURCE_LEVEL));
+    }
+
+    @Test
+    void unknownEncoding_isRefusedNamingIt() {
+        FixtureApp app = FixtureApp.create(tmp);
+        app.writeConfig("name: fixture\nsourceRoots: [src]\nlicense: {spdx: MIT}\nanalysis: {encoding: NOPE-42}\n");
+
+        assertRefused(app.config(), String.format(ConfigLoader.MSG_ENCODING, normalized(app), "NOPE-42"));
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @ValueSource(strings = {"[{packages: [a.b]}]", "[{name: Bad, packages: [a.b]}]", "[{name: ok}]", "[null]"})
+    void domainWithoutAValidNameOrWithoutPackages_isRefused(String domains) {
+        FixtureApp app = FixtureApp.create(tmp);
+        app.writeConfig("name: fixture\nsourceRoots: [src]\nlicense: {spdx: MIT}\ndomains: " + domains + "\n");
+
+        assertRefused(app.config(), String.format(ConfigLoader.MSG_DOMAIN, normalized(app), ConfigLoader.NAME.pattern()));
+    }
+
+    @Test
+    void domainDeclaredTwice_isRefusedNamingIt() {
+        FixtureApp app = FixtureApp.create(tmp);
+        app.writeConfig("name: fixture\nsourceRoots: [src]\nlicense: {spdx: MIT}\n"
+            + "domains: [{name: sales, packages: [a.b]}, {name: sales, packages: [c.d]}]\n");
+
+        assertRefused(app.config(), String.format(ConfigLoader.MSG_DUPLICATE_DOMAIN, normalized(app), "sales"));
     }
 
     private static Path normalized(FixtureApp app) {

@@ -7,6 +7,7 @@ import io.github.berkum.modernizer.run.StepAction;
 import io.github.berkum.modernizer.run.StepContext;
 import io.github.berkum.modernizer.steps.analyze.SourceInventory.Root;
 import io.github.berkum.modernizer.steps.analyze.SourceInventory.Size;
+import io.github.berkum.modernizer.steps.analyze.facts.AnalysisFacts;
 
 import java.io.IOException;
 import java.nio.charset.MalformedInputException;
@@ -19,12 +20,14 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 
 /**
- * Step 1, phase 0 level: counts the Java sources and spots, from their imports, the files that use
- * the interface toolkit or JDBC. Deterministic. Parsing into an AST and the call graph come in phase 1.
+ * Step 1: counts the Java sources ({@value #INVENTORY_FILE}), then parses the application's own code
+ * into a typed model and records the facts of every type and method ({@value #FACTS_FILE}).
+ * Deterministic.
  */
 public final class AnalyzeStep implements StepAction {
 
     public static final String INVENTORY_FILE = "inventory.json";
+    public static final String FACTS_FILE = "facts.json";
     public static final String COUNTER_FILES = "java-files-read";
     public static final String COUNTER_LINES = "java-lines-read";
 
@@ -41,12 +44,15 @@ public final class AnalyzeStep implements StepAction {
             roots.add(tally.root(config.baseDir(), root, excludes));
         }
         Json.write(context.outputDirectory().resolve(INVENTORY_FILE), tally.inventory(roots));
-        return List.of(INVENTORY_FILE);
+        AnalysisFacts facts = new SpoonAnalyzer(config).analyze(tally.applicationFiles, context.counters());
+        Json.write(context.outputDirectory().resolve(FACTS_FILE), facts);
+        return List.of(INVENTORY_FILE, FACTS_FILE);
     }
 
     /** Running totals over all roots. */
     private static final class Tally {
         private final StepCounters counters;
+        private final List<Path> applicationFiles = new ArrayList<>();
         private Size application = Size.ZERO;
         private Size excluded = Size.ZERO;
         private long ui;
@@ -70,6 +76,7 @@ public final class AnalyzeStep implements StepAction {
                     rootExcluded = rootExcluded.plus(size);
                 } else {
                     rootApplication = rootApplication.plus(size);
+                    applicationFiles.add(file);
                     classify(source);
                 }
             }
