@@ -12,7 +12,7 @@ Il produit :
 
 L'outil est générique : ce qui est propre à une application passe par sa configuration. Il fonctionne en deux modes :
 - **Sans IA, par défaut** : analyse, inventaire, caractérisation, extraction de tout ce qui suit un motif connu, génération par gabarits et vérification. Le résultat est reproductible et gratuit, et le code ne quitte pas la machine. Ce que l'analyse statique ne sait pas trancher est listé précisément, à traiter à la main.
-- **Avec IA** (`ai.enabled: true`, par application) : conversion complète avec preuve d'équivalence. Un modèle démêle les cas enchevêtrés, nomme les services et décrit les règles, toujours dans la limite d'une estimation de jetons approuvée. Il ne convertit pas Swing vers un autre framework d'interface : il **sort la logique d'affaires dans des services indépendants**.
+- **Avec IA** (`ai.enabled: true`, par application ; **seule l'infrastructure est faite** : estimation, approbation, budget, passerelle Anthropic) : conversion complète avec preuve d'équivalence. Un modèle démêle les cas enchevêtrés, nomme les services et décrit les règles, toujours dans la limite d'une estimation de jetons approuvée. Il ne convertit pas Swing vers un autre framework d'interface : il **sort la logique d'affaires dans des services indépendants**.
 
 ## État d'avancement
 
@@ -23,7 +23,7 @@ L'outil est générique : ce qui est propre à une application passe par sa conf
 | 2. Caractérisation | **terminée, périmètre réduit** : [docs/phase-2-caracterisation.md](docs/phase-2-caracterisation.md) ; 1 797 cas et 3 scénarios de référence pour ProjectLibre |
 | 3. Extraction et génération | **terminée** : [docs/phase-3-extraction-generation.md](docs/phase-3-extraction-generation.md) ; back-end Spring Boot et front-end React générés pour les deux applications |
 | 4. Vérification | **terminée** : [docs/phase-4-verification.md](docs/phase-4-verification.md) ; ProjectLibre **100 %** des références reproduites ([rapport](runs/projectlibre/06-verify/verification.md)), uniCenta 98,5 % ([rapport](runs/unicenta-opos/06-verify/verification.md)) |
-| 5. Publication | à faire |
+| 5. Publication | étude de cas rédigée : [docs/etude-de-cas.md](docs/etude-de-cas.md) ; dépôt public à créer |
 
 ## Utilisation
 

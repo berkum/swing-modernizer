@@ -1,0 +1,224 @@
+{
+  "application" : "unicenta-opos",
+  "commands" : {
+    "analyze" : {
+      "runs" : 23,
+      "outcomes" : {
+        "skipped" : 4,
+        "succeeded" : 19
+      },
+      "durationMs" : 418336,
+      "deterministic" : {
+        "java-files-read" : 11761,
+        "java-lines-read" : 2538647,
+        "methods-analysed" : 101256,
+        "types-analysed" : 24246
+      },
+      "ai" : {
+        "calls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "cacheCreationInputTokens" : 0,
+        "cacheReadInputTokens" : 0,
+        "costUsd" : 0.0
+      },
+      "estimate" : null
+    },
+    "estimate" : {
+      "runs" : 3,
+      "outcomes" : {
+        "succeeded" : 3
+      },
+      "durationMs" : 1187,
+      "deterministic" : { },
+      "ai" : {
+        "calls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "cacheCreationInputTokens" : 0,
+        "cacheReadInputTokens" : 0,
+        "costUsd" : 0.0
+      },
+      "estimate" : null
+    },
+    "map" : {
+      "runs" : 19,
+      "outcomes" : {
+        "not-implemented" : 1,
+        "refused" : 1,
+        "skipped" : 3,
+        "succeeded" : 14
+      },
+      "durationMs" : 12752,
+      "deterministic" : {
+        "methods-classified" : 83385,
+        "rules-inventoried" : 9347
+      },
+      "ai" : {
+        "calls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "cacheCreationInputTokens" : 0,
+        "cacheReadInputTokens" : 0,
+        "costUsd" : 0.0
+      },
+      "estimate" : {
+        "step" : "map",
+        "estimable" : true,
+        "basis" : "deterministic only: no call to a model",
+        "calls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "costUsd" : 0.0
+      }
+    },
+    "characterize" : {
+      "runs" : 5,
+      "outcomes" : {
+        "skipped" : 1,
+        "succeeded" : 4
+      },
+      "durationMs" : 54617,
+      "deterministic" : {
+        "cases-generated" : 1404,
+        "cases-kept-as-reference" : 1316,
+        "rules-covered" : 492,
+        "scenario-runs" : 0
+      },
+      "ai" : {
+        "calls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "cacheCreationInputTokens" : 0,
+        "cacheReadInputTokens" : 0,
+        "costUsd" : 0.0
+      },
+      "estimate" : {
+        "step" : "characterize",
+        "estimable" : true,
+        "basis" : "deterministic only: no call to a model",
+        "calls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "costUsd" : 0.0
+      }
+    },
+    "extract" : {
+      "runs" : 3,
+      "outcomes" : {
+        "succeeded" : 3
+      },
+      "durationMs" : 134251,
+      "deterministic" : {
+        "files-extracted" : 1689,
+        "resources-extracted" : 2244
+      },
+      "ai" : {
+        "calls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "cacheCreationInputTokens" : 0,
+        "cacheReadInputTokens" : 0,
+        "costUsd" : 0.0
+      },
+      "estimate" : {
+        "step" : "extract",
+        "estimable" : true,
+        "basis" : "deterministic only: no call to a model",
+        "calls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "costUsd" : 0.0
+      }
+    },
+    "generate" : {
+      "runs" : 8,
+      "outcomes" : {
+        "skipped" : 1,
+        "succeeded" : 7
+      },
+      "durationMs" : 19127,
+      "deterministic" : {
+        "libraries-copied" : 1162,
+        "libraries-provided-by-the-back-end" : 57,
+        "rules-exposed" : 4214
+      },
+      "ai" : {
+        "calls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "cacheCreationInputTokens" : 0,
+        "cacheReadInputTokens" : 0,
+        "costUsd" : 0.0
+      },
+      "estimate" : {
+        "step" : "generate",
+        "estimable" : true,
+        "basis" : "deterministic only: no call to a model",
+        "calls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "costUsd" : 0.0
+      }
+    },
+    "verify" : {
+      "runs" : 8,
+      "outcomes" : {
+        "failed" : 8
+      },
+      "durationMs" : 241529,
+      "deterministic" : {
+        "cases-different" : 80,
+        "cases-replayed" : 658
+      },
+      "ai" : {
+        "calls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "cacheCreationInputTokens" : 0,
+        "cacheReadInputTokens" : 0,
+        "costUsd" : 0.0
+      },
+      "estimate" : null
+    }
+  },
+  "total" : {
+    "runs" : 69,
+    "outcomes" : {
+      "failed" : 8,
+      "not-implemented" : 1,
+      "refused" : 1,
+      "skipped" : 9,
+      "succeeded" : 50
+    },
+    "durationMs" : 881799,
+    "deterministic" : {
+      "cases-different" : 80,
+      "cases-generated" : 1404,
+      "cases-kept-as-reference" : 1316,
+      "cases-replayed" : 658,
+      "files-extracted" : 1689,
+      "java-files-read" : 11761,
+      "java-lines-read" : 2538647,
+      "libraries-copied" : 1162,
+      "libraries-provided-by-the-back-end" : 57,
+      "methods-analysed" : 101256,
+      "methods-classified" : 83385,
+      "resources-extracted" : 2244,
+      "rules-covered" : 492,
+      "rules-exposed" : 4214,
+      "rules-inventoried" : 9347,
+      "scenario-runs" : 0,
+      "types-analysed" : 24246
+    },
+    "ai" : {
+      "calls" : 0,
+      "inputTokens" : 0,
+      "outputTokens" : 0,
+      "cacheCreationInputTokens" : 0,
+      "cacheReadInputTokens" : 0,
+      "costUsd" : 0.0
+    },
+    "estimate" : null
+  }
+}
