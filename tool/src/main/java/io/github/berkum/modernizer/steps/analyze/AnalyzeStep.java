@@ -37,7 +37,8 @@ public final class AnalyzeStep implements StepAction {
     @Override
     public List<String> run(StepContext context) throws IOException {
         ProjectConfig config = context.config();
-        List<Glob> excludes = config.excludes().stream().map(Glob::new).toList();
+        List<Glob> excludes = java.util.stream.Stream.concat(config.excludes().stream(), config.vendored().stream())
+            .map(Glob::new).toList();
         Tally tally = new Tally(context.counters());
         List<Root> roots = new ArrayList<>();
         for (Path root : config.sourceRoots()) {

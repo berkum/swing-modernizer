@@ -89,6 +89,28 @@ public final class Sandbox {
         return pathOf(path.substring(0, path.indexOf("!/")));
     }
 
+    /** The runner's classes as a JAR: the generated back-end calls the rules through it too. */
+    public static Path runnerJar() {
+        Path location = runnerLocation();
+        if (Files.isRegularFile(location)) {
+            return location;
+        }
+        try {
+            Path jar = Files.createTempFile("modernizer-runner", ".jar");
+            try (java.util.jar.JarOutputStream out = new java.util.jar.JarOutputStream(Files.newOutputStream(jar));
+                 Stream<Path> classes = Files.walk(location)) {
+                for (Path file : classes.filter(Files::isRegularFile).sorted().toList()) {
+                    out.putNextEntry(new java.util.jar.JarEntry(location.relativize(file).toString().replace('\\', '/')));
+                    Files.copy(file, out);
+                    out.closeEntry();
+                }
+            }
+            return jar;
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
     static Path runnerLocation() {
         try {
             return Path.of(Runner.class.getProtectionDomain().getCodeSource().getLocation().toURI());

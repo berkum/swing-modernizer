@@ -1,9 +1,9 @@
 {
   "step" : "characterize",
   "toolVersion" : "0.1.0-SNAPSHOT",
-  "inputFingerprint" : "a8bb0b218fc697b4e3baef031172019eceb815cb7ff4baa9f5148a62240e2bde",
+  "inputFingerprint" : "9ad7d8612beda2add6f957235d28b0032744731deeb64edcc0c55bc02045fd46",
   "status" : "SUCCEEDED",
-  "startedAt" : "2026-11-27T22:18:22.483623100Z",
-  "finishedAt" : "2026-11-27T22:18:32.412568600Z",
-  "outputs" : [ "cases.jsonl", "golden.jsonl", "unstable.jsonl", "characterization.json", "characterization.md" ]
+  "startedAt" : "2026-11-28T00:34:12.291320800Z",
+  "finishedAt" : "2026-11-28T00:34:23.365595800Z",
+  "outputs" : [ "cases.jsonl", "golden.jsonl", "unstable.jsonl", "restarts.json", "characterization.json", "characterization.md" ]
 }

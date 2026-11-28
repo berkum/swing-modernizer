@@ -24,10 +24,23 @@ class ValuesTest {
             .isEqualTo("{\"class\":\"" + Child.class.getName() + "\",\"fields\":{\"Base.inherited\":1,\"own\":\"x\"}}");
     }
 
+    static final class Holder {
+        private final ClassLoader loader = new ClassLoader() {};
+        private final Thread thread = Thread.currentThread();
+    }
+
+    @Test
+    void objectsOfTheRuntime_areNamedByTheirKind_notByHowTheProgramWasLaunched() {
+        assertThat(MiniJson.write(Values.json(new Holder()))).isEqualTo("{\"class\":\"" + Holder.class.getName()
+            + "\",\"fields\":{\"loader\":{\"class\":\"<java.lang.ClassLoader>\"},\"thread\":{\"class\":\"<java.lang.Thread>\"}}}");
+        assertThat(MiniJson.write(Values.json(ClassLoader.getSystemClassLoader()))).isEqualTo("{\"class\":\"<java.lang.ClassLoader>\"}");
+    }
+
     @Test
     void boxedArguments_areConvertedToTheirType() throws Exception {
         ClassLoader loader = getClass().getClassLoader();
         assertThat(Values.argument(2L, Values.typeOf("java.lang.Double", loader))).isEqualTo(2.0);
+        assertThat(Values.argument(2L, double.class)).isEqualTo(2.0);
         assertThat(Values.argument(2L, Values.typeOf("java.lang.Float", loader))).isEqualTo(2.0f);
         assertThat(Values.argument(2L, Values.typeOf("java.lang.Short", loader))).isEqualTo((short) 2);
         assertThat(Values.argument(2L, Values.typeOf("java.lang.Byte", loader))).isEqualTo((byte) 2);

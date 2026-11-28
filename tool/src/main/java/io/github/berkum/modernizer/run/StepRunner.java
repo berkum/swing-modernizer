@@ -70,9 +70,6 @@ public final class StepRunner {
             finish(step, fingerprint, StepManifest.Status.SUCCEEDED, start, outputs, counters, budget);
             out.println(String.format(MSG_DONE, step.id(), clock.millis() - start.toEpochMilli(),
                 workspace.stepDirectory(step)));
-        } catch (NotImplementedException e) {
-            finish(step, fingerprint, StepManifest.Status.NOT_IMPLEMENTED, start, List.of(), counters, budget);
-            throw e;
         } catch (Exception e) {
             finish(step, fingerprint, StepManifest.Status.FAILED, start, List.of(), counters, budget);
             throw e instanceof RuntimeException runtime ? runtime : new IllegalStateException(e);
@@ -111,7 +108,6 @@ public final class StepRunner {
     private static String outcome(StepManifest.Status status) {
         return switch (status) {
             case SUCCEEDED -> MetricEvent.SUCCEEDED;
-            case NOT_IMPLEMENTED -> MetricEvent.NOT_IMPLEMENTED;
             case FAILED -> MetricEvent.FAILED;
         };
     }

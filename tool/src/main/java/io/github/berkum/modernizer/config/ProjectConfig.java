@@ -10,34 +10,53 @@ import java.util.List;
  * @param name        identifies the application; its outputs go to {@code <runs>/<name>}
  * @param baseDir     directory of the configuration file, against which the paths are resolved
  * @param sourceRoots directories of Java sources that make up the application
+ * @param resourceRoots directories of resources kept apart from the sources (their non-Java files
+ *                    are resources too)
  * @param excludes    glob patterns, relative to a source root, of sources that are not the
  *                    application's own code (vendored libraries, tests)
+ * @param vendored    glob patterns, relative to a source root, of libraries whose sources are copied
+ *                    into the application's: not analysed, but extracted with the code that needs them
  * @param classpath   JAR files or directories the sources compile against (globs allowed)
  * @param license     licence of the application, carried into everything generated from it
  * @param analysis    how to read the sources
  * @param domains     the business domains, in the order the inventory presents them
  * @param runtime     how to run the original code (characterization); null when not configured
  * @param characterization what the characterization runs
+ * @param generation  how the back-end and the front-end are generated
  * @param ai          the optional AI assistance: off unless the configuration turns it on
  */
 public record ProjectConfig(
     String name,
     Path baseDir,
     List<Path> sourceRoots,
+    List<Path> resourceRoots,
     List<String> excludes,
+    List<String> vendored,
     List<String> classpath,
     License license,
     Analysis analysis,
     List<Domain> domains,
     Runtime runtime,
     Characterization characterization,
+    Generation generation,
     Ai ai) {
 
     /**
      * @param spdx        SPDX identifier of the licence, e.g. {@code CPAL-1.0}
      * @param attribution notice that every generated artifact must carry
+     * @param logo        image the generated interface shows (relative to the configuration file), if any
+     * @param url         where the logo links to, if any
      */
-    public record License(String spdx, String attribution) {}
+    public record License(String spdx, String attribution, String logo, String url) {}
+
+    /**
+     * @param packageName        Java package of the generated code
+     * @param dependencies       Maven coordinates added to the generated back-end (e.g. a newer
+     *                           annotation processor than the application's)
+     * @param excludeLibraries   globs on the file names of the application's libraries that the
+     *                           back-end does not take (those replaced by {@code dependencies})
+     */
+    public record Generation(String packageName, List<String> dependencies, List<String> excludeLibraries) {}
 
     /**
      * @param sourceLevel Java language level of the sources (e.g. 11, 21)
@@ -104,14 +123,16 @@ public record ProjectConfig(
                      double approvalMargin) {}
 
     /** The configuration without absolute paths: the same on every machine, so fit for fingerprints. */
-    public record Portable(String name, List<String> sourceRoots, List<String> excludes, List<String> classpath,
-                           License license, Analysis analysis, List<Domain> domains, Runtime runtime,
-                           Characterization characterization, Ai ai) {}
+    public record Portable(String name, List<String> sourceRoots, List<String> resourceRoots, List<String> excludes,
+                           List<String> vendored, List<String> classpath, License license, Analysis analysis, List<Domain> domains,
+                           Runtime runtime, Characterization characterization, Generation generation, Ai ai) {}
 
     public Portable withoutBaseDir() {
-        List<String> roots = sourceRoots.stream()
-            .map(root -> baseDir.relativize(root).toString().replace('\\', '/'))
-            .toList();
-        return new Portable(name, roots, excludes, classpath, license, analysis, domains, runtime, characterization, ai);
+        return new Portable(name, relative(sourceRoots), relative(resourceRoots), excludes, vendored, classpath, license, analysis,
+            domains, runtime, characterization, generation, ai);
+    }
+
+    private List<String> relative(List<Path> paths) {
+        return paths.stream().map(root -> baseDir.relativize(root).toString().replace('\\', '/')).toList();
     }
 }

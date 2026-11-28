@@ -75,6 +75,9 @@ public record MetricsReport(String application, Map<String, CommandMetrics> comm
             .append("|---|---:|---|---:|---:|---:|---:|---:|---:|\n");
         commands.forEach((name, metrics) -> row(md, name, metrics));
         row(md, "**total**", total);
+        long deterministic = commands.values().stream().filter(m -> m.ai().calls() == 0).count();
+        md.append(String.format("%nDeterministic share: %d of %d commands ran without calling a model (%.0f %%).%n",
+            deterministic, commands.size(), commands.isEmpty() ? 100.0 : 100.0 * deterministic / commands.size()));
         return md.toString();
     }
 

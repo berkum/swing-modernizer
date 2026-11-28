@@ -25,11 +25,15 @@ public final class CompiledFixture {
         import java.nio.file.Path;
 
         public final class Totals {
-            public static void main(String[] args) throws Exception {
-                String text = Files.readString(Path.of(args[0])).strip();
+            public static String run(String path) throws Exception {
+                String text = Files.readString(Path.of(path)).strip();
                 Order order = new Order();
-                System.out.print("{\\"input\\": \\"" + text + "\\", \\"total\\": " + order.total()
-                    + ", \\"label\\": \\"" + order.label() + "\\"}");
+                return "{\\"input\\": \\"" + text + "\\", \\"total\\": " + order.total()
+                    + ", \\"label\\": \\"" + order.label() + "\\"}";
+            }
+
+            public static void main(String[] args) throws Exception {
+                System.out.print(run(args[0]));
             }
         }
         """;

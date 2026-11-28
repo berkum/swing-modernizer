@@ -1705,7 +1705,7 @@
 {"id":"other-0422#1","outcome":"returned","value":false,"arguments":[[],[[],[0.0,1.0]]]}
 {"id":"other-0422#2","outcome":"returned","value":false,"arguments":[[[],[0.0,1.0]],null]}
 {"id":"other-0422#3","outcome":"returned","value":false,"arguments":[null,[]]}
-{"id":"other-0424#1","outcome":"returned","value":{"class":"jdk.internal.loader.ClassLoaders$AppClassLoader"},"arguments":[]}
+{"id":"other-0424#1","outcome":"returned","value":{"class":"<java.lang.ClassLoader>"},"arguments":[]}
 {"id":"other-0425#1","outcome":"threw","exception":{"type":"java.lang.IllegalArgumentException","message":"Class null cannot be converted from a Double"},"arguments":[0.0,null]}
 {"id":"other-0425#2","outcome":"threw","exception":{"type":"java.lang.IllegalArgumentException","message":"Class null cannot be converted from a Double"},"arguments":[1.0,null]}
 {"id":"other-0425#3","outcome":"threw","exception":{"type":"java.lang.IllegalArgumentException","message":"Class null cannot be converted from a Double"},"arguments":[-1.0,null]}

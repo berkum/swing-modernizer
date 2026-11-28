@@ -56,6 +56,30 @@ class FingerprintTest {
     }
 
     @Test
+    void characterization_dependsOnTheDriversAndTheClassesThatRun() throws Exception {
+        FixtureApp app = FixtureApp.create(tmp);
+        Files.createDirectories(app.dir().resolve("drivers/d"));
+        Files.writeString(app.dir().resolve("drivers/d/D.java"), "package d; class D {}");
+        Files.createDirectories(app.dir().resolve("classes"));
+        Files.writeString(app.dir().resolve("classes/A.class"), "one");
+        Files.writeString(app.dir().resolve("app.jar"), "jar");
+        app.writeConfig(FixtureApp.defaultConfig() + "runtime:\n  classes: [classes, app.jar]\n"
+            + "characterization:\n  scenarios:\n"
+            + "    - {name: one, driverSources: drivers, mainClass: d.D, inputs: [x]}\n"
+            + "    - {name: two, driverSources: missing, mainClass: d.D, inputs: [x]}\n");
+        ProjectConfig config = ConfigLoader.load(app.config());
+        Workspace workspace = new Workspace(config, tmp.resolve("runs"));
+        String before = Fingerprint.of(Step.CHARACTERIZE, config, workspace);
+
+        Files.writeString(app.dir().resolve("drivers/d/D.java"), "package d; class D { int changed; }");
+        String driverChanged = Fingerprint.of(Step.CHARACTERIZE, config, workspace);
+        Files.writeString(app.dir().resolve("app.jar"), "other jar");
+
+        assertThat(driverChanged).isNotEqualTo(before);
+        assertThat(Fingerprint.of(Step.CHARACTERIZE, config, workspace)).isNotEqualTo(driverChanged);
+    }
+
+    @Test
     void treeFingerprint_coversPathsAndContents() throws Exception {
         Path tree = Files.createDirectories(tmp.resolve("tree"));
         Files.writeString(tree.resolve("a.txt"), "same");

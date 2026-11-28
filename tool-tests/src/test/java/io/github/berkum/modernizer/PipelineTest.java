@@ -242,23 +242,6 @@ class PipelineTest {
     }
 
     @Test
-    void stepNotWrittenYet_reportsItAndRecordsIt() {
-        FixtureApp compiled = CompiledFixture.create(tmp.resolve("compiled"));
-        Cli compiledCli = new Cli(tmp.resolve("compiled-runs"));
-        compiledCli.run("analyze", compiled.config());
-        compiledCli.run("map", compiled.config());
-        compiledCli.run("characterize", compiled.config());
-
-        Cli.Result result = compiledCli.run("extract", compiled.config());
-
-        assertThat(result.exitCode()).isEqualTo(ExitCode.NOT_IMPLEMENTED);
-        assertThat(result.err()).contains("'extract' is not implemented yet (planned for phase 3)");
-        Path extract = tmp.resolve("compiled-runs").resolve(FixtureApp.NAME).resolve(Step.EXTRACT.directory());
-        StepManifest manifest = Json.read(extract.resolve(StepManifest.FILE_NAME), StepManifest.class);
-        assertThat(manifest.status()).isEqualTo(StepManifest.Status.NOT_IMPLEMENTED);
-    }
-
-    @Test
     void stepAfterAStepThatDidNotSucceed_isRefusedNamingIt() {
         Cli.Result result = cli.run("characterize", app.config());
 

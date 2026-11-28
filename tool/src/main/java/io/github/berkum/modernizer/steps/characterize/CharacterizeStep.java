@@ -34,6 +34,9 @@ public final class CharacterizeStep implements StepAction {
     public static final String CASES_FILE = "cases.jsonl";
     public static final String GOLDEN_FILE = "golden.jsonl";
     public static final String UNSTABLE_FILE = "unstable.jsonl";
+    /** Cases after which the runner's JVM ended (timeout, crash): the next cases ran in a fresh one. */
+    public static final String RESTARTS_FILE = "restarts.json";
+    static final Set<String> ENDS_THE_JVM = Set.of("timeout", "crashed");
     public static final String REPORT_JSON = "characterization.json";
     public static final String REPORT_MARKDOWN = "characterization.md";
     public static final String SCENARIOS_DIR = "scenarios";
@@ -83,6 +86,8 @@ public final class CharacterizeStep implements StepAction {
             }
         }
         Files.write(out.resolve(GOLDEN_FILE), golden, StandardCharsets.UTF_8);
+        Json.write(out.resolve(RESTARTS_FILE), first.stream()
+            .filter(result -> ENDS_THE_JVM.contains(result.get("outcome"))).map(result -> result.get("id")).toList());
         Files.write(out.resolve(UNSTABLE_FILE), unstable, StandardCharsets.UTF_8);
 
         List<Path> applicationClasses = Sandbox.classesOf(config);
@@ -105,7 +110,7 @@ public final class CharacterizeStep implements StepAction {
         context.counters().count("scenario-runs", scenarioRuns.size());
         context.counters().count("rules-covered", report.summary().rulesCovered());
 
-        List<String> outputs = new ArrayList<>(List.of(CASES_FILE, GOLDEN_FILE, UNSTABLE_FILE, REPORT_JSON, REPORT_MARKDOWN));
+        List<String> outputs = new ArrayList<>(List.of(CASES_FILE, GOLDEN_FILE, UNSTABLE_FILE, RESTARTS_FILE, REPORT_JSON, REPORT_MARKDOWN));
         scenarioRuns.forEach(run -> outputs.add(run.output()));
         return outputs;
     }

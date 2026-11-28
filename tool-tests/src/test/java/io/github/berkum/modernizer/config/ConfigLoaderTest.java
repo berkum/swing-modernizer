@@ -31,7 +31,9 @@ class ConfigLoaderTest {
             .containsExactlyElementsOf(FixtureApp.ROOTS.stream().map(r -> app.dir().resolve(r).toAbsolutePath().normalize()).toList());
         assertThat(config.excludes()).containsExactly(FixtureApp.EXCLUDE);
         assertThat(config.classpath()).isEmpty();
-        assertThat(config.license()).isEqualTo(new ProjectConfig.License(FixtureApp.LICENSE, FixtureApp.ATTRIBUTION));
+        assertThat(config.license()).isEqualTo(new ProjectConfig.License(FixtureApp.LICENSE, FixtureApp.ATTRIBUTION, null, null));
+        assertThat(config.resourceRoots()).isEmpty();
+        assertThat(config.generation()).isEqualTo(new ProjectConfig.Generation("modernized.fixture", List.of(), List.of()));
         assertThat(config.analysis()).isEqualTo(new ProjectConfig.Analysis(ConfigLoader.DEFAULT_SOURCE_LEVEL,
             ConfigLoader.DEFAULT_ENCODING, List.of(), List.of("app.view.**")));
         assertThat(config.domains()).containsExactly(
@@ -200,6 +202,54 @@ class ConfigLoaderTest {
             + "domains: [{name: sales, packages: [a.b]}, {name: sales, packages: [c.d]}]\n");
 
         assertRefused(app.config(), String.format(ConfigLoader.MSG_DUPLICATE_DOMAIN, normalized(app), "sales"));
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @ValueSource(strings = {
+        "{scenarios: [null]}",
+        "{scenarios: [{driverSources: d, mainClass: M, inputs: [x]}]}",
+        "{scenarios: [{name: Bad, driverSources: d, mainClass: M, inputs: [x]}]}",
+        "{scenarios: [{name: ok, driverSources: d, inputs: [x]}]}",
+        "{scenarios: [{name: ok, mainClass: M, inputs: [x]}]}",
+        "{scenarios: [{name: ok, driverSources: d, mainClass: M}]}",
+        "{scenarios: [{name: ok, driverSources: d, mainClass: M, inputs: []}]}"})
+    void scenarioWithoutAValidNameDriverMainClassOrInputs_isRefused(String characterization) {
+        FixtureApp app = FixtureApp.create(tmp);
+        app.writeConfig("name: fixture\nsourceRoots: [src]\nlicense: {spdx: MIT}\ncharacterization: " + characterization + "\n");
+
+        assertRefused(app.config(), String.format(ConfigLoader.MSG_SCENARIO, normalized(app), ConfigLoader.NAME.pattern()));
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @ValueSource(strings = {"{maxCasesPerMethod: 0}", "{timeoutMs: 0}"})
+    void characterizationLimitsThatAreNotPositive_areRefused(String characterization) {
+        FixtureApp app = FixtureApp.create(tmp);
+        app.writeConfig("name: fixture\nsourceRoots: [src]\nlicense: {spdx: MIT}\ncharacterization: " + characterization + "\n");
+
+        assertRefused(app.config(), String.format(ConfigLoader.MSG_CHARACTERIZATION, normalized(app)));
+    }
+
+    @Test
+    void resourceRootThatDoesNotExist_isRefusedNamingIt() {
+        FixtureApp app = FixtureApp.create(tmp);
+        app.writeConfig("name: fixture\nsourceRoots: [src]\nresourceRoots: [nowhere]\nlicense: {spdx: MIT}\n");
+
+        assertRefused(app.config(), String.format(ConfigLoader.MSG_MISSING_SOURCE_ROOT, normalized(app),
+            app.dir().resolve("nowhere").toAbsolutePath().normalize()));
+    }
+
+    @Test
+    void generationSettings_areReadWhenGiven_andThePackageIsDerivedFromTheNameOtherwise() {
+        FixtureApp app = FixtureApp.create(tmp);
+        app.writeConfig("name: my-app\nsourceRoots: [src]\nresourceRoots: [src]\nlicense: {spdx: MIT}\n");
+        assertThat(ConfigLoader.load(app.config()).generation().packageName()).isEqualTo("modernized.my_app");
+
+        app.writeConfig("name: my-app\nsourceRoots: [src]\nlicense: {spdx: MIT}\n"
+            + "generation: {packageName: com.acme.web, dependencies: [\"g:a:1\"], excludeLibraries: [\"x-*.jar\"]}\n");
+        ProjectConfig.Generation generation = ConfigLoader.load(app.config()).generation();
+        assertThat(generation.packageName()).isEqualTo("com.acme.web");
+        assertThat(generation.dependencies()).containsExactly("g:a:1");
+        assertThat(generation.excludeLibraries()).containsExactly("x-*.jar");
     }
 
     private static Path normalized(FixtureApp app) {

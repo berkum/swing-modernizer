@@ -10,3 +10,20 @@ __pycache__/
 /runs/*/01-analyze/facts.json
 # Execution data, logs and compiled drivers of the characterization
 /runs/*/03-characterize/work/
+# Generated projects: what is built or downloaded is not versioned, the generated sources are
+/runs/*/04-extract/work/
+/runs/*/05-generate/backend/build/
+/runs/*/05-generate/backend/.gradle/
+/runs/*/05-generate/backend/libs/
+/runs/*/05-generate/backend/src/main/resources/static/
+/runs/*/05-generate/frontend/node_modules/
+/runs/*/05-generate/frontend/package-lock.json
+/runs/*/06-verify/work/
+# Verbatim copies of the corpus sources: rebuilt from the corpus, not redistributed a second time.
+# What the tool writes itself (reports, generated code, front-end) is versioned.
+/runs/*/04-extract/src/
+/runs/*/05-generate/backend/src/main/java/*
+!/runs/*/05-generate/backend/src/main/java/modernized/
+/runs/*/05-generate/backend/src/main/resources/*
+!/runs/*/05-generate/backend/src/main/resources/modernizer/
+!/runs/*/05-generate/backend/src/main/resources/application.properties

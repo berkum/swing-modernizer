@@ -30,6 +30,13 @@ public final class RecalculateSchedule {
 
     private RecalculateSchedule() {}
 
+    /** Opens the file, recalculates and returns the JSON: the entry point of the generated back-end. */
+    public static synchronized String run(String file) throws Exception {
+        Project project = open(Path.of(file).toAbsolutePath());
+        project.recalculate();
+        return toJson(project);
+    }
+
     public static void main(String[] args) throws Exception {
         if (args.length < 1) {
             System.err.println("Usage: RecalculateSchedule <project file (.mpp, .xml)> [<output.json>]");

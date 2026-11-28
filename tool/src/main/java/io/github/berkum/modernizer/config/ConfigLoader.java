@@ -53,9 +53,12 @@ public final class ConfigLoader {
     static final String MSG_CHARACTERIZATION = "%s: 'characterization.maxCasesPerMethod' and 'timeoutMs' must be greater than 0";
 
     /** The YAML form of the file; absent values take their default. */
-    record File(String name, List<String> sourceRoots, List<String> excludes, List<String> classpath,
+    record File(String name, List<String> sourceRoots, List<String> resourceRoots, List<String> excludes,
+                List<String> vendored, List<String> classpath,
                 FileLicense license, FileAnalysis analysis, List<FileDomain> domains, FileRuntime runtime,
-                FileCharacterization characterization, FileAi ai) {}
+                FileCharacterization characterization, FileGeneration generation, FileAi ai) {}
+
+    record FileGeneration(String packageName, List<String> dependencies, List<String> excludeLibraries) {}
 
     record FileRuntime(String javaHome, List<String> classes, List<String> libraries, List<String> jvmArgs, Integer release) {}
 
@@ -67,7 +70,7 @@ public final class ConfigLoader {
 
     record FileDomain(String name, List<String> packages, Boolean priority) {}
 
-    record FileLicense(String spdx, String attribution) {}
+    record FileLicense(String spdx, String attribution, String logo, String url) {}
 
     record FileAi(Boolean enabled, String model, Double bytesPerToken, Double outputTokensPerInput,
                   Double approvalMargin) {}
@@ -86,7 +89,7 @@ public final class ConfigLoader {
             throw new ModernizerException(ExitCode.USAGE, String.format(MSG_UNREADABLE, file, e.getMessage()), e);
         }
         if (yaml.isBlank()) {
-            return validate(file, new File(null, null, null, null, null, null, null, null, null, null));
+            return validate(file, new File(null, null, null, null, null, null, null, null, null, null, null, null, null));
         }
         try {
             return validate(file, YAMLMapper.builder().build().readValue(yaml, File.class));
@@ -115,10 +118,26 @@ public final class ConfigLoader {
         if (raw.license() == null || raw.license().spdx() == null || raw.license().spdx().isBlank()) {
             throw usage(MSG_LICENSE, file);
         }
-        return new ProjectConfig(raw.name(), baseDir, sourceRoots, orEmpty(raw.excludes()),
-            orEmpty(raw.classpath()), new License(raw.license().spdx(), raw.license().attribution()),
+        List<Path> resourceRoots = orEmpty(raw.resourceRoots()).stream()
+            .map(root -> baseDir.resolve(root).normalize())
+            .toList();
+        for (Path root : resourceRoots) {
+            if (!Files.isDirectory(root)) {
+                throw usage(MSG_MISSING_SOURCE_ROOT, file, root);
+            }
+        }
+        return new ProjectConfig(raw.name(), baseDir, sourceRoots, resourceRoots, orEmpty(raw.excludes()),
+            orEmpty(raw.vendored()), orEmpty(raw.classpath()), new License(raw.license().spdx(), raw.license().attribution(),
+                raw.license().logo(), raw.license().url()),
             analysis(file, raw.analysis()), domains(file, raw.domains()),
-            runtime(file, raw.runtime(), raw.analysis()), characterization(file, raw.characterization()), ai(file, raw.ai()));
+            runtime(file, raw.runtime(), raw.analysis()), characterization(file, raw.characterization()),
+            generation(raw.name(), raw.generation()), ai(file, raw.ai()));
+    }
+
+    private static ProjectConfig.Generation generation(String name, FileGeneration raw) {
+        FileGeneration g = raw == null ? new FileGeneration(null, null, null) : raw;
+        String packageName = g.packageName() != null ? g.packageName() : "modernized." + name.replace('-', '_');
+        return new ProjectConfig.Generation(packageName, orEmpty(g.dependencies()), orEmpty(g.excludeLibraries()));
     }
 
     private static ProjectConfig.Runtime runtime(Path file, FileRuntime raw, FileAnalysis analysis) {

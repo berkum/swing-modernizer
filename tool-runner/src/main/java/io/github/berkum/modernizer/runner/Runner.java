@@ -66,7 +66,7 @@ public final class Runner {
 
     /** Runs one case, in a thread of its own so that it can be abandoned. */
     @SuppressWarnings("unchecked")
-    static Map<String, Object> run(String line, long timeout) throws InterruptedException {
+    public static Map<String, Object> run(String line, long timeout) throws InterruptedException {
         Map<String, Object> testCase = (Map<String, Object>) MiniJson.parse(line);
         AtomicReference<Map<String, Object>> result = new AtomicReference<>();
         Thread worker = new Thread(() -> result.set(invoke(testCase)), "characterization-case");

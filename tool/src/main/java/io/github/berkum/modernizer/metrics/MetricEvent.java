@@ -10,7 +10,7 @@ import java.util.Map;
  * @param application   name of the application
  * @param command       step or command ({@code analyze}, {@code estimate}...)
  * @param outcome       {@code succeeded}, {@code skipped} (up to date), {@code failed},
- *                      {@code not-implemented} or {@code refused}
+ *                      or {@code refused}
  * @param toolVersion   version of the tool
  * @param durationMs    wall-clock duration
  * @param deterministic counts of the deterministic operations
@@ -32,6 +32,5 @@ public record MetricEvent(
     public static final String SUCCEEDED = "succeeded";
     public static final String SKIPPED = "skipped";
     public static final String FAILED = "failed";
-    public static final String NOT_IMPLEMENTED = "not-implemented";
     public static final String REFUSED = "refused";
 }

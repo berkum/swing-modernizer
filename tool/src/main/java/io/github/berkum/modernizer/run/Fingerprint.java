@@ -45,6 +45,24 @@ public final class Fingerprint {
             workspace.manifest(step.previous().get())
                 .ifPresent(previous -> fingerprint.add(previous.inputFingerprint()).add(previous.status().name()));
         }
+        // What runs the original code, and what the generated back-end takes from the configuration
+        if (step == Step.CHARACTERIZE || step == Step.GENERATE) {
+            for (ProjectConfig.Scenario scenario : config.characterization().scenarios()) {
+                Path driver = config.baseDir().resolve(scenario.driverSources()).normalize();
+                if (Files.isDirectory(driver)) {
+                    fingerprint.addTree(driver);
+                }
+            }
+        }
+        if (step == Step.CHARACTERIZE && config.runtime() != null) {
+            for (Path classes : io.github.berkum.modernizer.steps.analyze.ClasspathResolver.resolve(config.baseDir(), config.runtime().classes())) {
+                if (Files.isDirectory(classes)) {
+                    fingerprint.addTree(classes);
+                } else {
+                    fingerprint.addFile(classes);
+                }
+            }
+        }
         return fingerprint.hex();
     }
 
@@ -56,6 +74,16 @@ public final class Fingerprint {
     private Fingerprint add(String value) {
         digest.update(value.getBytes(StandardCharsets.UTF_8));
         digest.update((byte) 0);
+        return this;
+    }
+
+    private Fingerprint addFile(Path file) {
+        add(file.getFileName().toString());
+        try {
+            digest.update(Files.readAllBytes(file));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
         return this;
     }
 

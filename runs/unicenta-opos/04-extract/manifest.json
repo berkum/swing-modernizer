@@ -1,0 +1,9 @@
+{
+  "step" : "extract",
+  "toolVersion" : "0.1.0-SNAPSHOT",
+  "inputFingerprint" : "192975abe7fa6ae717c344787c4f356188d86ede53ab05deb76a8c127bcdbedb",
+  "status" : "SUCCEEDED",
+  "startedAt" : "2026-11-28T00:39:17.852781500Z",
+  "finishedAt" : "2026-11-28T00:39:58.022842300Z",
+  "outputs" : [ "src/main/java", "src/main/resources", "extraction.json", "extraction.md" ]
+}

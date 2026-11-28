@@ -7,19 +7,21 @@ sourceRoots:
   - projectlibre/projectlibre_exchange/src
   - projectlibre/projectlibre_contrib/src
 excludes:
-  # MPXJ, the MS Project library vendored in the exchange module: not ProjectLibre's own code
-  - "net/sf/mpxj/**"
-  # Third-party libraries whose sources are copied into the source roots
+  # The original tests (excluded from its own build as well)
+  - "test/**"
+# Third-party libraries whose sources are copied into the source roots: not analysed, extracted as libraries
+vendored:
+  - "net/sf/mpxj/**"             # MPXJ, the MS Project library, in projectlibre_exchange
   - "org/pushingpixels/**"       # Flamingo ribbon (BSD), in projectlibre_ui
   - "org/apache/batik/**"        # Batik, in projectlibre_ui
   - "net/sf/jasperreports/**"    # JasperReports, in projectlibre_contrib
   - "apple/**"                   # Apple sample code, in projectlibre_contrib
-  # The original tests (excluded from its own build as well)
-  - "test/**"
 classpath:
   - projectlibre/projectlibre_contrib/lib/**/*.jar
 license:
   spdx: CPAL-1.0
+  logo: projectlibre/projectlibre_ui/src/com/projectlibre1/pm/graphic/images/projectlibre-logo.png
+  url: http://www.projectlibre.com
   attribution: >-
     ProjectLibre, open source project management software. Copyright © 2012-2025, ProjectLibre, Inc.
     http://www.projectlibre.com

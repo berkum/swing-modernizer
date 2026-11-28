@@ -1,9 +1,9 @@
 {
   "step" : "map",
   "toolVersion" : "0.1.0-SNAPSHOT",
-  "inputFingerprint" : "caa08503ec1a31cfcac39bca0c33c19e189d330fce7760db3876302fe35cdc6f",
+  "inputFingerprint" : "8cc66cd48438cc6cb28fcc00d49d1514659ed88565ec91adacfc64a8c4237620",
   "status" : "SUCCEEDED",
-  "startedAt" : "2026-11-27T22:17:10.829057900Z",
-  "finishedAt" : "2026-11-27T22:17:11.838660700Z",
+  "startedAt" : "2026-11-28T00:30:00.301187600Z",
+  "finishedAt" : "2026-11-28T00:30:01.339753800Z",
   "outputs" : [ "inventaire-regles.json", "inventaire-regles.md", "validation-sample.md" ]
 }

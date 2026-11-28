@@ -59,6 +59,6 @@ class CliTest {
         Cli.Result result = new Cli(tmp.resolve("runs")).run("metrics", app.config());
 
         assertThat(result.exitCode()).isEqualTo(ExitCode.SUCCESS);
-        assertThat(result.out()).contains("| **total** | 0 |");
+        assertThat(result.out()).contains("| **total** | 0 |").contains("0 of 0 commands ran without calling a model (100 %)");
     }
 }

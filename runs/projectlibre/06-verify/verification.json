@@ -1,0 +1,57 @@
+{
+  "application" : "projectlibre",
+  "builds" : [ {
+    "name" : "front-end : npm install",
+    "passed" : true,
+    "detail" : null
+  }, {
+    "name" : "front-end : npm run build",
+    "passed" : true,
+    "detail" : null
+  }, {
+    "name" : "back-end : gradlew bootJar",
+    "passed" : true,
+    "detail" : null
+  } ],
+  "started" : true,
+  "cases" : 1797,
+  "differentCases" : 0,
+  "differences" : [ ],
+  "scenarios" : [ {
+    "scenario" : "recalculate",
+    "input" : "projectlibre/projectlibre_build/resources/samples/Commercial construction project plan.mpp",
+    "equivalent" : true,
+    "difference" : null
+  }, {
+    "scenario" : "recalculate",
+    "input" : "projectlibre/projectlibre_build/resources/samples/Microsoft Office Project 2003 deployment.mpp",
+    "equivalent" : true,
+    "difference" : null
+  }, {
+    "scenario" : "recalculate",
+    "input" : "projectlibre/projectlibre_build/resources/samples/New Product.mpp",
+    "equivalent" : true,
+    "difference" : null
+  } ],
+  "endToEnd" : [ {
+    "name" : "la page du front-end est servie",
+    "passed" : true,
+    "detail" : null
+  }, {
+    "name" : "le front-end appelle l'API des règles et des scénarios",
+    "passed" : true,
+    "detail" : null
+  }, {
+    "name" : "le front-end affiche l'attribution et le menu Fichier",
+    "passed" : true,
+    "detail" : null
+  }, {
+    "name" : "l'API donne la licence et l'attribution de l'application d'origine",
+    "passed" : true,
+    "detail" : null
+  }, {
+    "name" : "le logo d'attribution est servi",
+    "passed" : true,
+    "detail" : null
+  } ]
+}

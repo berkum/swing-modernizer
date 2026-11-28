@@ -35,9 +35,9 @@
     },
     {
       "id": "phase-3",
-      "title": "Extraction et génération : back-end Spring Boot et front-end React",
+      "title": "Extraction, génération (Spring Boot, React) et vérification d'équivalence ; phases 3 et 4 de l'énoncé, menées ensemble",
       "start": "2026-11-27T22:19:10Z",
-      "end": null
+      "end": "2026-11-28T00:53:57Z"
     }
   ]
 }

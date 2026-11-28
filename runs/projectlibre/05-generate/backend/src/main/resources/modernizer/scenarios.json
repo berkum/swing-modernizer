@@ -1,0 +1,4 @@
+[ {
+  "name" : "recalculate",
+  "mainClass" : "migration.drivers.projectlibre.RecalculateSchedule"
+} ]

@@ -1,0 +1,58 @@
+{
+  "application" : "unicenta-opos",
+  "builds" : [ {
+    "name" : "front-end : npm install",
+    "passed" : true,
+    "detail" : null
+  }, {
+    "name" : "front-end : npm run build",
+    "passed" : true,
+    "detail" : null
+  }, {
+    "name" : "back-end : gradlew bootJar",
+    "passed" : true,
+    "detail" : null
+  } ],
+  "started" : true,
+  "cases" : 329,
+  "differentCases" : 5,
+  "differences" : [ {
+    "caseId" : "devices-0005#2",
+    "expected" : "{\"id\":\"devices-0005#2\",\"outcome\":\"threw\",\"exception\":{\"type\":\"java.lang.StringIndexOutOfBoundsException\",\"message\":\"String index out of range: -1\"},\"arguments\":[\"a\",-1]}",
+    "actual" : "{\"id\":\"devices-0005#2\",\"outcome\":\"threw\",\"exception\":{\"type\":\"java.lang.StringIndexOutOfBoundsException\",\"message\":\"Range [2, 1) out of bounds for length 1\"},\"arguments\":[\"a\",-1]}"
+  }, {
+    "caseId" : "devices-0006#2",
+    "expected" : "{\"id\":\"devices-0006#2\",\"outcome\":\"threw\",\"exception\":{\"type\":\"java.lang.StringIndexOutOfBoundsException\",\"message\":\"String index out of range: -1\"},\"arguments\":[\"a\",-1]}",
+    "actual" : "{\"id\":\"devices-0006#2\",\"outcome\":\"threw\",\"exception\":{\"type\":\"java.lang.StringIndexOutOfBoundsException\",\"message\":\"Range [1, 0) out of bounds for length 0\"},\"arguments\":[\"a\",-1]}"
+  }, {
+    "caseId" : "devices-0007#2",
+    "expected" : "{\"id\":\"devices-0007#2\",\"outcome\":\"threw\",\"exception\":{\"type\":\"java.lang.StringIndexOutOfBoundsException\",\"message\":\"begin 0, end -1, length 1\"},\"arguments\":[\"a\",-1]}",
+    "actual" : "{\"id\":\"devices-0007#2\",\"outcome\":\"threw\",\"exception\":{\"type\":\"java.lang.StringIndexOutOfBoundsException\",\"message\":\"Range [0, -1) out of bounds for length 1\"},\"arguments\":[\"a\",-1]}"
+  }, {
+    "caseId" : "devices-0008#2",
+    "expected" : "{\"id\":\"devices-0008#2\",\"outcome\":\"threw\",\"exception\":{\"type\":\"java.lang.StringIndexOutOfBoundsException\",\"message\":\"String index out of range: -1\"},\"arguments\":[\"a\",-1]}",
+    "actual" : "{\"id\":\"devices-0008#2\",\"outcome\":\"threw\",\"exception\":{\"type\":\"java.lang.StringIndexOutOfBoundsException\",\"message\":\"Range [2, 1) out of bounds for length 1\"},\"arguments\":[\"a\",-1]}"
+  }, {
+    "caseId" : "other-0151#1",
+    "expected" : "{\"id\":\"other-0151#1\",\"outcome\":\"returned\",\"value\":\"AltEncrypter.class\\nBarcodeImage.class\\nBase64Encoder.class\\nDirectoryEvent.class\\nDirectoryEvent$1.class\\nElapsedTimeBetweenDates.class\\nFileChooserEvent.class\\nFileChooserEvent$1.class\\nFlatLookAndFeel.class\\nFtpUpload.class\\nFXWeb.class\\nFXWeb$1.…",
+    "actual" : "{\"id\":\"other-0151#1\",\"outcome\":\"returned\",\"value\":\"\",\"arguments\":[\"\"]}"
+  } ],
+  "scenarios" : [ ],
+  "endToEnd" : [ {
+    "name" : "la page du front-end est servie",
+    "passed" : true,
+    "detail" : null
+  }, {
+    "name" : "le front-end appelle l'API des règles et des scénarios",
+    "passed" : true,
+    "detail" : null
+  }, {
+    "name" : "le front-end affiche l'attribution et le menu Fichier",
+    "passed" : true,
+    "detail" : null
+  }, {
+    "name" : "l'API donne la licence et l'attribution de l'application d'origine",
+    "passed" : true,
+    "detail" : null
+  } ]
+}

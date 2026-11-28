@@ -135,7 +135,7 @@ public final class SpoonAnalyzer {
     }
 
     public AnalysisFacts analyze(List<Path> applicationFiles, StepCounters counters) {
-        CtModel model = buildModel(applicationFiles);
+        CtModel model = buildModel(config, applicationFiles);
         List<CtType<?>> types = model.getElements(new TypeFilter<CtType<?>>(CtType.class)).stream()
             .filter(type -> !(type instanceof CtTypeParameter))
             .filter(type -> type.getQualifiedName() != null)
@@ -166,7 +166,8 @@ public final class SpoonAnalyzer {
             summary(typeFacts, sortedMethods), typeFacts, sortedMethods);
     }
 
-    private CtModel buildModel(List<Path> files) {
+    /** The typed model of the given sources, read with the language level, encoding and libraries of the configuration. */
+    public static CtModel buildModel(ProjectConfig config, List<Path> files) {
         Launcher launcher = new Launcher();
         files.forEach(file -> launcher.addInputResource(file.toString()));
         Environment environment = launcher.getEnvironment();

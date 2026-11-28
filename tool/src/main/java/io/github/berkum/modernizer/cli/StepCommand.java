@@ -1,7 +1,6 @@
 package io.github.berkum.modernizer.cli;
 
 import io.github.berkum.modernizer.ExitCode;
-import io.github.berkum.modernizer.run.NotImplementedException;
 import io.github.berkum.modernizer.run.Step;
 import io.github.berkum.modernizer.run.StepAction;
 import io.github.berkum.modernizer.run.Workspace;
@@ -31,13 +30,6 @@ public abstract class StepCommand extends CommonOptions implements Callable<Inte
         Workspace workspace = workspace();
         runner(workspace).run(step, action(), force);
         return ExitCode.SUCCESS;
-    }
-
-    /** A step planned for a later phase. */
-    static StepAction planned(Step step, int phase) {
-        return context -> {
-            throw new NotImplementedException(step, phase);
-        };
     }
 
     @Command(name = "analyze", description = "1. Parse the sources: Swing components, listeners, models, SQL and file access")
@@ -84,7 +76,7 @@ public abstract class StepCommand extends CommonOptions implements Callable<Inte
 
         @Override
         StepAction action() {
-            return planned(Step.EXTRACT, 3);
+            return new io.github.berkum.modernizer.steps.extract.ExtractStep();
         }
     }
 
@@ -96,7 +88,7 @@ public abstract class StepCommand extends CommonOptions implements Callable<Inte
 
         @Override
         StepAction action() {
-            return planned(Step.GENERATE, 3);
+            return new io.github.berkum.modernizer.steps.generate.GenerateStep();
         }
     }
 
@@ -108,7 +100,7 @@ public abstract class StepCommand extends CommonOptions implements Callable<Inte
 
         @Override
         StepAction action() {
-            return planned(Step.VERIFY, 4);
+            return new io.github.berkum.modernizer.steps.verify.VerifyStep();
         }
     }
 }

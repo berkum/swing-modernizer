@@ -138,3 +138,25 @@ Le chargeur de classes de Spoon est limité au JDK. Les bibliothèques de l'appl
 - L'empreinte des étapes inclut le code du lanceur : il façonne les références.
 - Le critère « chaque règle prioritaire couverte » n'est atteint qu'à 65,9 % pour ProjectLibre. Le périmètre de la vérification est réduit aux références obtenues ; voir [phase-2-caracterisation.md](phase-2-caracterisation.md).
 
+## D16 — Extraction : le code métier tel quel, et ce dont il a besoin (2026-11-27)
+
+- Les classes qui ne sont pas du code d'interface sont le point de départ. La fermeture suit leurs références de types, puis les classes nommées en toutes lettres dans les ressources texte (XML, `.properties`…) et dans les chaînes du code : ce sont celles que l'application charge par réflexion.
+- Les fichiers source sont copiés sans modification, en-têtes de licence compris. Les classes d'interface ainsi tirées sont listées : c'est la dette de couplage, que le mode IA est chargé de réduire.
+- Le résultat est compilé seul, avec le `javac` du JDK de l'application : preuve qu'il tient sans le reste.
+
+## D17 — Génération par gabarits, et un seul chemin d'exécution (2026-11-27)
+
+- Le back-end Spring Boot et le front-end React sont produits par des gabarits fixes de l'outil ; seules les valeurs viennent de la configuration et des étapes précédentes.
+- L'API exécute les règles par le même lanceur que la caractérisation (`tool-runner`) : la conversion des arguments et l'écriture des résultats sont les mêmes des deux côtés. Ce qui est comparé est donc le code métier, pas deux sérialisations.
+- Le back-end est compilé comme les classes d'origine : avec les noms de variables seulement si elles en portent (`LocalVariableTable`), car ces noms apparaissent dans les messages d'exception.
+- Les objets de l'environnement (chargeur de classes, fil d'exécution) sont écrits par leur nature, pas par leur classe : ils dépendent de la façon de lancer le programme, pas des règles.
+
+## D18 — Vérification par HTTP, dans les conditions de l'enregistrement (2026-11-27)
+
+- Le front-end et le back-end générés sont construits (`npm`, `gradlew bootJar`), puis le back-end est démarré avec les options de JVM de l'application.
+- Les cas de référence sont rejoués par l'API dans leur ordre d'enregistrement. Le serveur est redémarré aux points où la JVM d'origine l'avait été (délai dépassé, plantage) : l'état statique accumulé est le même.
+- Chaque scénario est rejoué sur un serveur neuf, comme il avait tourné dans une JVM neuve.
+- L'équivalence exige des résultats identiques au caractère près, une fois écrits de la même façon, pour 100 % des références. L'étape échoue sinon, et le rapport liste les écarts.
+- Les bibliothèques de framework et de journalisation que Spring Boot apporte (Spring, SLF4J, logback, commons-logging, annotations Jackson) ne sont pas copiées depuis l'application : une ancienne version masquerait la sienne et le back-end ne démarrerait pas. Le rapport de génération les liste. La journalisation reste celle du code d'origine (`LoggingSystem=none`).
+- Le back-end est démarré par `java @jvm.options`. Ce fichier contient les options de JVM de l'application et celles qui reproduisent le comportement de son JDK : avant Java 15, pas de détail dans les messages de `NullPointerException`.
+- Spring Boot 4 exige Java 17 ou plus. Une application d'origine plus ancienne (uniCenta, JDK 11) garde donc les différences de son JDK que les options ne compensent pas, comme le texte de certaines exceptions du JDK. Le rapport d'équivalence les montre au lieu de les tolérer.

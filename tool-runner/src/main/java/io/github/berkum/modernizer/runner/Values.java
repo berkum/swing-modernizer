@@ -185,14 +185,17 @@ public final class Values {
     /** The class of an object that is not followed, without its identity. */
     private static Object shallow(Object value) {
         Map<String, Object> object = new LinkedHashMap<>();
-        object.put("class", className(value.getClass()));
+        object.put("class", className(value));
         return object;
     }
 
     private static Object fields(Object value, int depth, IdentityHashMap<Object, Boolean> path) {
         Map<String, Object> object = new LinkedHashMap<>();
         Class<?> type = value.getClass();
-        object.put("class", className(type));
+        object.put("class", className(value));
+        if (RUNTIME.stream().anyMatch(r -> r.isInstance(value))) {
+            return object;
+        }
         if (isPlatform(type) || type.isSynthetic() || className(type).equals("<generated>")) {
             return object;
         }
@@ -221,6 +224,21 @@ public final class Values {
         String name = type.getName();
         return name.startsWith("java.") || name.startsWith("javax.") || name.startsWith("jdk.")
             || name.startsWith("sun.") || name.startsWith("com.sun.");
+    }
+
+    /**
+     * Objects of the runtime that runs the code, not of the code: which class loader or thread
+     * depends on how the program is launched (a JAR, a Spring Boot JAR, a test), not on the rules.
+     */
+    static final List<Class<?>> RUNTIME = List.of(ClassLoader.class, Thread.class, ThreadGroup.class);
+
+    static String className(Object value) {
+        for (Class<?> runtime : RUNTIME) {
+            if (runtime.isInstance(value)) {
+                return "<" + runtime.getName() + ">";
+            }
+        }
+        return className(value.getClass());
     }
 
     /** Lambdas and proxies have generated names that change between runs. */

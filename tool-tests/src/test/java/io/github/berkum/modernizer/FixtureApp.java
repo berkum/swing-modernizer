@@ -562,6 +562,8 @@ public final class FixtureApp {
             }
             Files.createDirectories(dir.resolve("src/resources"));
             Files.writeString(dir.resolve("src/resources/notes.txt"), "not Java");
+            // A view loaded by name from a configuration file: extraction must take it along
+            Files.writeString(dir.resolve("src/resources/views.xml"), "<views><view class=\"app.ui.Form\"/></views>");
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }

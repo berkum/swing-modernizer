@@ -34,6 +34,14 @@ tasks.register("printRuntimeClasspath") {
     doLast { runtime.get().files.forEach { println(it) } }
 }
 
+// The Gradle wrapper of this repository, given to the generated back-ends
+tasks.processResources {
+    from(rootDir) {
+        include("gradlew", "gradlew.bat", "gradle/wrapper/**")
+        into("templates/gradle-wrapper")
+    }
+}
+
 tasks.jar {
     manifest {
         attributes("Implementation-Version" to project.version)

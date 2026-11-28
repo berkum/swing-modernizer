@@ -5,12 +5,17 @@ sourceRoots:
 excludes:
   # Example code of the usb4java library, shipped with the sources
   - "org/usb4java/**"
-  # DbUtils of net.proteanit.sql, a one-file library copied into the sources
+
+# DbUtils of net.proteanit.sql, a one-file library copied into the sources
+vendored:
   - "net/proteanit/**"
+resourceRoots:
+  - unicenta-opos/src/main/resources
 classpath:
   - unicenta-opos/target/lib/*.jar
 license:
   spdx: GPL-3.0-or-later
+  url: https://unicenta.com
   attribution: uniCenta oPOS. Copyright 2009-2023 uniCenta. https://unicenta.com
 analysis:
   sourceLevel: 11
@@ -42,3 +47,8 @@ runtime:
   classes: ["unicenta-opos/target/classes"]
   libraries: ["unicenta-opos/target/lib/*.jar"]
   jvmArgs: ["-Djava.awt.headless=true", "-Duser.timezone=UTC", "-Duser.language=en", "-Duser.country=US"]
+generation:
+  # uniCenta generates code with Lombok (@Slf4j, @Getter...). Its Lombok 1.18.6 does not run on the
+  # JDK 21 of the back-end: a current version is the annotation processor, the old one is left out.
+  dependencies: ["org.projectlombok:lombok:1.18.38"]
+  excludeLibraries: ["lombok-*.jar"]

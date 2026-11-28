@@ -1,0 +1,5 @@
+"-Djava.awt.headless=true"
+"-Duser.timezone=UTC"
+"-Duser.language=en"
+"-Duser.country=US"
+"-XX:-ShowCodeDetailsInExceptionMessages"

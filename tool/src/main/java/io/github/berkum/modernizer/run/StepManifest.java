@@ -25,7 +25,7 @@ public record StepManifest(
 
     public static final String FILE_NAME = "manifest.json";
 
-    public enum Status { SUCCEEDED, FAILED, NOT_IMPLEMENTED }
+    public enum Status { SUCCEEDED, FAILED }
 
     public boolean succeededWith(String fingerprint) {
         return status == Status.SUCCEEDED && inputFingerprint.equals(fingerprint);

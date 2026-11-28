@@ -1,0 +1,15 @@
+body { margin: 0; font-family: system-ui, sans-serif; background: #fff; color: #222; }
+.bar { display: flex; align-items: center; gap: 12px; padding: 4px 12px; border-bottom: 1px solid #ccc; background: #f6f6f6; }
+.logo img { display: block; min-width: 144px; min-height: 31px; }
+.menu { background: none; border: none; font-size: 14px; cursor: pointer; }
+.title { margin-left: auto; color: #666; }
+main { padding: 12px; }
+.tabs button { margin-right: 6px; }
+.tabs .active { font-weight: bold; }
+table { border-collapse: collapse; margin: 8px 0; font-size: 13px; }
+td, th { border: 1px solid #ddd; padding: 2px 6px; text-align: left; vertical-align: top; }
+.rules tr { cursor: pointer; }
+.rules tr.selected { background: #e8f0ff; }
+textarea { display: block; width: 100%; min-height: 60px; font-family: monospace; }
+pre { background: #f6f6f6; padding: 8px; overflow: auto; max-height: 400px; }
+footer { padding: 8px 12px; border-top: 1px solid #ccc; font-size: 12px; color: #555; }
