@@ -47,7 +47,7 @@ class VerifyUnitTest {
             List.of(new VerificationReport.Difference("r-0001#1", "{\"a\":1}", "HTTP 500")),
             List.of(new VerificationReport.ScenarioCheck("s", "in.txt", false, "à la position 0")),
             List.of(new VerificationReport.Check("la page du front-end est servie", false, null)),
-            new ConversionScore(4, 1, 1, 1, 1));
+            new ConversionScore(4, 1, 1, 1, 0, 1));
 
         assertThat(report.equivalent()).isFalse();
         assertThat(report.toMarkdown()).contains("Équivalence non atteinte").contains("2 cas de référence sur 3")
@@ -59,18 +59,20 @@ class VerifyUnitTest {
     }
 
     @Test
-    void referenceCases_areReplayedInTheirOrder_onAServerRestartedWhereTheOriginalsJvmEnded(@TempDir Path dir) throws Exception {
+    void cases_areReplayedInTheirOrder_onAServerRestartedWhereTheOriginalsJvmEnded(@TempDir Path dir) throws Exception {
         Files.writeString(dir.resolve(CharacterizeStep.CASES_FILE), String.join("\n",
             "{\"id\":\"r#1\",\"args\":[1]}", "{\"id\":\"r#2\",\"args\":[2]}", "",
             "{\"id\":\"r#3\",\"args\":[3]}", "{\"id\":\"r#4\",\"args\":[4]}"));
         Files.writeString(dir.resolve(CharacterizeStep.GOLDEN_FILE), "{\"id\":\"r#1\",\"outcome\":\"returned\"}\n\n"
             + "{\"id\":\"r#3\",\"outcome\":\"returned\"}\n{\"id\":\"r#4\",\"outcome\":\"returned\"}\n");
 
-        // Without restarts: one segment, the cases without a reference left out
-        assertThat(VerifyStep.segments(dir)).singleElement().satisfies(segment ->
-            assertThat(segment).extracting(e -> e.get("id")).containsExactly("r#1", "r#3", "r#4"));
+        // Without restarts: one segment; the case without a reference runs too (for the state it leaves), uncompared
+        assertThat(VerifyStep.segments(dir)).singleElement().satisfies(segment -> {
+            assertThat(segment).extracting(e -> e.get("id")).containsExactly("r#1", "r#2", "r#3", "r#4");
+            assertThat(segment.get(1)).containsEntry("expected", null);
+        });
 
-        // r#2 timed out: the cases after it ran in a new JVM
+        // r#2 timed out: not replayed, and the cases after it ran in a new JVM
         Files.writeString(dir.resolve(CharacterizeStep.RESTARTS_FILE), "[\"r#2\", \"r#4\"]");
         List<List<Map<String, Object>>> segments = VerifyStep.segments(dir);
         assertThat(segments).hasSize(2);
@@ -78,6 +80,17 @@ class VerifyUnitTest {
         assertThat(segments.get(1)).extracting(e -> e.get("id")).containsExactly("r#3", "r#4");
         assertThat(segments.get(1).get(0)).containsEntry("args", List.of(3L))
             .containsEntry("expected", "{\"id\":\"r#3\",\"outcome\":\"returned\"}");
+    }
+
+    @Test
+    void casesThatCalledARemoteService_areNotReplayed(@TempDir Path dir) throws Exception {
+        Files.writeString(dir.resolve(CharacterizeStep.CASES_FILE), String.join("\n",
+            "{\"id\":\"r#1\",\"args\":[1]}", "{\"id\":\"r#2\",\"args\":[2]}", "{\"id\":\"r#3\",\"args\":[3]}"));
+        Files.writeString(dir.resolve(CharacterizeStep.GOLDEN_FILE), "{\"id\":\"r#1\",\"outcome\":\"returned\"}\n");
+        Files.writeString(dir.resolve(CharacterizeStep.EXTERNAL_FILE), "[\"r#2\"]");
+
+        assertThat(VerifyStep.segments(dir)).singleElement().satisfies(segment ->
+            assertThat(segment).extracting(e -> e.get("id")).containsExactly("r#1", "r#3"));
     }
 
     @Test

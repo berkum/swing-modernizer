@@ -77,9 +77,10 @@ class CliTest {
 
         Files.writeString(report, "{\"application\":\"app\",\"builds\":[],\"started\":true,\"cases\":0,\"differentCases\":0,"
             + "\"differences\":[],\"scenarios\":[],\"endToEnd\":[],"
-            + "\"conversion\":{\"rules\":10,\"proven\":7,\"failed\":0,\"tangled\":1,\"unproven\":2}}");
+            + "\"conversion\":{\"rules\":10,\"proven\":6,\"failed\":0,\"tangled\":1,\"external\":1,\"unproven\":2}}");
         assertThat(cli.run("metrics", app.config()).out())
-            .contains("Conversion rate: 70,0 % of the business rules converted with a proof of equivalence (7 of 10)")
-            .contains("1 to untangle, 2 without a reference, 0 with a difference").contains(ConversionScore.SERVICES_URL);
+            .contains("Conversion rate: 60,0 % of the business rules converted with a proof of equivalence (6 of 10)")
+            .contains("1 to untangle, 2 without a reference, 1 calling a remote service, 0 with a difference")
+            .contains(ConversionScore.SERVICES_URL);
     }
 }

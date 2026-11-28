@@ -52,6 +52,10 @@ class RunnerTest {
         String describe(Sample other) {
             return other == null ? "none" : "sample";
         }
+
+        static void fetch(String url) throws java.io.IOException {
+            new java.net.URL(url).openStream().close();
+        }
     }
 
     enum Color { RED }
@@ -64,6 +68,20 @@ class RunnerTest {
         testCase.put("parameters", parameters);
         testCase.put("args", args);
         return Runner.run(MiniJson.write(testCase), 1_000);
+    }
+
+    @Test
+    void caseThatCallsARemoteHost_failsWithoutReachingIt_andIsMarked() throws Exception {
+        NetworkIsolation.install();
+
+        Map<String, Object> remote = run("fetch", List.of("java.lang.String"), List.of("http://example.com/"));
+        assertThat(remote.get("outcome")).isEqualTo("threw");
+        assertThat(remote.get("network")).isEqualTo(true);
+
+        // The local machine stays reachable (an embedded database server): refused here, but not marked
+        Map<String, Object> local = run("fetch", List.of("java.lang.String"), List.of("http://127.0.0.1:9/"));
+        assertThat(local.get("outcome")).isEqualTo("threw");
+        assertThat(local).doesNotContainKey("network");
     }
 
     @Test

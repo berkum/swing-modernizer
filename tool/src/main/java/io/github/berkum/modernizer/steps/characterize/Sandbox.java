@@ -25,8 +25,8 @@ import java.util.stream.Stream;
 
 /**
  * Runs the original code in a JVM of its own, with the JDK, class path and options of the
- * configuration and the JaCoCo agent that records what it executes. The tool's own JVM never loads
- * a class of the application.
+ * configuration and, for the runs that measure the coverage only, the JaCoCo agent that records what it
+ * executes. The tool's own JVM never loads a class of the application.
  */
 public final class Sandbox {
 
@@ -131,6 +131,7 @@ public final class Sandbox {
      * Runs every case, restarting the runner after a case that ended its JVM (a timeout, a call to
      * {@code System.exit}, a crash): such a case gets a result of its own and the next one goes on.
      *
+     * @param exec where JaCoCo writes the coverage; {@code null} runs without the agent (reference runs)
      * @return the results, one per case, in the order of the cases
      */
     public List<Map<String, Object>> runCases(Path cases, Path results, long timeoutMs, Path exec, Path log) {
@@ -169,7 +170,11 @@ public final class Sandbox {
         command.add(java.toString());
         command.addAll(jvmArgs);
         command.add("-Duser.home=" + workDirectory.resolve("home"));
-        command.add("-javaagent:" + agent + "=destfile=" + exec + ",append=true,dumponexit=true");
+        if (exec != null) {
+            // Coverage only: the agent adds locals to every method, which shows in the original's messages
+            // ("<local5>" instead of "<local3>" in a NullPointerException): no reference comes from such a run
+            command.add("-javaagent:" + agent + "=destfile=" + exec + ",append=true,dumponexit=true");
+        }
         List<String> entries = new ArrayList<>();
         extraClasspath.forEach(p -> entries.add(p.toString()));
         classpath.forEach(p -> entries.add(p.toString()));

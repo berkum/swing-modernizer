@@ -81,7 +81,7 @@ class CharacterizationUnitTest {
     @Test
     void reportMarkdown_marksTheUnstableScenarios_andTheDomainsWithoutRules() {
         CharacterizationReport report = new CharacterizationReport("app",
-            new CharacterizationReport.Summary(0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0),
+            new CharacterizationReport.Summary(0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0),
             List.of(new CharacterizationReport.DomainCoverage("orders", true, 0, 0)),
             List.of(new CharacterizationReport.ScenarioRun("s", "in.txt", "scenarios/s/in.txt.json", false, 2)),
             List.of(), List.of());

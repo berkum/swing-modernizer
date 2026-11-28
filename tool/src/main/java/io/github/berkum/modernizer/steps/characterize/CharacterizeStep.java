@@ -36,6 +36,8 @@ public final class CharacterizeStep implements StepAction {
     public static final String UNSTABLE_FILE = "unstable.jsonl";
     /** Cases after which the runner's JVM ended (timeout, crash): the next cases ran in a fresh one. */
     public static final String RESTARTS_FILE = "restarts.json";
+    /** Cases that tried to reach a remote host (see the runner's NetworkIsolation): never replayed. */
+    public static final String EXTERNAL_FILE = "external.json";
     static final Set<String> ENDS_THE_JVM = Set.of("timeout", "crashed");
     public static final String REPORT_JSON = "characterization.json";
     public static final String REPORT_MARKDOWN = "characterization.md";
@@ -46,6 +48,10 @@ public final class CharacterizeStep implements StepAction {
     public static final String EXECUTED_BY_SCENARIO = "scenario:";
     /** A scenario runs a whole use case: it gets this many times the time of a case. */
     static final int SCENARIO_TIMEOUT_FACTOR = 20;
+    /** Coverage of the cases, recorded by the run under the agent. */
+    static final String CASES_EXEC = "cases.exec";
+    /** Coverage of a scenario: {@code <scenario name>.exec}. */
+    static final String EXEC_SUFFIX = ".exec";
 
     static final Set<String> REFERENCE_OUTCOMES = Set.of("returned", "threw");
 
@@ -64,19 +70,32 @@ public final class CharacterizeStep implements StepAction {
         Path casesFile = out.resolve(CASES_FILE);
         writeCases(casesFile, generated.cases());
         long timeout = config.characterization().timeoutMs();
+        // One run under the coverage agent, which only says what was executed; the references come from two
+        // runs without it, since the agent changes what the original code shows (see Sandbox#command)
+        Files.deleteIfExists(work.resolve(CASES_EXEC));
+        sandbox.runCases(casesFile, work.resolve("results-coverage.jsonl"), timeout, work.resolve(CASES_EXEC),
+            work.resolve("cases.log"));
         List<Map<String, Object>> first = sandbox.runCases(casesFile, work.resolve("results-1.jsonl"), timeout,
-            work.resolve("cases-1.exec"), work.resolve("cases.log"));
+            null, work.resolve("cases.log"));
         List<Map<String, Object>> second = sandbox.runCases(casesFile, work.resolve("results-2.jsonl"), timeout,
-            work.resolve("cases-2.exec"), work.resolve("cases.log"));
+            null, work.resolve("cases.log"));
 
         List<String> golden = new ArrayList<>();
         List<String> unstable = new ArrayList<>();
         Map<String, Integer> referenceCasesPerRule = new HashMap<>();
+        Set<String> externalRules = new java.util.TreeSet<>();
+        List<String> externalCases = new ArrayList<>();
         int unrunnable = 0;
+        int external = 0;
         for (int i = 0; i < generated.cases().size(); i++) {
             String a = MiniJson.write(first.get(i));
             String b = MiniJson.write(second.get(i));
-            if (!a.equals(b)) {
+            if (Boolean.TRUE.equals(first.get(i).get("network")) || Boolean.TRUE.equals(second.get(i).get("network"))) {
+                // Tried to reach a remote host: its result is the service's, not the code's
+                externalRules.add(generated.cases().get(i).rule());
+                externalCases.add(generated.cases().get(i).id());
+                external++;
+            } else if (!a.equals(b)) {
                 unstable.add(a);
             } else if (REFERENCE_OUTCOMES.contains(first.get(i).get("outcome"))) {
                 golden.add(a);
@@ -89,28 +108,31 @@ public final class CharacterizeStep implements StepAction {
         Json.write(out.resolve(RESTARTS_FILE), first.stream()
             .filter(result -> ENDS_THE_JVM.contains(result.get("outcome"))).map(result -> result.get("id")).toList());
         Files.write(out.resolve(UNSTABLE_FILE), unstable, StandardCharsets.UTF_8);
+        Json.write(out.resolve(EXTERNAL_FILE), externalCases);
 
         List<Path> applicationClasses = Sandbox.classesOf(config);
         Map<String, Set<String>> executedBy = new LinkedHashMap<>();
-        executedBy.put(EXECUTED_BY_CASES, ExecutedMethods.of(
-            List.of(work.resolve("cases-1.exec"), work.resolve("cases-2.exec")), applicationClasses));
+        executedBy.put(EXECUTED_BY_CASES, ExecutedMethods.of(List.of(work.resolve(CASES_EXEC)), applicationClasses));
         List<CharacterizationReport.ScenarioRun> scenarioRuns = new ArrayList<>();
         for (ProjectConfig.Scenario scenario : config.characterization().scenarios()) {
+            Files.deleteIfExists(work.resolve(scenario.name() + EXEC_SUFFIX));
             scenarioRuns.addAll(runScenario(config, scenario, sandbox, out, work, timeout * SCENARIO_TIMEOUT_FACTOR));
             executedBy.put(EXECUTED_BY_SCENARIO + scenario.name(), ExecutedMethods.of(
-                List.of(work.resolve(scenario.name() + "-1.exec")), applicationClasses));
+                List.of(work.resolve(scenario.name() + EXEC_SUFFIX)), applicationClasses));
         }
 
         CharacterizationReport report = report(config, map, generated, golden.size(), unstable.size(), unrunnable,
-            referenceCasesPerRule, executedBy, scenarioRuns);
+            external, referenceCasesPerRule, externalRules, executedBy, scenarioRuns);
         Json.write(out.resolve(REPORT_JSON), report);
         Files.writeString(out.resolve(REPORT_MARKDOWN), report.toMarkdown(), StandardCharsets.UTF_8);
         context.counters().count("cases-generated", generated.cases().size());
         context.counters().count("cases-kept-as-reference", golden.size());
+        context.counters().count("cases-external", external);
         context.counters().count("scenario-runs", scenarioRuns.size());
         context.counters().count("rules-covered", report.summary().rulesCovered());
 
-        List<String> outputs = new ArrayList<>(List.of(CASES_FILE, GOLDEN_FILE, UNSTABLE_FILE, RESTARTS_FILE, REPORT_JSON, REPORT_MARKDOWN));
+        List<String> outputs = new ArrayList<>(List.of(CASES_FILE, GOLDEN_FILE, UNSTABLE_FILE, RESTARTS_FILE, EXTERNAL_FILE,
+            REPORT_JSON, REPORT_MARKDOWN));
         scenarioRuns.forEach(run -> outputs.add(run.output()));
         return outputs;
     }
@@ -137,10 +159,13 @@ public final class CharacterizeStep implements StepAction {
         List<CharacterizationReport.ScenarioRun> runs = new ArrayList<>();
         Path log = work.resolve(scenario.name() + ".log");
         for (Path input : ClasspathResolver.resolve(config.baseDir(), scenario.inputs())) {
+            // Coverage run first, then the two reference runs without the agent (as for the cases)
+            sandbox.runMain(scenario.mainClass(), List.of(driver), List.of(input.toString()),
+                timeout, work.resolve(scenario.name() + EXEC_SUFFIX), log);
             Sandbox.Output first = sandbox.runMain(scenario.mainClass(), List.of(driver), List.of(input.toString()),
-                timeout, work.resolve(scenario.name() + "-1.exec"), log);
+                timeout, null, log);
             Sandbox.Output second = sandbox.runMain(scenario.mainClass(), List.of(driver), List.of(input.toString()),
-                timeout, work.resolve(scenario.name() + "-2.exec"), log);
+                timeout, null, log);
             boolean stable = first.exitCode() == 0 && second.exitCode() == 0 && first.stdout().equals(second.stdout());
             String name = input.getFileName().toString().replaceAll("[^A-Za-z0-9._-]", "_") + ".json";
             String output = SCENARIOS_DIR + "/" + scenario.name() + "/" + name;
@@ -154,8 +179,8 @@ public final class CharacterizeStep implements StepAction {
     }
 
     private static CharacterizationReport report(ProjectConfig config, BusinessMap map, CaseGenerator.Generated generated,
-                                                 int referenceCases, int unstableCases, int unrunnable,
-                                                 Map<String, Integer> referenceCasesPerRule,
+                                                 int referenceCases, int unstableCases, int unrunnable, int externalCases,
+                                                 Map<String, Integer> referenceCasesPerRule, Set<String> externalRules,
                                                  Map<String, Set<String>> executedBy,
                                                  List<CharacterizationReport.ScenarioRun> scenarioRuns) {
         Map<String, Boolean> priority = new HashMap<>();
@@ -173,7 +198,8 @@ public final class CharacterizeStep implements StepAction {
                 }
             });
             rules.add(new CharacterizationReport.RuleCoverage(rule.id(), rule.domain(),
-                priority.getOrDefault(rule.domain(), false), referenceCasesPerRule.getOrDefault(rule.id(), 0), executed));
+                priority.getOrDefault(rule.domain(), false), referenceCasesPerRule.getOrDefault(rule.id(), 0), executed,
+                externalRules.contains(rule.id())));
         }
         List<CharacterizationReport.DomainCoverage> domains = map.domains().stream()
             .map(d -> new CharacterizationReport.DomainCoverage(d.name(), d.priority(),
@@ -182,7 +208,7 @@ public final class CharacterizeStep implements StepAction {
             .toList();
         int rulesWithCases = (int) generated.cases().stream().map(CharacterizationCase::rule).distinct().count();
         CharacterizationReport.Summary summary = new CharacterizationReport.Summary(rules.size(), rulesWithCases,
-            generated.cases().size(), referenceCases, unstableCases, unrunnable, scenarioRuns.size(),
+            generated.cases().size(), referenceCases, unstableCases, unrunnable, externalCases, scenarioRuns.size(),
             (int) scenarioRuns.stream().filter(CharacterizationReport.ScenarioRun::stable).count(),
             (int) rules.stream().filter(CharacterizationReport.RuleCoverage::covered).count(),
             (int) rules.stream().filter(CharacterizationReport.RuleCoverage::priority).count(),

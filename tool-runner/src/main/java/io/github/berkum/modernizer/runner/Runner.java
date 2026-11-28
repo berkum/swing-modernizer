@@ -45,6 +45,7 @@ public final class Runner {
      * @return 0 when every case ran, {@link #EXIT_TIMEOUT} after a case that did not return in time
      */
     public static int runAll(Path casesFile, Path results, int first, long timeout) throws IOException, InterruptedException {
+        NetworkIsolation.install();
         List<String> cases = Files.readAllLines(casesFile, StandardCharsets.UTF_8);
         try (BufferedWriter writer = Files.newBufferedWriter(results, StandardCharsets.UTF_8,
             StandardOpenOption.CREATE, StandardOpenOption.APPEND)) {
@@ -86,6 +87,7 @@ public final class Runner {
     static Map<String, Object> invoke(Map<String, Object> testCase) {
         Map<String, Object> result = new LinkedHashMap<>();
         result.put("id", testCase.get("id"));
+        NetworkIsolation.reset();
         try {
             ClassLoader loader = Thread.currentThread().getContextClassLoader();
             Class<?> type = Class.forName((String) testCase.get("type"), true, loader);
@@ -114,6 +116,10 @@ public final class Runner {
                 result.put("receiver", Values.json(receiver));
             }
             result.put("arguments", argumentsAfter(arguments));
+            if (NetworkIsolation.attempted()) {
+                // Its result depends on a remote service: not a reference the new back-end could reproduce
+                result.put("network", true);
+            }
         } catch (Throwable unsupported) {
             // The case cannot run: missing class, no constructor without parameter, failing static initializer...
             result.clear();

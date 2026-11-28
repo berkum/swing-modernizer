@@ -40,6 +40,8 @@ public final class VerifyStep implements StepAction {
     public static final String REPORT_JSON = "verification.json";
     public static final String REPORT_MARKDOWN = "verification.md";
     public static final String WORK_DIR = "work";
+    /** Where the back-end is extracted to run (see {@link #extracted}). */
+    static final String EXTRACTED_DIR = "backend";
     static final long BUILD_TIMEOUT_MINUTES = 20;
     static final long START_TIMEOUT_SECONDS = 180;
     /** A scenario gets this many times the time of a case, as in the characterization. */
@@ -78,7 +80,7 @@ public final class VerifyStep implements StepAction {
                 score(context, characterization, List.of(), List.of(), false)));
         }
 
-        Path jar = jarOf(backend);
+        Path jar = extracted(jarOf(backend), work);
         HttpClient http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
         List<VerificationReport.Difference> differences = new ArrayList<>();
         List<VerificationReport.Check> endToEnd = new ArrayList<>();
@@ -167,6 +169,40 @@ public final class VerifyStep implements StepAction {
         }
     }
 
+    /**
+     * The back-end in Spring Boot's extracted layout: the application JAR and its libraries as plain files
+     * on disk, as the original application ran. In the uber JAR, the code and the libraries are nested
+     * ({@code jar:nested:} URLs): old code that locates its own JAR file to read its resources
+     * (OpenRocket's databases, for instance) fails there, and nowhere else.
+     */
+    static Path extracted(Path uberJar, Path work) throws IOException, InterruptedException {
+        Path destination = work.resolve(EXTRACTED_DIR);
+        deleteTree(destination);
+        Path log = work.resolve("extract.log");
+        Process process = new ProcessBuilder(Path.of(System.getProperty("java.home"), "bin", JAVA).toString(),
+            "-Djarmode=tools", "-jar", uberJar.toString(), "extract", "--destination", destination.toString())
+            .redirectErrorStream(true).redirectOutput(log.toFile()).start();
+        if (!process.waitFor(5, TimeUnit.MINUTES) || process.exitValue() != 0) {
+            process.destroyForcibly();
+            throw new IllegalStateException("Could not extract " + uberJar + ": see " + log);
+        }
+        // The JVM options of the generated back-end (backend/build/libs/<jar> → backend/jvm.options), next to it
+        String options = io.github.berkum.modernizer.steps.generate.OriginalJdk.JVM_OPTIONS;
+        Files.copy(uberJar.getParent().getParent().getParent().resolve(options), destination.resolve(options));
+        return destination.resolve(uberJar.getFileName());
+    }
+
+    private static void deleteTree(Path directory) throws IOException {
+        if (!Files.exists(directory)) {
+            return;
+        }
+        try (Stream<Path> paths = Files.walk(directory)) {
+            for (Path path : paths.sorted(java.util.Comparator.reverseOrder()).toList()) {
+                Files.delete(path);
+            }
+        }
+    }
+
     static int freePort() throws IOException {
         try (ServerSocket socket = new ServerSocket(0)) {
             return socket.getLocalPort();
@@ -177,7 +213,7 @@ public final class VerifyStep implements StepAction {
         List<String> command = new ArrayList<>();
         command.add(Path.of(System.getProperty("java.home"), "bin", JAVA).toString());
         // The options the generation wrote for the back-end: those of the application, and its JDK's behaviour
-        command.add("@" + jar.getParent().getParent().getParent().resolve(io.github.berkum.modernizer.steps.generate.OriginalJdk.JVM_OPTIONS));
+        command.add("@" + jar.getParent().resolve(io.github.berkum.modernizer.steps.generate.OriginalJdk.JVM_OPTIONS));
         Path home = work.resolve("home");
         Files.createDirectories(home);
         command.add("-Duser.home=" + home);
@@ -221,6 +257,9 @@ public final class VerifyStep implements StepAction {
         Path restartsFile = characterization.resolve(CharacterizeStep.RESTARTS_FILE);
         java.util.Set<Object> restarts = Files.isRegularFile(restartsFile)
             ? new java.util.HashSet<>((List<Object>) MiniJson.parse(Files.readString(restartsFile))) : java.util.Set.of();
+        Path externalFile = characterization.resolve(CharacterizeStep.EXTERNAL_FILE);
+        java.util.Set<Object> external = Files.isRegularFile(externalFile)
+            ? new java.util.HashSet<>((List<Object>) MiniJson.parse(Files.readString(externalFile))) : java.util.Set.of();
         List<List<Map<String, Object>>> segments = new ArrayList<>();
         List<Map<String, Object>> current = new ArrayList<>();
         for (String line : Files.readAllLines(characterization.resolve(CharacterizeStep.CASES_FILE), StandardCharsets.UTF_8)) {
@@ -229,7 +268,10 @@ public final class VerifyStep implements StepAction {
             }
             Map<String, Object> c = (Map<String, Object>) MiniJson.parse(line);
             String id = (String) c.get("id");
-            if (golden.containsKey(id)) {
+            // Every case runs, in the original order, since a case changes the state the next ones see (a static
+            // initializer that failed, a cache, a singleton); only the reference cases are compared. Not run:
+            // the cases without a reference that ended the original's JVM, and those that called a remote service.
+            if (golden.containsKey(id) || !restarts.contains(id) && !external.contains(id)) {
                 Map<String, Object> entry = new LinkedHashMap<>();
                 entry.put("id", id);
                 entry.put("args", c.get("args"));
@@ -267,6 +309,10 @@ public final class VerifyStep implements StepAction {
                 actual = response.statusCode() == 200 ? normalize(response.body()) : "HTTP " + response.statusCode();
             } catch (IOException | RuntimeException failed) {
                 actual = failed.getClass().getSimpleName() + ": " + failed.getMessage();
+            }
+            if (expected == null) {
+                // Not a reference: run for the state it leaves, as in the original's JVM
+                continue;
             }
             if (!actual.equals(expected)) {
                 differences.add(new VerificationReport.Difference(id, VerificationReport.shorten(expected), VerificationReport.shorten(actual)));

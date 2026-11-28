@@ -28,6 +28,7 @@ public record CharacterizationReport(
      * @param referenceCases   cases kept as reference: same result in both runs, returned or threw
      * @param unstableCases    cases whose two runs differ (time, randomness, identity): not kept
      * @param unrunnableCases  cases that could not run (class that does not initialise, timeout, crash)
+     * @param externalCases    cases that tried to reach a remote host: their result is the service's, not kept
      * @param scenarioRuns     scenario inputs run
      * @param referenceScenarioRuns scenario inputs whose two runs gave the same output
      * @param rulesCovered     rules executed by a reference case or a scenario
@@ -35,7 +36,7 @@ public record CharacterizationReport(
      * @param priorityRulesCovered of which covered
      */
     public record Summary(int rules, int rulesWithCases, int cases, int referenceCases, int unstableCases,
-                          int unrunnableCases, int scenarioRuns, int referenceScenarioRuns, int rulesCovered,
+                          int unrunnableCases, int externalCases, int scenarioRuns, int referenceScenarioRuns, int rulesCovered,
                           int priorityRules, int priorityRulesCovered) {}
 
     public record DomainCoverage(String name, boolean priority, int rules, int covered) {}
@@ -55,8 +56,10 @@ public record CharacterizationReport(
      * @param priority  whether the domain is a priority
      * @param cases     reference cases of the rule itself
      * @param executed  where it was executed: {@code cases} and/or {@code scenario:<name>}
+     * @param external  one of its cases tried to reach a remote host: its behaviour depends on a service
      */
-    public record RuleCoverage(String id, String domain, boolean priority, int cases, List<String> executed) {
+    public record RuleCoverage(String id, String domain, boolean priority, int cases, List<String> executed,
+                               boolean external) {
         public boolean covered() {
             return cases > 0 || !executed.isEmpty();
         }
@@ -74,6 +77,7 @@ public record CharacterizationReport(
             .append("| … gardés comme référence (même résultat aux deux exécutions) | ").append(summary.referenceCases()).append(" |\n")
             .append("| … instables (écartés) | ").append(summary.unstableCases()).append(" |\n")
             .append("| … non exécutables | ").append(summary.unrunnableCases()).append(" |\n")
+            .append("| … dépendant d'un service distant (écartés) | ").append(summary.externalCases()).append(" |\n")
             .append("| Règles ayant des cas générés | ").append(summary.rulesWithCases()).append(" |\n")
             .append("| Exécutions de scénario | ").append(summary.scenarioRuns()).append(" |\n")
             .append("| … gardées comme référence | ").append(summary.referenceScenarioRuns()).append(" |\n");
@@ -92,8 +96,9 @@ public record CharacterizationReport(
         md.append("\n## Méthode\n\n")
             .append("- **Cas générés** : pour chaque règle exécutable seule (méthode statique, ou classe qui se construit sans paramètre), dont les paramètres prennent des valeurs simples et qui n'accède ni aux données ni à l'interface. Chaque valeur d'un jeu fixe, dont des valeurs limites, apparaît au moins une fois.\n")
             .append("- **Exécution** : sur le code compilé d'origine, dans une JVM séparée de l'outil, deux fois. Seuls les résultats identiques aux deux exécutions sont gardés comme référence. Un résultat est la valeur rendue ou l'exception levée, plus l'état de l'objet et des arguments après l'appel.\n")
+            .append("- **Réseau** : pendant l'exécution, le code ne peut joindre que la machine locale. Un cas qui tente de joindre un hôte distant est écarté : son résultat dépend du service distant, pas du code.\n")
             .append("- **Scénarios** : cas d'usage complets joués par un pilote propre à l'application, déclaré dans sa configuration.\n")
-            .append("- **Couverture** : une règle est couverte si sa méthode a été exécutée pendant ces exécutions, mesure faite par JaCoCo.\n")
+            .append("- **Couverture** : une règle est couverte si sa méthode a été exécutée, mesure faite par JaCoCo lors d'une exécution à part. Les références viennent d'exécutions sans JaCoCo, dont l'instrumentation modifie certains messages d'erreur du code d'origine.\n")
             .append("- **Limites** : les cas générés partent d'objets construits sans paramètre ; ils figent le comportement sur ces états simples, pas sur des états métier riches. Les règles qui accèdent aux données ne sont couvertes que par les scénarios.\n");
         return md.toString();
     }

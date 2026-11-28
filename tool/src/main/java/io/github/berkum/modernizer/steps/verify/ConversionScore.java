@@ -26,9 +26,10 @@ import java.util.stream.Collectors;
  * @param proven   exposed by the back-end, with every reference reproduced
  * @param failed   with a reference the back-end did not reproduce
  * @param tangled  mixed with the interface (direct or in a listener), without proof: to untangle
+ * @param external calls a remote service: its behaviour depends on the service, a test double is needed
  * @param unproven extracted and exposed, without a reference: to characterize
  */
-public record ConversionScore(int rules, int proven, int failed, int tangled, int unproven) {
+public record ConversionScore(int rules, int proven, int failed, int tangled, int external, int unproven) {
 
     /** Where the README offers help to finish a conversion. */
     public static final String SERVICES_URL = "https://github.com/berkum/swing-modernizer#finir-la-conversion";
@@ -46,12 +47,18 @@ public record ConversionScore(int rules, int proven, int failed, int tangled, in
         Map<String, CharacterizationReport.RuleCoverage> covered = coverage.rules().stream()
             .filter(CharacterizationReport.RuleCoverage::covered)
             .collect(Collectors.toMap(CharacterizationReport.RuleCoverage::id, Function.identity()));
+        Set<String> external = coverage.rules().stream().filter(CharacterizationReport.RuleCoverage::external)
+            .map(CharacterizationReport.RuleCoverage::id).collect(Collectors.toSet());
         int proven = 0;
         int failed = 0;
         int tangled = 0;
+        int calling = 0;
         for (Rule rule : map.rules()) {
             CharacterizationReport.RuleCoverage cover = covered.get(rule.id());
-            if (cover != null) {
+            if (external.contains(rule.id())) {
+                // Part of its behaviour is a remote service's: not proven, even if other cases of it are
+                calling++;
+            } else if (cover != null) {
                 boolean reproduced = replayed && !differentRules.contains(rule.id())
                     && failedScenarios.stream().noneMatch(s -> cover.executed().contains("scenario:" + s));
                 if (reproduced) {
@@ -64,7 +71,7 @@ public record ConversionScore(int rules, int proven, int failed, int tangled, in
             }
         }
         int rules = map.rules().size();
-        return new ConversionScore(rules, proven, failed, tangled, rules - proven - failed - tangled);
+        return new ConversionScore(rules, proven, failed, tangled, calling, rules - proven - failed - tangled - calling);
     }
 
     /** The score of the last verification of the application, if there was one. */
@@ -88,6 +95,7 @@ public record ConversionScore(int rules, int proven, int failed, int tangled, in
             + row("converties et prouvées", proven, "rien")
             + row("à démêler de l'interface", tangled, "séparer la logique du code d'interface, puis la caractériser")
             + row("extraites, sans référence", unproven, "écrire des cas ou des scénarios de référence, puis vérifier")
+            + row("dépendant d'un service distant", external, "remplacer le service par un double de test, puis caractériser")
             + row("avec un écart", failed, "analyser l'écart (voir plus haut)")
             + "\nPour finir la conversion avec nous : " + SERVICES_URL + "\n";
     }
@@ -99,8 +107,8 @@ public record ConversionScore(int rules, int proven, int failed, int tangled, in
     /** The summary printed at the end of a command. */
     public String toText() {
         return String.format("Conversion rate: %s of the business rules converted with a proof of equivalence (%d of %d); "
-                + "left: %d to untangle, %d without a reference, %d with a difference.%n"
+                + "left: %d to untangle, %d without a reference, %d calling a remote service, %d with a difference.%n"
                 + "To finish the conversion with us: %s%n",
-            rate(), proven, rules, tangled, unproven, failed, SERVICES_URL);
+            rate(), proven, rules, tangled, unproven, external, failed, SERVICES_URL);
     }
 }

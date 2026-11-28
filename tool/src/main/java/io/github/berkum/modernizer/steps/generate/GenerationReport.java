@@ -26,7 +26,7 @@ public record GenerationReport(String application, String packageName, int rules
             + "  - `GET /api/rules`, `GET /api/rules/{id}` : les " + rules + " règles de l'inventaire ;\n"
             + "  - `POST /api/rules/{id}/invoke` avec `{\"args\": [...]}` : exécute une règle ;\n"
             + "  - `GET /api/scenarios`, `POST /api/scenarios/{nom}` avec un fichier : les " + scenarios + " scénarios.\n"
-            + "- Construction : `./gradlew bootJar` ; démarrage : `java @jvm.options -jar build/libs/*.jar`. Le fichier `jvm.options` donne à la JVM les options de l'application d'origine, et celles qui lui font reproduire le comportement de son JDK.\n\n"
+            + "- Construction : `./gradlew bootJar` ; démarrage dans la disposition extraite de Spring Boot, où le code et les bibliothèques sont des fichiers JAR sur le disque comme dans l'application d'origine (une partie du vieux code cherche son propre JAR) : `java -Djarmode=tools -jar build/libs/<nom>.jar extract --destination app`, puis `java @jvm.options -jar app/<nom>.jar`. Le fichier `jvm.options` donne à la JVM les options de l'application d'origine, et celles qui lui font reproduire le comportement de son JDK.\n\n"
             + "## Front-end React (`frontend/`)\n\n"
             + "- Vues : liste des règles par domaine avec exécution d'une règle, et lancement d'un scénario sur un fichier.\n"
             + "- En-tête : " + (logo ? "logo de l'application d'origine (144 × 31 px au moins), en haut à gauche, à côté du menu Fichier, lien vers son site" : "nom de l'application")

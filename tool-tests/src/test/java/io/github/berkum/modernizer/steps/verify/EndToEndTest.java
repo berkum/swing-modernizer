@@ -69,7 +69,10 @@ class EndToEndTest {
         golden.set(0, first.substring(0, first.length() - 1) + ",\"tampered\":true}");
         write(characterization.resolve(CharacterizeStep.GOLDEN_FILE), String.join("\n", golden));
         String firstId = (String) ((Map<?, ?>) MiniJson.parse(first)).get("id");
-        write(characterization.resolve(CharacterizeStep.RESTARTS_FILE), "[\"" + firstId + "\"]");
+        // Added to the real ends of JVM (a case of the fixture calls System.exit: replayed, it would stop the back-end)
+        String restarts = read(characterization.resolve(CharacterizeStep.RESTARTS_FILE)).trim();
+        write(characterization.resolve(CharacterizeStep.RESTARTS_FILE),
+            "[\"" + firstId + "\"" + (restarts.equals("[]") ? "]" : "," + restarts.substring(1)));
         CharacterizationReport characterized = Json.read(characterization.resolve(CharacterizeStep.REPORT_JSON),
             CharacterizationReport.class);
         write(characterization.resolve(characterized.scenarios().getFirst().output()), "{\"other\": 1}");
@@ -212,7 +215,7 @@ class EndToEndTest {
         ConversionScore score = verified.conversion();
         assertThat(score.proven()).isPositive();
         assertThat(score.failed()).isZero();
-        assertThat(score.proven() + score.failed() + score.tangled() + score.unproven()).isEqualTo(score.rules());
+        assertThat(score.proven() + score.failed() + score.tangled() + score.external() + score.unproven()).isEqualTo(score.rules());
         assertThat(verify.out()).contains("Conversion rate: " + score.rate()).contains(ConversionScore.SERVICES_URL);
 
         assertThat(tamperedReport.conversion().failed()).isPositive();
