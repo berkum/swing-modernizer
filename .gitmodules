@@ -1,3 +1,6 @@
 [submodule "corpus/projectlibre"]
 	path = corpus/projectlibre
 	url = https://git.code.sf.net/p/projectlibre/code
+[submodule "corpus/openrocket"]
+	path = corpus/openrocket
+	url = https://github.com/openrocket/openrocket.git

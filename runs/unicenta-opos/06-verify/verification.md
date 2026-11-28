@@ -39,6 +39,7 @@
 | converties et prouvées | 118 | 19,6 % | rien |
 | à démêler de l'interface | 137 | 22,8 % | séparer la logique du code d'interface, puis la caractériser |
 | extraites, sans référence | 342 | 56,8 % | écrire des cas ou des scénarios de référence, puis vérifier |
+| dépendant d'un service distant | 0 | 0,0 % | remplacer le service par un double de test, puis caractériser |
 | avec un écart | 5 | 0,8 % | analyser l'écart (voir plus haut) |
 
 Pour finir la conversion avec nous : https://github.com/berkum/swing-modernizer#finir-la-conversion

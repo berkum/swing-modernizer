@@ -1,0 +1,21 @@
+// Demo Codespace: downloads the modernized applications of the latest release and starts them.
+// ProjectLibre on port 8080, OpenRocket on port 8081. To rebuild everything from the sources instead,
+// follow the README ("Essayer en 5 minutes"): JDK 21 and Node.js are installed here as well.
+{
+  "name": "Swing Modernizer — démos",
+  "image": "mcr.microsoft.com/devcontainers/java:1-21-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" }
+  },
+  "hostRequirements": { "cpus": 2, "memory": "4gb" },
+  "postCreateCommand": "bash .devcontainer/demo.sh download",
+  "postAttachCommand": "bash .devcontainer/demo.sh start",
+  "forwardPorts": [8081, 8080],
+  "portsAttributes": {
+    "8081": { "label": "OpenRocket modernisé", "onAutoForward": "openBrowser" },
+    "8080": { "label": "ProjectLibre modernisé", "onAutoForward": "notify" }
+  },
+  "customizations": {
+    "codespaces": { "openFiles": [".devcontainer/DEMO.md"] }
+  }
+}

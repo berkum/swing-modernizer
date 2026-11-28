@@ -1,0 +1,9 @@
+{
+  "step" : "verify",
+  "toolVersion" : "0.1.0-SNAPSHOT",
+  "inputFingerprint" : "5605402598d69e7c199e28090ac6508784ac42be5decc09e115fdcb5672f2940",
+  "status" : "SUCCEEDED",
+  "startedAt" : "2026-11-28T20:01:18.448562600Z",
+  "finishedAt" : "2026-11-28T20:04:18.686435900Z",
+  "outputs" : [ "verification.json", "verification.md" ]
+}

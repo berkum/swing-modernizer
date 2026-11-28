@@ -1,0 +1,40 @@
+{
+  "roots" : [ {
+    "path" : "openrocket/core/src/main/java",
+    "application" : {
+      "files" : 706,
+      "lines" : 103035,
+      "bytes" : 3368440
+    },
+    "excluded" : {
+      "files" : 22,
+      "lines" : 1835,
+      "bytes" : 53801
+    }
+  }, {
+    "path" : "openrocket/swing/src/main/java",
+    "application" : {
+      "files" : 417,
+      "lines" : 90272,
+      "bytes" : 3056697
+    },
+    "excluded" : {
+      "files" : 0,
+      "lines" : 0,
+      "bytes" : 0
+    }
+  } ],
+  "application" : {
+    "files" : 1123,
+    "lines" : 193307,
+    "bytes" : 6425137
+  },
+  "excluded" : {
+    "files" : 22,
+    "lines" : 1835,
+    "bytes" : 53801
+  },
+  "ui" : 325,
+  "sql" : 0,
+  "uiAndSql" : 0
+}

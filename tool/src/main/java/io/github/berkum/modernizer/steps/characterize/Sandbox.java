@@ -169,6 +169,7 @@ public final class Sandbox {
         List<String> command = new ArrayList<>();
         command.add(java.toString());
         command.addAll(jvmArgs);
+        command.addAll(io.github.berkum.modernizer.steps.generate.OriginalJdk.DETERMINISTIC_JVM_ARGS);
         command.add("-Duser.home=" + workDirectory.resolve("home"));
         if (exec != null) {
             // Coverage only: the agent adds locals to every method, which shows in the original's messages

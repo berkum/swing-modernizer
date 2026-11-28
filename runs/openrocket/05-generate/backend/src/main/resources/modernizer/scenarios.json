@@ -1,0 +1,4 @@
+[ {
+  "mainClass" : "migration.drivers.openrocket.SimulateRocket",
+  "name" : "simulate"
+} ]

@@ -60,6 +60,7 @@
     "proven" : 118,
     "failed" : 5,
     "tangled" : 137,
+    "external" : 0,
     "unproven" : 342
   }
 }

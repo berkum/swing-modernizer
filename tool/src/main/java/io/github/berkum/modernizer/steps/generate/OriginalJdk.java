@@ -23,6 +23,12 @@ public record OriginalJdk(int version) {
     /** The file of the generated back-end that holds the options its JVM is started with. */
     public static final String JVM_OPTIONS = "jvm.options";
     static final int HELPFUL_NULL_POINTER_MESSAGES = 15;
+    /**
+     * Options that take the JIT's timing out of what the code shows, for the original's runs and the
+     * back-end's alike. Without the first, a JVM throws a preallocated exception without message from code
+     * the JIT made hot: the same call gives a message or none depending on what ran before.
+     */
+    public static final List<String> DETERMINISTIC_JVM_ARGS = List.of("-XX:-OmitStackTraceInFastThrow");
     static final Pattern JAVA_VERSION = Pattern.compile("JAVA_VERSION=\"(?:1\\.)?(\\d+)");
 
     public static OriginalJdk of(ProjectConfig config) {
@@ -41,6 +47,7 @@ public record OriginalJdk(int version) {
     /** The application's JVM options, and those that give the original JDK's behaviour. */
     public List<String> backEndJvmArgs(ProjectConfig config) {
         List<String> args = new ArrayList<>(config.runtime().jvmArgs());
+        args.addAll(DETERMINISTIC_JVM_ARGS);
         if (version < HELPFUL_NULL_POINTER_MESSAGES) {
             args.add("-XX:-ShowCodeDetailsInExceptionMessages");
         }

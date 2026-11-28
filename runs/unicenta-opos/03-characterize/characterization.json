@@ -7,6 +7,7 @@
     "referenceCases" : 329,
     "unstableCases" : 22,
     "unrunnableCases" : 0,
+    "externalCases" : 0,
     "scenarioRuns" : 0,
     "referenceScenarioRuns" : 0,
     "rulesCovered" : 123,
@@ -55,3613 +56,4215 @@
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0002",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0003",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0004",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0005",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0006",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0007",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0008",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0009",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0010",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0011",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0012",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0013",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0014",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0015",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0016",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0017",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0018",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0019",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0020",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0021",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0022",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0023",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0024",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0025",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0026",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0027",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0028",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0029",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0030",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0031",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0032",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0033",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0034",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0035",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0036",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0037",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0038",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0039",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0040",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0041",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0042",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0043",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0044",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0045",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0046",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0047",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0048",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0049",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0050",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0051",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0052",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0053",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0054",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0055",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0056",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0057",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0058",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0059",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0060",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0061",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0062",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0063",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0064",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0065",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0066",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0067",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0068",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0069",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0070",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0071",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0072",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0073",
     "domain" : "sales",
     "priority" : true,
     "cases" : 1,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0074",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0075",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0076",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0077",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0078",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0079",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0080",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0081",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0082",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0083",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0084",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0085",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0086",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0087",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0088",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0089",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0090",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0091",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0092",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0093",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0094",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0095",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0096",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0097",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0098",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0099",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0100",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0101",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0102",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0103",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0104",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0105",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0106",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0107",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0108",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0109",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0110",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0111",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0112",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0113",
     "domain" : "sales",
     "priority" : true,
     "cases" : 1,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0114",
     "domain" : "sales",
     "priority" : true,
     "cases" : 6,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0115",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0116",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0117",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0118",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0119",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0120",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0121",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0122",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0123",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0124",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0125",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0126",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0127",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0128",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0129",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0130",
     "domain" : "sales",
     "priority" : true,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0131",
     "domain" : "sales",
     "priority" : true,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0132",
     "domain" : "sales",
     "priority" : true,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0133",
     "domain" : "sales",
     "priority" : true,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0134",
     "domain" : "sales",
     "priority" : true,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0135",
     "domain" : "sales",
     "priority" : true,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0136",
     "domain" : "sales",
     "priority" : true,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0137",
     "domain" : "sales",
     "priority" : true,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0138",
     "domain" : "sales",
     "priority" : true,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0139",
     "domain" : "sales",
     "priority" : true,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0140",
     "domain" : "sales",
     "priority" : true,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "sales-0141",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "sales-0142",
     "domain" : "sales",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0001",
     "domain" : "payment",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0002",
     "domain" : "payment",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0003",
     "domain" : "payment",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0004",
     "domain" : "payment",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0005",
     "domain" : "payment",
     "priority" : true,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "payment-0006",
     "domain" : "payment",
     "priority" : true,
     "cases" : 2,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "payment-0007",
     "domain" : "payment",
     "priority" : true,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "payment-0008",
     "domain" : "payment",
     "priority" : true,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "payment-0009",
     "domain" : "payment",
     "priority" : true,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "payment-0010",
     "domain" : "payment",
     "priority" : true,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "payment-0011",
     "domain" : "payment",
     "priority" : true,
     "cases" : 2,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "payment-0012",
     "domain" : "payment",
     "priority" : true,
     "cases" : 1,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0013",
     "domain" : "payment",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0014",
     "domain" : "payment",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0015",
     "domain" : "payment",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0016",
     "domain" : "payment",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0017",
     "domain" : "payment",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0018",
     "domain" : "payment",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0019",
     "domain" : "payment",
     "priority" : true,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "payment-0020",
     "domain" : "payment",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0021",
     "domain" : "payment",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0022",
     "domain" : "payment",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0023",
     "domain" : "payment",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0024",
     "domain" : "payment",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0025",
     "domain" : "payment",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0026",
     "domain" : "payment",
     "priority" : true,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "payment-0027",
     "domain" : "payment",
     "priority" : true,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "payment-0028",
     "domain" : "payment",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "payment-0029",
     "domain" : "payment",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0001",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0002",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0003",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0004",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0005",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0006",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0007",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0008",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0009",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0010",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0011",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0012",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0013",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0014",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0015",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0016",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0017",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0018",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0019",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0020",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0021",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0022",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "inventory-0023",
     "domain" : "inventory",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "customers-0001",
     "domain" : "customers",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "customers-0002",
     "domain" : "customers",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "customers-0003",
     "domain" : "customers",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "customers-0004",
     "domain" : "customers",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "customers-0005",
     "domain" : "customers",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "customers-0006",
     "domain" : "customers",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "customers-0007",
     "domain" : "customers",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "customers-0008",
     "domain" : "customers",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "customers-0009",
     "domain" : "customers",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "customers-0010",
     "domain" : "customers",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "customers-0011",
     "domain" : "customers",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "customers-0012",
     "domain" : "customers",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "customers-0013",
     "domain" : "customers",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "customers-0014",
     "domain" : "customers",
     "priority" : true,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0001",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0002",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0003",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0004",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0005",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0006",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0007",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0008",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0009",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0010",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0011",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0012",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0013",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0014",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0015",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0016",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0017",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0018",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0019",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0020",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0021",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0022",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0023",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0024",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0025",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0026",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0027",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0028",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0029",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0030",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0031",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0032",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0033",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 3,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0034",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0035",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 3,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0036",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0037",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0038",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0039",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0040",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0041",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0042",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0043",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0044",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0045",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0046",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0047",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0048",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0049",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0050",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0051",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0052",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 6,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0053",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 6,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0054",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0055",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0056",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0057",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0058",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0059",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0060",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0061",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0062",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0063",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0064",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0065",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0066",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0067",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0068",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0069",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0070",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0071",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0072",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0073",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0074",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0075",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0076",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0077",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0078",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0079",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0080",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0081",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0082",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0083",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0084",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0085",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0086",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0087",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0088",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0089",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0090",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0091",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0092",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0093",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0094",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0095",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0096",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0097",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0098",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0099",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0100",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0101",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0102",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0103",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0104",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0105",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0106",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0107",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0108",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0109",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0110",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0111",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0112",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0113",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0114",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0115",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0116",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0117",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0118",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0119",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0120",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0121",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0122",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0123",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0124",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0125",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0126",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0127",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0128",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0129",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0130",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0131",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0132",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0133",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0134",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0135",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0136",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 6,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0137",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 6,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0138",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0139",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0140",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "data-access-0141",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0142",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0143",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0144",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0145",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0146",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0147",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0148",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0149",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0150",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0151",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0152",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0153",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0154",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0155",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0156",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0157",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0158",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0159",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0160",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0161",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0162",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "data-access-0163",
     "domain" : "data-access",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0001",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0002",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0003",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0004",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0005",
     "domain" : "devices",
     "priority" : false,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "devices-0006",
     "domain" : "devices",
     "priority" : false,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "devices-0007",
     "domain" : "devices",
     "priority" : false,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "devices-0008",
     "domain" : "devices",
     "priority" : false,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "devices-0009",
     "domain" : "devices",
     "priority" : false,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "devices-0010",
     "domain" : "devices",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "devices-0011",
     "domain" : "devices",
     "priority" : false,
     "cases" : 2,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "devices-0012",
     "domain" : "devices",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "devices-0013",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0014",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0015",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0016",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0017",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0018",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0019",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0020",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0021",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0022",
     "domain" : "devices",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "devices-0023",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0024",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0025",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0026",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0027",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0028",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0029",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0030",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0031",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0032",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0033",
     "domain" : "devices",
     "priority" : false,
     "cases" : 2,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "devices-0034",
     "domain" : "devices",
     "priority" : false,
     "cases" : 2,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "devices-0035",
     "domain" : "devices",
     "priority" : false,
     "cases" : 2,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "devices-0036",
     "domain" : "devices",
     "priority" : false,
     "cases" : 2,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "devices-0037",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0038",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0039",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0040",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0041",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0042",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0043",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0044",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0045",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0046",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0047",
     "domain" : "devices",
     "priority" : false,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "devices-0048",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0049",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0050",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0051",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0052",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0053",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0054",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0055",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0056",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0057",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0058",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0059",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0060",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0061",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0062",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "devices-0063",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0064",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0065",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0066",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0067",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0068",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0069",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0070",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0071",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0072",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0073",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0074",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0075",
     "domain" : "devices",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "devices-0076",
     "domain" : "devices",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0001",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0002",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0003",
     "domain" : "other",
     "priority" : false,
     "cases" : 3,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0004",
     "domain" : "other",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0005",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0006",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0007",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0008",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0009",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0010",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0011",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0012",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0013",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0014",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0015",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0016",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0017",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0018",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0019",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0020",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0021",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0022",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0023",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0024",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0025",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0026",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0027",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0028",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0029",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0030",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0031",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0032",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0033",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0034",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0035",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0036",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0037",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0038",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0039",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0040",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0041",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0042",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0043",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0044",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0045",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0046",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0047",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0048",
     "domain" : "other",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0049",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0050",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0051",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0052",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0053",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0054",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0055",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0056",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0057",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0058",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0059",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0060",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0061",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0062",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0063",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0064",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0065",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0066",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0067",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0068",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0069",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0070",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0071",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0072",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0073",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0074",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0075",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0076",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0077",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0078",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0079",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0080",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0081",
     "domain" : "other",
     "priority" : false,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0082",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0083",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0084",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0085",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0086",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0087",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0088",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0089",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0090",
     "domain" : "other",
     "priority" : false,
     "cases" : 6,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0091",
     "domain" : "other",
     "priority" : false,
     "cases" : 6,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0092",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0093",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0094",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0095",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0096",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0097",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0098",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0099",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0100",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0101",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0102",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0103",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0104",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0105",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0106",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0107",
     "domain" : "other",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0108",
     "domain" : "other",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0109",
     "domain" : "other",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0110",
     "domain" : "other",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0111",
     "domain" : "other",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0112",
     "domain" : "other",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0113",
     "domain" : "other",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0114",
     "domain" : "other",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0115",
     "domain" : "other",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0116",
     "domain" : "other",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0117",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0118",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0119",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0120",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0121",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0122",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0123",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0124",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0125",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0126",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0127",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0128",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0129",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0130",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0131",
     "domain" : "other",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0132",
     "domain" : "other",
     "priority" : false,
     "cases" : 3,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0133",
     "domain" : "other",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0134",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0135",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0136",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0137",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0138",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0139",
     "domain" : "other",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0140",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0141",
     "domain" : "other",
     "priority" : false,
     "cases" : 1,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0142",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0143",
     "domain" : "other",
     "priority" : false,
     "cases" : 5,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0144",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0145",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0146",
     "domain" : "other",
     "priority" : false,
     "cases" : 3,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0147",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0148",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0149",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0150",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0151",
     "domain" : "other",
     "priority" : false,
     "cases" : 4,
-    "executed" : [ "cases" ]
+    "executed" : [ "cases" ],
+    "external" : false
   }, {
     "id" : "other-0152",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0153",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0154",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   }, {
     "id" : "other-0155",
     "domain" : "other",
     "priority" : false,
     "cases" : 0,
-    "executed" : [ ]
+    "executed" : [ ],
+    "external" : false
   } ],
   "skipped" : [ {
     "rule" : "sales-0001",

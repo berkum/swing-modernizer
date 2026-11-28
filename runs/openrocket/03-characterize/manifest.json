@@ -1,0 +1,9 @@
+{
+  "step" : "characterize",
+  "toolVersion" : "0.1.0-SNAPSHOT",
+  "inputFingerprint" : "6d0de6febe935e419dcc5a3edf3399316157810d21a5e963081b74d56abc173f",
+  "status" : "SUCCEEDED",
+  "startedAt" : "2026-11-28T19:53:10.623494600Z",
+  "finishedAt" : "2026-11-28T20:00:40.779327800Z",
+  "outputs" : [ "cases.jsonl", "golden.jsonl", "unstable.jsonl", "restarts.json", "external.json", "characterization.json", "characterization.md", "scenarios/simulate/3D_printable_nose_cone_and_fins.ork.json", "scenarios/simulate/A_simple_model_rocket.ork.json", "scenarios/simulate/Airstart_timing.ork.json", "scenarios/simulate/ARC_payload_rocket.ork.json", "scenarios/simulate/Base_drag_hack__short-wide_.ork.json", "scenarios/simulate/Chute_release.ork.json", "scenarios/simulate/Clustered_motors.ork.json", "scenarios/simulate/Deployable_payload.ork.json", "scenarios/simulate/Dual_parachute_deployment.ork.json", "scenarios/simulate/Parallel_booster_staging.ork.json", "scenarios/simulate/Pods--airframes_and_winglets.ork.json", "scenarios/simulate/Pods--powered_with_recovery_deployment.ork.json", "scenarios/simulate/Simulation_extensions.ork.json", "scenarios/simulate/Simulation_scripting.ork.json", "scenarios/simulate/Three_stage_low_power_rocket.ork.json", "scenarios/simulate/Tube_fin_rocket.ork.json", "scenarios/simulate/Two_stage_high_power_rocket.ork.json" ]
+}

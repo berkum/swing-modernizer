@@ -1,0 +1,257 @@
+{
+  "rocket": "Two stage high power rocket",
+  "simulations": [
+    {
+      "name": "Simulation 1",
+      "status": "UPTODATE",
+      "maxAltitude": 675.6995506449964,
+      "maxVelocity": 158.87973808971907,
+      "maxAcceleration": 110.31920288135721,
+      "maxMachNumber": 0.46841479240839157,
+      "timeToApogee": 11.058323390473756,
+      "flightTime": 64.28743559235718,
+      "groundHitVelocity": 6.297022648752294,
+      "launchRodVelocity": 20.085338064330774,
+      "deploymentVelocity": 19.021036501624383,
+      "optimumDelay": 7.988323390473756,
+      "branches": [
+        {
+          "name": "Sustainer",
+          "points": 353,
+          "stabilityAtLaunchRod": 1.7868891766505037,
+          "cgAtLaunchRod": 1.3194407184488937,
+          "cpAtLaunchRod": 1.5009886587965848,
+          "events": [
+            {
+              "type": "LAUNCH",
+              "time": 0.0
+            },
+            {
+              "type": "IGNITION",
+              "time": 0.0
+            },
+            {
+              "type": "LIFTOFF",
+              "time": 0.067
+            },
+            {
+              "type": "LAUNCHROD",
+              "time": 0.3600434334398512
+            },
+            {
+              "type": "BURNOUT",
+              "time": 1.535
+            },
+            {
+              "type": "EJECTION_CHARGE",
+              "time": 1.535
+            },
+            {
+              "type": "STAGE_SEPARATION",
+              "time": 1.535
+            },
+            {
+              "type": "IGNITION",
+              "time": 1.535
+            },
+            {
+              "type": "BURNOUT",
+              "time": 3.07
+            },
+            {
+              "type": "EJECTION_CHARGE",
+              "time": 3.07
+            },
+            {
+              "type": "APOGEE",
+              "time": 11.058323390473756
+            },
+            {
+              "type": "RECOVERY_DEVICE_DEPLOYMENT",
+              "time": 11.059323390473756
+            },
+            {
+              "type": "RECOVERY_DEVICE_DEPLOYMENT",
+              "time": 39.94399077522761
+            },
+            {
+              "type": "GROUND_HIT",
+              "time": 64.28743559235718
+            },
+            {
+              "type": "SIMULATION_END",
+              "time": 64.28743559235718
+            }
+          ]
+        },
+        {
+          "name": "Booster",
+          "points": 161,
+          "events": [
+            {
+              "type": "IGNITION",
+              "time": 0.0
+            },
+            {
+              "type": "BURNOUT",
+              "time": 1.535
+            },
+            {
+              "type": "EJECTION_CHARGE",
+              "time": 1.535
+            },
+            {
+              "type": "STAGE_SEPARATION",
+              "time": 1.535
+            },
+            {
+              "type": "SIM_WARN",
+              "time": 1.535
+            },
+            {
+              "type": "APOGEE",
+              "time": 5.648218300761543
+            },
+            {
+              "type": "RECOVERY_DEVICE_DEPLOYMENT",
+              "time": 5.649218300761543
+            },
+            {
+              "type": "GROUND_HIT",
+              "time": 26.50999725632267
+            },
+            {
+              "type": "SIMULATION_END",
+              "time": 26.50999725632267
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        "Open forward airframe (diameter > 0)"
+      ]
+    },
+    {
+      "name": "Simulation 2",
+      "status": "UPTODATE",
+      "maxAltitude": 1376.451040843956,
+      "maxVelocity": 175.62155133459035,
+      "maxAcceleration": 116.58436048975507,
+      "maxMachNumber": 0.5183045203926557,
+      "timeToApogee": 16.260333477787572,
+      "flightTime": 102.78164066291606,
+      "groundHitVelocity": 6.378197202478679,
+      "launchRodVelocity": 15.910406066108383,
+      "deploymentVelocity": 19.414258860858997,
+      "optimumDelay": 6.1413334777875725,
+      "branches": [
+        {
+          "name": "Sustainer",
+          "points": 523,
+          "stabilityAtLaunchRod": 1.6200900400102909,
+          "cgAtLaunchRod": 1.3245621000754413,
+          "cpAtLaunchRod": 1.4891632481404868,
+          "events": [
+            {
+              "type": "LAUNCH",
+              "time": 0.0
+            },
+            {
+              "type": "IGNITION",
+              "time": 0.0
+            },
+            {
+              "type": "LIFTOFF",
+              "time": 0.068
+            },
+            {
+              "type": "LAUNCHROD",
+              "time": 0.157
+            },
+            {
+              "type": "BURNOUT",
+              "time": 1.515
+            },
+            {
+              "type": "IGNITION",
+              "time": 1.515
+            },
+            {
+              "type": "STAGE_SEPARATION",
+              "time": 1.515
+            },
+            {
+              "type": "BURNOUT",
+              "time": 10.119
+            },
+            {
+              "type": "APOGEE",
+              "time": 16.260333477787572
+            },
+            {
+              "type": "RECOVERY_DEVICE_DEPLOYMENT",
+              "time": 16.261333477787574
+            },
+            {
+              "type": "RECOVERY_DEVICE_DEPLOYMENT",
+              "time": 79.68774024144453
+            },
+            {
+              "type": "GROUND_HIT",
+              "time": 102.78164066291606
+            },
+            {
+              "type": "SIMULATION_END",
+              "time": 102.78164066291606
+            }
+          ]
+        },
+        {
+          "name": "Booster",
+          "points": 199,
+          "events": [
+            {
+              "type": "IGNITION",
+              "time": 0.0
+            },
+            {
+              "type": "BURNOUT",
+              "time": 1.515
+            },
+            {
+              "type": "STAGE_SEPARATION",
+              "time": 1.515
+            },
+            {
+              "type": "SIM_WARN",
+              "time": 1.515
+            },
+            {
+              "type": "APOGEE",
+              "time": 6.319070409393233
+            },
+            {
+              "type": "RECOVERY_DEVICE_DEPLOYMENT",
+              "time": 6.320070409393233
+            },
+            {
+              "type": "EJECTION_CHARGE",
+              "time": 15.515
+            },
+            {
+              "type": "GROUND_HIT",
+              "time": 38.214183504577704
+            },
+            {
+              "type": "SIMULATION_END",
+              "time": 38.214183504577704
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        "Open forward airframe (diameter > 0)"
+      ]
+    }
+  ]
+}

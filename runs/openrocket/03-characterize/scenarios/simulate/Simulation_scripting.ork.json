@@ -1,0 +1,206 @@
+{
+  "rocket": "Simulation scripting",
+  "simulations": [
+    {
+      "name": "No controlling",
+      "status": "UPTODATE",
+      "maxAltitude": 2465.08411370924,
+      "maxVelocity": 240.70587445577056,
+      "maxAcceleration": 52.801029156183,
+      "maxMachNumber": 0.7145575301315632,
+      "timeToApogee": 22.45423318338702,
+      "flightTime": 169.5673660026266,
+      "groundHitVelocity": 7.215498447382488,
+      "launchRodVelocity": 15.429455093284496,
+      "deploymentVelocity": 19.040113226479473,
+      "optimumDelay": 12.668233183387022,
+      "branches": [
+        {
+          "name": "Primary stage",
+          "points": 1097,
+          "stabilityAtLaunchRod": 0.9082945688728677,
+          "cgAtLaunchRod": 1.6373245750959946,
+          "cpAtLaunchRod": 1.764485814738196,
+          "events": [
+            {
+              "type": "LAUNCH",
+              "time": 0.0
+            },
+            {
+              "type": "IGNITION",
+              "time": 0.0
+            },
+            {
+              "type": "LIFTOFF",
+              "time": 0.10999999999999999
+            },
+            {
+              "type": "LAUNCHROD",
+              "time": 0.4410000000000002
+            },
+            {
+              "type": "BURNOUT",
+              "time": 9.786
+            },
+            {
+              "type": "APOGEE",
+              "time": 22.45423318338702
+            },
+            {
+              "type": "RECOVERY_DEVICE_DEPLOYMENT",
+              "time": 22.455233183387023
+            },
+            {
+              "type": "RECOVERY_DEVICE_DEPLOYMENT",
+              "time": 135.38711887931018
+            },
+            {
+              "type": "GROUND_HIT",
+              "time": 169.5673660026266
+            },
+            {
+              "type": "SIMULATION_END",
+              "time": 169.5673660026266
+            }
+          ]
+        }
+      ],
+      "warnings": [
+      ]
+    },
+    {
+      "name": "Active roll control",
+      "status": "UPTODATE",
+      "maxAltitude": 2465.08411370924,
+      "maxVelocity": 240.70587445577056,
+      "maxAcceleration": 52.801029156183,
+      "maxMachNumber": 0.7145575301315632,
+      "timeToApogee": 22.45423318338702,
+      "flightTime": 169.5673660026266,
+      "groundHitVelocity": 7.215498447382488,
+      "launchRodVelocity": 15.429455093284496,
+      "deploymentVelocity": 19.040113226479473,
+      "optimumDelay": 12.668233183387022,
+      "branches": [
+        {
+          "name": "Primary stage",
+          "points": 1097,
+          "stabilityAtLaunchRod": 0.9082945688728677,
+          "cgAtLaunchRod": 1.6373245750959946,
+          "cpAtLaunchRod": 1.764485814738196,
+          "events": [
+            {
+              "type": "LAUNCH",
+              "time": 0.0
+            },
+            {
+              "type": "IGNITION",
+              "time": 0.0
+            },
+            {
+              "type": "LIFTOFF",
+              "time": 0.10999999999999999
+            },
+            {
+              "type": "LAUNCHROD",
+              "time": 0.4410000000000002
+            },
+            {
+              "type": "BURNOUT",
+              "time": 9.786
+            },
+            {
+              "type": "APOGEE",
+              "time": 22.45423318338702
+            },
+            {
+              "type": "RECOVERY_DEVICE_DEPLOYMENT",
+              "time": 22.455233183387023
+            },
+            {
+              "type": "RECOVERY_DEVICE_DEPLOYMENT",
+              "time": 135.38711887931018
+            },
+            {
+              "type": "GROUND_HIT",
+              "time": 169.5673660026266
+            },
+            {
+              "type": "SIMULATION_END",
+              "time": 169.5673660026266
+            }
+          ]
+        }
+      ],
+      "warnings": [
+      ]
+    },
+    {
+      "name": "Roll control + air-start",
+      "status": "UPTODATE",
+      "maxAltitude": 2463.8555946570123,
+      "maxVelocity": 240.70881794372676,
+      "maxAcceleration": 52.80225074685481,
+      "maxMachNumber": 0.7145832495043201,
+      "timeToApogee": 22.433344810681636,
+      "flightTime": 170.1590559905177,
+      "groundHitVelocity": 7.204171797925764,
+      "launchRodVelocity": 9.836620014273823,
+      "deploymentVelocity": 19.03677007532464,
+      "optimumDelay": 12.694336279831338,
+      "branches": [
+        {
+          "name": "Primary stage",
+          "points": 1083,
+          "stabilityAtLaunchRod": 0.6914264603883573,
+          "cgAtLaunchRod": 1.638786411442741,
+          "cpAtLaunchRod": 1.735586115897111,
+          "events": [
+            {
+              "type": "LAUNCH",
+              "time": 0.0
+            },
+            {
+              "type": "IGNITION",
+              "time": 0.0
+            },
+            {
+              "type": "LIFTOFF",
+              "time": 0.10999999999999999
+            },
+            {
+              "type": "LAUNCHROD",
+              "time": 0.3210000000000001
+            },
+            {
+              "type": "BURNOUT",
+              "time": 9.786
+            },
+            {
+              "type": "APOGEE",
+              "time": 22.480336279831338
+            },
+            {
+              "type": "RECOVERY_DEVICE_DEPLOYMENT",
+              "time": 22.48133627983134
+            },
+            {
+              "type": "RECOVERY_DEVICE_DEPLOYMENT",
+              "time": 134.95795746661562
+            },
+            {
+              "type": "GROUND_HIT",
+              "time": 170.1590559905177
+            },
+            {
+              "type": "SIMULATION_END",
+              "time": 170.1590559905177
+            }
+          ]
+        }
+      ],
+      "warnings": [
+      ]
+    }
+  ]
+}

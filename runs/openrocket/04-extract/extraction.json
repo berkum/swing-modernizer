@@ -1,0 +1,11 @@
+{
+  "application" : "openrocket",
+  "applicationFiles" : 1123,
+  "extractedFiles" : 705,
+  "businessTypes" : 707,
+  "interfaceTypesPulled" : [ "info.openrocket.core.gui.util.SimpleFileFilter" ],
+  "vendoredFiles" : 20,
+  "resources" : 140,
+  "compiles" : true,
+  "compileErrors" : [ ]
+}

@@ -1,0 +1,102 @@
+# Rebuilds each modernized demo application from the sources of the corpus, proves its equivalence again
+# with the original code, and publishes it as a runnable bundle (a GitHub release on a v* tag).
+# uniCenta oPOS is not part of it: its source archive is not redistributed (see docs/phase-0-cadrage.md).
+name: Démos
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  demo:
+    name: ${{ matrix.app }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [projectlibre, openrocket]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Outil modernize
+        run: ./gradlew --no-daemon :tool:installDist
+
+      - name: Compilation de l'application d'origine (ProjectLibre)
+        if: matrix.app == 'projectlibre'
+        run: ./gradlew --no-daemon :spikes:projectlibre-headless:engine:jar
+
+      - name: Compilation de l'application d'origine (OpenRocket)
+        if: matrix.app == 'openrocket'
+        working-directory: corpus/openrocket
+        run: |
+          ./gradlew --no-daemon :core:jar -x test
+          ./gradlew --no-daemon --init-script ../drivers/openrocket-copy-libs.gradle :core:copyRuntimeLibs
+
+      - name: Pipeline analyze → generate
+        run: |
+          for step in analyze map characterize extract generate; do
+            tool/build/install/modernize/bin/modernize "$step" "corpus/${{ matrix.app }}.modernize.yaml"
+          done
+
+      - name: Preuve d'équivalence (verify)
+        id: verify
+        continue-on-error: true
+        run: tool/build/install/modernize/bin/modernize verify "corpus/${{ matrix.app }}.modernize.yaml"
+
+      - name: Métriques
+        if: always()
+        run: tool/build/install/modernize/bin/modernize metrics "corpus/${{ matrix.app }}.modernize.yaml"
+
+      - name: Paquet exécutable
+        run: scripts/demo/package.sh "${{ matrix.app }}" dist
+
+      - name: Résumé
+        if: always()
+        run: |
+          {
+            echo "## ${{ matrix.app }}"
+            echo
+            echo "Équivalence : ${{ steps.verify.outcome }}"
+            echo
+            cat "runs/${{ matrix.app }}/06-verify/verification.md" 2>/dev/null | head -40
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-modernise
+          path: dist/${{ matrix.app }}-modernise.zip
+
+  release:
+    needs: demo
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Release GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" dist/*.zip \
+            --repo "${{ github.repository }}" \
+            --title "Démos ${{ github.ref_name }}" \
+            --notes "Applications modernisées, reconstruites depuis les sources et revérifiées par la CI. Lancer : dézipper, puis \`./start.sh\` (ou \`start.bat\`), et ouvrir http://localhost:8080. Java 21 requis. Chaque paquet contient le rapport d'équivalence, la licence de l'application d'origine et ses fichiers d'exemple."

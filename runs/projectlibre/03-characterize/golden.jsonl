@@ -872,7 +872,7 @@
 {"id":"exchange-0025#3","outcome":"returned","value":4,"arguments":[-1,false,null]}
 {"id":"exchange-0025#4","outcome":"returned","value":53,"arguments":[7,true,null]}
 {"id":"exchange-0025#5","outcome":"returned","value":610,"arguments":[100,false,null]}
-{"id":"exchange-0026#1","outcome":"returned","value":"java.lang.Exception: Simulated Exception\r\n\tat com.projectlibre1.server.access.ErrorLogger.getStackTrace(ErrorLogger.java:102)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat io.github.berkum.modernizer.runner.Runner.invoke(Runner.java:106)\r\n\tat io.github.berkum.modernizer.runner.Runner.lambda$run$0(Runner.java:72)\r\n\tat java.base/java.lang.Thread.run(Thread.java:1583)\r\n","arguments":[null]}
+{"id":"exchange-0026#1","outcome":"returned","value":"java.lang.Exception: Simulated Exception\r\n\tat com.projectlibre1.server.access.ErrorLogger.getStackTrace(ErrorLogger.java:102)\r\n\tat java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)\r\n\tat java.base/java.lang.reflect.Method.invoke(Method.java:580)\r\n\tat io.github.berkum.modernizer.runner.Runner.invoke(Runner.java:108)\r\n\tat io.github.berkum.modernizer.runner.Runner.lambda$run$0(Runner.java:73)\r\n\tat java.base/java.lang.Thread.run(Thread.java:1583)\r\n","arguments":[null]}
 {"id":"exchange-0027#1","outcome":"returned","value":null,"arguments":[null]}
 {"id":"exchange-0028#1","outcome":"returned","value":null,"arguments":[""]}
 {"id":"exchange-0028#2","outcome":"returned","value":null,"arguments":["a"]}

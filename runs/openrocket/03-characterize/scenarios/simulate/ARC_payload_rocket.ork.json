@@ -1,0 +1,110 @@
+{
+  "rocket": "ARC payload rocket",
+  "simulations": [
+    {
+      "name": "Simulation 1",
+      "status": "UPTODATE",
+      "maxAltitude": 451.30975944334625,
+      "maxVelocity": 150.24162699568467,
+      "maxAcceleration": 196.75997758110967,
+      "maxMachNumber": 0.44209796479558194,
+      "timeToApogee": 8.212561995317174,
+      "flightTime": 109.98334134168131,
+      "groundHitVelocity": 4.763960333574188,
+      "launchRodVelocity": 19.690551416997472,
+      "deploymentVelocity": 16.122972851332605,
+      "optimumDelay": 6.782561995317174,
+      "branches": [
+        {
+          "name": "Payload",
+          "points": 720,
+          "stabilityAtLaunchRod": 1.7199071303179916,
+          "cgAtLaunchRod": 0.6333873974807572,
+          "cpAtLaunchRod": 0.7302384638217979,
+          "events": [
+            {
+              "type": "LAUNCH",
+              "time": 0.0
+            },
+            {
+              "type": "IGNITION",
+              "time": 0.0
+            },
+            {
+              "type": "LIFTOFF",
+              "time": 0.024249999999999997
+            },
+            {
+              "type": "LAUNCHROD",
+              "time": 0.11091695951826648
+            },
+            {
+              "type": "BURNOUT",
+              "time": 1.43
+            },
+            {
+              "type": "APOGEE",
+              "time": 8.212561995317174
+            },
+            {
+              "type": "EJECTION_CHARGE",
+              "time": 10.43
+            },
+            {
+              "type": "STAGE_SEPARATION",
+              "time": 10.43
+            },
+            {
+              "type": "RECOVERY_DEVICE_DEPLOYMENT",
+              "time": 10.431
+            },
+            {
+              "type": "GROUND_HIT",
+              "time": 109.98334134168131
+            },
+            {
+              "type": "SIMULATION_END",
+              "time": 109.98334134168131
+            }
+          ]
+        },
+        {
+          "name": "Booster stage",
+          "points": 707,
+          "events": [
+            {
+              "type": "IGNITION",
+              "time": 0.0
+            },
+            {
+              "type": "BURNOUT",
+              "time": 1.43
+            },
+            {
+              "type": "EJECTION_CHARGE",
+              "time": 10.43
+            },
+            {
+              "type": "STAGE_SEPARATION",
+              "time": 10.43
+            },
+            {
+              "type": "RECOVERY_DEVICE_DEPLOYMENT",
+              "time": 10.431
+            },
+            {
+              "type": "GROUND_HIT",
+              "time": 109.03809643939921
+            },
+            {
+              "type": "SIMULATION_END",
+              "time": 109.03809643939921
+            }
+          ]
+        }
+      ],
+      "warnings": [
+      ]
+    }
+  ]
+}

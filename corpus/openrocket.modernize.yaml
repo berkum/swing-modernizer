@@ -1,0 +1,71 @@
+# OpenRocket 24.12 (sub-module corpus/openrocket, tag release-24.12, commit 133b558)
+name: openrocket
+sourceRoots:
+  - openrocket/core/src/main/java
+  - openrocket/swing/src/main/java
+# Not excluded: the example simulation extensions (roll control, air start...), which the example
+# rockets use ("Simulation extensions.ork"): they are business code like the rest
+# exp4j, the expression library copied into the core sources: not analysed, extracted as a library
+vendored:
+  - "de/congrace/**"
+resourceRoots:
+  - openrocket/core/src/main/resources
+# Third-party jars of the core, copied out of OpenRocket's Gradle build (see runtime below). The swing
+# module does not build here (its JOGL jars come from jogamp.org, unreachable): its own libraries are absent.
+classpath:
+  - openrocket/core/libs/*.jar
+  - openrocket/core/build/runtime-libs/*.jar
+license:
+  spdx: GPL-3.0-or-later
+  url: https://openrocket.info
+  attribution: OpenRocket, model rocket simulator. Copyright 2007-2025, Sampo Niskanen and the OpenRocket contributors. https://openrocket.info
+analysis:
+  sourceLevel: 17
+  uiPackages:
+    - com.formdev.flatlaf      # FlatLaf look and feel
+    - net.miginfocom           # MigLayout
+    - com.jogamp               # JOGL 3D view
+    - org.jfree                # JFreeChart plots
+    - com.itextpdf             # PDF printing
+  # OpenRocket's own display code
+  uiApplicationPackages:
+    - "info.openrocket.swing.**"
+    - "info.openrocket.core.gui.**"
+# Priority domains: the computations (aerodynamics, stability, mass, flight simulation, motors)
+domains:
+  - name: aerodynamics
+    priority: true
+    packages: ["info.openrocket.core.aerodynamics.**"]
+  - name: mass
+    priority: true
+    packages: ["info.openrocket.core.masscalc.**", "info.openrocket.core.material.**"]
+  - name: simulation
+    priority: true
+    packages: ["info.openrocket.core.simulation.**", "info.openrocket.core.models.**"]
+  - name: motors
+    priority: true
+    packages: ["info.openrocket.core.motor.**", "info.openrocket.core.thrustcurve.**"]
+  - name: rocket-design
+    priority: true
+    packages: ["info.openrocket.core.rocketcomponent.**", "info.openrocket.core.rocketvisitors.**", "info.openrocket.core.componentanalysis.**"]
+  - name: optimization
+    packages: ["info.openrocket.core.optimization.**"]
+  - name: units
+    packages: ["info.openrocket.core.unit.**", "info.openrocket.core.util.**"]
+  - name: files
+    packages: ["info.openrocket.core.file.**", "info.openrocket.core.preset.**", "info.openrocket.core.database.**"]
+  - name: interface
+    packages: ["info.openrocket.swing.**", "info.openrocket.core.gui.**"]
+# How to run the original code, built in corpus/openrocket by:
+#   gradlew :core:jar
+#   gradlew --init-script ../drivers/openrocket-copy-libs.gradle :core:copyRuntimeLibs
+runtime:
+  classes: ["openrocket/core/build/libs/core-*.jar"]
+  libraries: ["openrocket/core/build/runtime-libs/*.jar"]
+  jvmArgs: ["-Djava.awt.headless=true", "-Duser.timezone=UTC", "-Duser.language=en", "-Duser.country=US"]
+characterization:
+  scenarios:
+    - name: simulate
+      driverSources: drivers/openrocket
+      mainClass: migration.drivers.openrocket.SimulateRocket
+      inputs: ["openrocket/core/src/main/resources/datafiles/examples/*.ork"]

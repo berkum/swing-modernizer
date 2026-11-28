@@ -10,7 +10,7 @@
   - `GET /api/rules`, `GET /api/rules/{id}` : les 602 règles de l'inventaire ;
   - `POST /api/rules/{id}/invoke` avec `{"args": [...]}` : exécute une règle ;
   - `GET /api/scenarios`, `POST /api/scenarios/{nom}` avec un fichier : les 0 scénarios.
-- Construction : `./gradlew bootJar` ; démarrage : `java @jvm.options -jar build/libs/*.jar`. Le fichier `jvm.options` donne à la JVM les options de l'application d'origine, et celles qui lui font reproduire le comportement de son JDK.
+- Construction : `./gradlew bootJar` ; démarrage dans la disposition extraite de Spring Boot, où le code et les bibliothèques sont des fichiers JAR sur le disque comme dans l'application d'origine (une partie du vieux code cherche son propre JAR) : `java -Djarmode=tools -jar build/libs/<nom>.jar extract --destination app`, puis `java @jvm.options -jar app/<nom>.jar`. Le fichier `jvm.options` donne à la JVM les options de l'application d'origine, et celles qui lui font reproduire le comportement de son JDK.
 
 ## Front-end React (`frontend/`)
 

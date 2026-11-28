@@ -27,3 +27,8 @@ __pycache__/
 /runs/*/05-generate/backend/src/main/resources/*
 !/runs/*/05-generate/backend/src/main/resources/modernizer/
 !/runs/*/05-generate/backend/src/main/resources/application.properties
+
+# Demo Codespace: bundles downloaded from the latest release (.devcontainer/demo.sh)
+/demo/
+# Bundles built by scripts/demo/package.sh
+/dist/

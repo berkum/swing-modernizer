@@ -1,0 +1,13 @@
+// Gradle init script: copies the runtime libraries of OpenRocket's core module to core/build/runtime-libs,
+// for the characterization (the original code runs outside of its build). OpenRocket's sources are not modified.
+// Usage, in corpus/openrocket: gradlew --init-script ../drivers/openrocket-copy-libs.gradle :core:copyRuntimeLibs
+allprojects {
+    afterEvaluate { p ->
+        if (p.path == ':core') {
+            p.tasks.register('copyRuntimeLibs', Copy) {
+                from p.configurations.runtimeClasspath
+                into p.layout.buildDirectory.dir('runtime-libs')
+            }
+        }
+    }
+}

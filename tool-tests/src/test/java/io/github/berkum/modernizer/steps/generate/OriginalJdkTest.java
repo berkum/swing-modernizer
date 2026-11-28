@@ -34,7 +34,8 @@ class OriginalJdkTest {
         OriginalJdk jdk = OriginalJdk.of(config);
 
         assertThat(jdk.version()).isEqualTo(11);
-        assertThat(jdk.backEndJvmArgs(config)).containsExactly("-Da=1", "-XX:-ShowCodeDetailsInExceptionMessages");
+        assertThat(jdk.backEndJvmArgs(config))
+            .containsExactly("-Da=1", "-XX:-OmitStackTraceInFastThrow", "-XX:-ShowCodeDetailsInExceptionMessages");
     }
 
     @Test
@@ -45,10 +46,10 @@ class OriginalJdkTest {
     }
 
     @Test
-    void recentJdk_needsNoOption_andAJdkWithoutReleaseFileIsTakenForTheCurrentOne() throws Exception {
+    void recentJdk_needsOnlyTheDeterministicOptions_andAJdkWithoutReleaseFileIsTakenForTheCurrentOne() throws Exception {
         FixtureApp app = FixtureApp.create(tmp);
         ProjectConfig config = withJdk(app, "JAVA_VERSION=\"21.0.5\"");
-        assertThat(OriginalJdk.of(config).backEndJvmArgs(config)).containsExactly("-Da=1");
+        assertThat(OriginalJdk.of(config).backEndJvmArgs(config)).containsExactly("-Da=1", "-XX:-OmitStackTraceInFastThrow");
 
         ProjectConfig unknown = withJdk(FixtureApp.create(tmp.resolve("other")), null);
         assertThat(OriginalJdk.of(unknown).version()).isEqualTo(Runtime.version().feature());

@@ -1,0 +1,169 @@
+{
+  "application" : "openrocket",
+  "commands" : {
+    "analyze" : {
+      "runs" : 3,
+      "outcomes" : {
+        "succeeded" : 3
+      },
+      "durationMs" : 78510,
+      "deterministic" : {
+        "java-files-read" : 3435,
+        "java-lines-read" : 585426,
+        "methods-analysed" : 28973,
+        "types-analysed" : 6472
+      },
+      "ai" : {
+        "calls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "cacheCreationInputTokens" : 0,
+        "cacheReadInputTokens" : 0,
+        "costUsd" : 0.0
+      },
+      "estimate" : null
+    },
+    "map" : {
+      "runs" : 3,
+      "outcomes" : {
+        "succeeded" : 3
+      },
+      "durationMs" : 2879,
+      "deterministic" : {
+        "methods-classified" : 28973,
+        "rules-inventoried" : 6240
+      },
+      "ai" : {
+        "calls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "cacheCreationInputTokens" : 0,
+        "cacheReadInputTokens" : 0,
+        "costUsd" : 0.0
+      },
+      "estimate" : null
+    },
+    "characterize" : {
+      "runs" : 3,
+      "outcomes" : {
+        "succeeded" : 3
+      },
+      "durationMs" : 1274896,
+      "deterministic" : {
+        "cases-external" : 28,
+        "cases-generated" : 8691,
+        "cases-kept-as-reference" : 6356,
+        "rules-covered" : 4045,
+        "scenario-runs" : 51
+      },
+      "ai" : {
+        "calls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "cacheCreationInputTokens" : 0,
+        "cacheReadInputTokens" : 0,
+        "costUsd" : 0.0
+      },
+      "estimate" : null
+    },
+    "extract" : {
+      "runs" : 3,
+      "outcomes" : {
+        "succeeded" : 3
+      },
+      "durationMs" : 95483,
+      "deterministic" : {
+        "files-extracted" : 2091,
+        "resources-extracted" : 420
+      },
+      "ai" : {
+        "calls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "cacheCreationInputTokens" : 0,
+        "cacheReadInputTokens" : 0,
+        "costUsd" : 0.0
+      },
+      "estimate" : null
+    },
+    "generate" : {
+      "runs" : 3,
+      "outcomes" : {
+        "succeeded" : 3
+      },
+      "durationMs" : 5805,
+      "deterministic" : {
+        "libraries-copied" : 126,
+        "libraries-provided-by-the-back-end" : 12,
+        "rules-exposed" : 6240
+      },
+      "ai" : {
+        "calls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "cacheCreationInputTokens" : 0,
+        "cacheReadInputTokens" : 0,
+        "costUsd" : 0.0
+      },
+      "estimate" : null
+    },
+    "verify" : {
+      "runs" : 3,
+      "outcomes" : {
+        "failed" : 2,
+        "succeeded" : 1
+      },
+      "durationMs" : 2021773,
+      "deterministic" : {
+        "cases-different" : 24,
+        "cases-replayed" : 6356
+      },
+      "ai" : {
+        "calls" : 0,
+        "inputTokens" : 0,
+        "outputTokens" : 0,
+        "cacheCreationInputTokens" : 0,
+        "cacheReadInputTokens" : 0,
+        "costUsd" : 0.0
+      },
+      "estimate" : null
+    }
+  },
+  "total" : {
+    "runs" : 18,
+    "outcomes" : {
+      "failed" : 2,
+      "succeeded" : 16
+    },
+    "durationMs" : 3479346,
+    "deterministic" : {
+      "cases-different" : 24,
+      "cases-external" : 28,
+      "cases-generated" : 8691,
+      "cases-kept-as-reference" : 6356,
+      "cases-replayed" : 6356,
+      "files-extracted" : 2091,
+      "java-files-read" : 3435,
+      "java-lines-read" : 585426,
+      "libraries-copied" : 126,
+      "libraries-provided-by-the-back-end" : 12,
+      "methods-analysed" : 28973,
+      "methods-classified" : 28973,
+      "resources-extracted" : 420,
+      "rules-covered" : 4045,
+      "rules-exposed" : 6240,
+      "rules-inventoried" : 6240,
+      "scenario-runs" : 51,
+      "types-analysed" : 6472
+    },
+    "ai" : {
+      "calls" : 0,
+      "inputTokens" : 0,
+      "outputTokens" : 0,
+      "cacheCreationInputTokens" : 0,
+      "cacheReadInputTokens" : 0,
+      "costUsd" : 0.0
+    },
+    "estimate" : null
+  }
+}

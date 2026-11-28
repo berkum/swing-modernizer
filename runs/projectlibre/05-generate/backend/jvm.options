@@ -2,3 +2,4 @@
 "-Duser.timezone=UTC"
 "-Duser.language=en"
 "-Duser.country=US"
+"-XX:-OmitStackTraceInFastThrow"

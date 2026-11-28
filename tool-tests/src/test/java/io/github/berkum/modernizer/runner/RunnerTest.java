@@ -71,6 +71,14 @@ class RunnerTest {
     }
 
     @Test
+    void threadIdsInMessages_areLeftOut() {
+        assertThat(Runner.environmentFree("a, current thread = Thread[#1866,characterization-case,5,main], x"))
+            .isEqualTo("a, current thread = Thread[#*,characterization-case,5,main], x");
+        assertThat(Runner.environmentFree("Thread[main,5,main]")).isEqualTo("Thread[main,5,main]");
+        assertThat(Runner.environmentFree(null)).isNull();
+    }
+
+    @Test
     void caseThatCallsARemoteHost_failsWithoutReachingIt_andIsMarked() throws Exception {
         NetworkIsolation.install();
 

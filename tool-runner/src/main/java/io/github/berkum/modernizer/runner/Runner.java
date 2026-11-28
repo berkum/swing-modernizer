@@ -139,10 +139,22 @@ public final class Runner {
         return after;
     }
 
+    /** The number in {@code Thread[#1866,name,...]} (Java 19 and later): a counter of the JVM's threads. */
+    static final java.util.regex.Pattern THREAD_ID = java.util.regex.Pattern.compile("Thread\\[#\\d+,");
+
     private static Map<String, Object> exception(Throwable thrown) {
         Map<String, Object> exception = new LinkedHashMap<>();
         exception.put("type", thrown.getClass().getName());
-        exception.put("message", thrown.getMessage());
+        exception.put("message", environmentFree(thrown.getMessage()));
         return exception;
+    }
+
+    /**
+     * A message without the identities of the environment: the id of a thread counts the threads the JVM
+     * started before, which depends on how the program is run, not on the rules (like the class loaders
+     * and threads that {@link Values} writes by their nature).
+     */
+    static String environmentFree(String message) {
+        return message == null ? null : THREAD_ID.matcher(message).replaceAll("Thread[#*,");
     }
 }

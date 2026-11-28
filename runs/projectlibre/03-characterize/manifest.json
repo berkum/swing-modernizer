@@ -1,9 +1,9 @@
 {
   "step" : "characterize",
   "toolVersion" : "0.1.0-SNAPSHOT",
-  "inputFingerprint" : "c8b1fe05854bd0f15482c9d62a9534f0011ca698978c0fadee0b2a70369bd3e8",
+  "inputFingerprint" : "0efc667af78f371a21797e5d30d69809b30e8f39c2696679216bbbbd1df1e67f",
   "status" : "SUCCEEDED",
-  "startedAt" : "2026-11-28T00:30:02.350045900Z",
-  "finishedAt" : "2026-11-28T00:30:49.271896900Z",
-  "outputs" : [ "cases.jsonl", "golden.jsonl", "unstable.jsonl", "restarts.json", "characterization.json", "characterization.md", "scenarios/recalculate/Commercial_construction_project_plan.mpp.json", "scenarios/recalculate/Microsoft_Office_Project_2003_deployment.mpp.json", "scenarios/recalculate/New_Product.mpp.json" ]
+  "startedAt" : "2026-11-28T20:04:20.890079800Z",
+  "finishedAt" : "2026-11-28T20:05:17.243831700Z",
+  "outputs" : [ "cases.jsonl", "golden.jsonl", "unstable.jsonl", "restarts.json", "external.json", "characterization.json", "characterization.md", "scenarios/recalculate/Commercial_construction_project_plan.mpp.json", "scenarios/recalculate/Microsoft_Office_Project_2003_deployment.mpp.json", "scenarios/recalculate/New_Product.mpp.json" ]
 }

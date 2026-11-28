@@ -1,0 +1,221 @@
+{
+  "rocket": "Base drag hack (short-wide)",
+  "simulations": [
+    {
+      "name": "Simulation 1",
+      "status": "UPTODATE",
+      "maxAltitude": 98.26724230739262,
+      "maxVelocity": 47.13462617851717,
+      "maxAcceleration": 130.05883719231446,
+      "maxMachNumber": 0.13882211335394906,
+      "timeToApogee": 4.603368950415006,
+      "flightTime": 27.22657897677284,
+      "groundHitVelocity": 4.749009071978919,
+      "launchRodVelocity": 25.252811185521214,
+      "deploymentVelocity": 11.389858976246124,
+      "optimumDelay": 3.8251090221478443,
+      "branches": [
+        {
+          "name": "Sustainer",
+          "points": 779,
+          "stabilityAtLaunchRod": 1.0605277046274653,
+          "cgAtLaunchRod": 0.08407720039757793,
+          "cpAtLaunchRod": 0.16758315185994455,
+          "events": [
+            {
+              "type": "LAUNCH",
+              "time": 0.0
+            },
+            {
+              "type": "IGNITION",
+              "time": 0.0
+            },
+            {
+              "type": "LIFTOFF",
+              "time": 0.107
+            },
+            {
+              "type": "LAUNCHROD",
+              "time": 0.3669999999999999
+            },
+            {
+              "type": "SIM_WARN",
+              "time": 0.6179069230828694
+            },
+            {
+              "type": "BURNOUT",
+              "time": 0.81
+            },
+            {
+              "type": "APOGEE",
+              "time": 4.635109022147844
+            },
+            {
+              "type": "EJECTION_CHARGE",
+              "time": 5.810027458170088
+            },
+            {
+              "type": "RECOVERY_DEVICE_DEPLOYMENT",
+              "time": 5.811027458170089
+            },
+            {
+              "type": "GROUND_HIT",
+              "time": 27.22657897677284
+            },
+            {
+              "type": "SIMULATION_END",
+              "time": 27.22657897677284
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        "Discontinuity in rocket body diameter"
+      ]
+    },
+    {
+      "name": "Simulation 2",
+      "status": "UPTODATE",
+      "maxAltitude": 198.43336529625836,
+      "maxVelocity": 73.7148854824687,
+      "maxAcceleration": 173.27157016491898,
+      "maxMachNumber": 0.21703952564253276,
+      "timeToApogee": 5.1751530036006725,
+      "flightTime": 52.549375126632235,
+      "groundHitVelocity": 4.620099020242708,
+      "launchRodVelocity": 27.89973173413142,
+      "deploymentVelocity": 18.187271729323015,
+      "optimumDelay": 4.774316897772019,
+      "branches": [
+        {
+          "name": "Sustainer",
+          "points": 850,
+          "stabilityAtLaunchRod": 1.027287463269559,
+          "cgAtLaunchRod": 0.08659588481795814,
+          "cpAtLaunchRod": 0.16748449967580323,
+          "events": [
+            {
+              "type": "LAUNCH",
+              "time": 0.0
+            },
+            {
+              "type": "IGNITION",
+              "time": 0.0
+            },
+            {
+              "type": "LIFTOFF",
+              "time": 0.09899999999999999
+            },
+            {
+              "type": "LAUNCHROD",
+              "time": 0.348
+            },
+            {
+              "type": "SIM_WARN",
+              "time": 0.5983966331830847
+            },
+            {
+              "type": "BURNOUT",
+              "time": 1.65
+            },
+            {
+              "type": "EJECTION_CHARGE",
+              "time": 4.65
+            },
+            {
+              "type": "RECOVERY_DEVICE_DEPLOYMENT",
+              "time": 4.651000000000001
+            },
+            {
+              "type": "APOGEE",
+              "time": 5.1751530036006725
+            },
+            {
+              "type": "GROUND_HIT",
+              "time": 52.549375126632235
+            },
+            {
+              "type": "SIMULATION_END",
+              "time": 52.549375126632235
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        "Discontinuity in rocket body diameter"
+      ]
+    },
+    {
+      "name": "Simulation 3",
+      "status": "UPTODATE",
+      "maxAltitude": 314.99720833994536,
+      "maxVelocity": 91.4133109347988,
+      "maxAcceleration": 174.8999381957121,
+      "maxMachNumber": 0.2694474388393601,
+      "timeToApogee": 6.920702816234407,
+      "flightTime": 81.1372076698459,
+      "groundHitVelocity": 4.64321521401447,
+      "launchRodVelocity": 29.737399939481094,
+      "deploymentVelocity": 12.089211081642054,
+      "optimumDelay": 5.213636058158384,
+      "branches": [
+        {
+          "name": "Sustainer",
+          "points": 1353,
+          "stabilityAtLaunchRod": 1.010798610765341,
+          "cgAtLaunchRod": 0.08783642096693955,
+          "cpAtLaunchRod": 0.1674267035786025,
+          "events": [
+            {
+              "type": "LAUNCH",
+              "time": 0.0
+            },
+            {
+              "type": "IGNITION",
+              "time": 0.0
+            },
+            {
+              "type": "LIFTOFF",
+              "time": 0.08199999999999999
+            },
+            {
+              "type": "LAUNCHROD",
+              "time": 0.3250000000000002
+            },
+            {
+              "type": "SIM_WARN",
+              "time": 0.5760652848881915
+            },
+            {
+              "type": "BURNOUT",
+              "time": 2.44
+            },
+            {
+              "type": "EJECTION_CHARGE",
+              "time": 6.4399999999999995
+            },
+            {
+              "type": "RECOVERY_DEVICE_DEPLOYMENT",
+              "time": 6.441
+            },
+            {
+              "type": "APOGEE",
+              "time": 6.920702816234407
+            },
+            {
+              "type": "GROUND_HIT",
+              "time": 81.1372076698459
+            },
+            {
+              "type": "SIMULATION_END",
+              "time": 81.1372076698459
+            }
+          ]
+        }
+      ],
+      "warnings": [
+        "Discontinuity in rocket body diameter"
+      ]
+    }
+  ]
+}

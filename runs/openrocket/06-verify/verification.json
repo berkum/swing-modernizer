@@ -1,0 +1,121 @@
+{
+  "application" : "openrocket",
+  "builds" : [ {
+    "name" : "front-end : npm install",
+    "passed" : true,
+    "detail" : null
+  }, {
+    "name" : "front-end : npm run build",
+    "passed" : true,
+    "detail" : null
+  }, {
+    "name" : "back-end : gradlew bootJar",
+    "passed" : true,
+    "detail" : null
+  } ],
+  "started" : true,
+  "cases" : 2120,
+  "differentCases" : 0,
+  "differences" : [ ],
+  "scenarios" : [ {
+    "scenario" : "simulate",
+    "input" : "openrocket/core/src/main/resources/datafiles/examples/A simple model rocket.ork",
+    "equivalent" : true,
+    "difference" : null
+  }, {
+    "scenario" : "simulate",
+    "input" : "openrocket/core/src/main/resources/datafiles/examples/Airstart timing.ork",
+    "equivalent" : true,
+    "difference" : null
+  }, {
+    "scenario" : "simulate",
+    "input" : "openrocket/core/src/main/resources/datafiles/examples/ARC payload rocket.ork",
+    "equivalent" : true,
+    "difference" : null
+  }, {
+    "scenario" : "simulate",
+    "input" : "openrocket/core/src/main/resources/datafiles/examples/Base drag hack (short-wide).ork",
+    "equivalent" : true,
+    "difference" : null
+  }, {
+    "scenario" : "simulate",
+    "input" : "openrocket/core/src/main/resources/datafiles/examples/Chute release.ork",
+    "equivalent" : true,
+    "difference" : null
+  }, {
+    "scenario" : "simulate",
+    "input" : "openrocket/core/src/main/resources/datafiles/examples/Clustered motors.ork",
+    "equivalent" : true,
+    "difference" : null
+  }, {
+    "scenario" : "simulate",
+    "input" : "openrocket/core/src/main/resources/datafiles/examples/Dual parachute deployment.ork",
+    "equivalent" : true,
+    "difference" : null
+  }, {
+    "scenario" : "simulate",
+    "input" : "openrocket/core/src/main/resources/datafiles/examples/Parallel booster staging.ork",
+    "equivalent" : true,
+    "difference" : null
+  }, {
+    "scenario" : "simulate",
+    "input" : "openrocket/core/src/main/resources/datafiles/examples/Pods--airframes and winglets.ork",
+    "equivalent" : true,
+    "difference" : null
+  }, {
+    "scenario" : "simulate",
+    "input" : "openrocket/core/src/main/resources/datafiles/examples/Pods--powered with recovery deployment.ork",
+    "equivalent" : true,
+    "difference" : null
+  }, {
+    "scenario" : "simulate",
+    "input" : "openrocket/core/src/main/resources/datafiles/examples/Simulation extensions.ork",
+    "equivalent" : true,
+    "difference" : null
+  }, {
+    "scenario" : "simulate",
+    "input" : "openrocket/core/src/main/resources/datafiles/examples/Simulation scripting.ork",
+    "equivalent" : true,
+    "difference" : null
+  }, {
+    "scenario" : "simulate",
+    "input" : "openrocket/core/src/main/resources/datafiles/examples/Three stage low power rocket.ork",
+    "equivalent" : true,
+    "difference" : null
+  }, {
+    "scenario" : "simulate",
+    "input" : "openrocket/core/src/main/resources/datafiles/examples/Tube fin rocket.ork",
+    "equivalent" : true,
+    "difference" : null
+  }, {
+    "scenario" : "simulate",
+    "input" : "openrocket/core/src/main/resources/datafiles/examples/Two stage high power rocket.ork",
+    "equivalent" : true,
+    "difference" : null
+  } ],
+  "endToEnd" : [ {
+    "name" : "la page du front-end est servie",
+    "passed" : true,
+    "detail" : null
+  }, {
+    "name" : "le front-end appelle l'API des règles et des scénarios",
+    "passed" : true,
+    "detail" : null
+  }, {
+    "name" : "le front-end affiche l'attribution et le menu Fichier",
+    "passed" : true,
+    "detail" : null
+  }, {
+    "name" : "l'API donne la licence et l'attribution de l'application d'origine",
+    "passed" : true,
+    "detail" : null
+  } ],
+  "conversion" : {
+    "rules" : 2088,
+    "proven" : 1346,
+    "failed" : 0,
+    "tangled" : 154,
+    "external" : 5,
+    "unproven" : 583
+  }
+}
