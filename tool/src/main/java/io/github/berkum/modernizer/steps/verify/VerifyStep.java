@@ -9,6 +9,8 @@ import io.github.berkum.modernizer.runner.MiniJson;
 import io.github.berkum.modernizer.steps.characterize.CharacterizationReport;
 import io.github.berkum.modernizer.steps.characterize.CharacterizeStep;
 import io.github.berkum.modernizer.steps.generate.GenerateStep;
+import io.github.berkum.modernizer.steps.map.BusinessMap;
+import io.github.berkum.modernizer.steps.map.MapStep;
 
 import java.io.IOException;
 import java.net.ServerSocket;
@@ -72,7 +74,8 @@ public final class VerifyStep implements StepAction {
             command(GRADLEW.stream().map(part -> part.startsWith("gradlew") ? backend.resolve(part).toString() : part).toList(),
                 "bootJar", "--console=plain")));
         if (builds.stream().anyMatch(check -> !check.passed())) {
-            return finish(context, new VerificationReport(config.name(), builds, false, 0, 0, List.of(), List.of(), List.of()));
+            return finish(context, new VerificationReport(config.name(), builds, false, 0, 0, List.of(), List.of(), List.of(),
+                score(context, characterization, List.of(), List.of(), false)));
         }
 
         Path jar = jarOf(backend);
@@ -92,7 +95,9 @@ public final class VerifyStep implements StepAction {
         context.counters().count("cases-replayed", replayed[0]);
         context.counters().count("cases-different", differences.size());
         return finish(context, new VerificationReport(config.name(), builds, started, replayed[0], differences.size(),
-            differences.stream().limit(VerificationReport.MAX_DIFFERENCES).toList(), scenarios, endToEnd));
+            differences.stream().limit(VerificationReport.MAX_DIFFERENCES).toList(), scenarios, endToEnd,
+            score(context, characterization, differences.stream().map(VerificationReport.Difference::caseId).toList(),
+                scenarios.stream().filter(s -> !s.equivalent()).map(VerificationReport.ScenarioCheck::scenario).toList(), started)));
     }
 
     /** What is done with a running back-end. */
@@ -119,6 +124,13 @@ public final class VerifyStep implements StepAction {
                 server.destroyForcibly();
             }
         }
+    }
+
+    private static ConversionScore score(StepContext context, Path characterization, List<String> differentCases,
+                                         List<String> failedScenarios, boolean replayed) throws IOException {
+        BusinessMap map = Json.read(context.workspace().stepDirectory(Step.MAP).resolve(MapStep.MAP_FILE), BusinessMap.class);
+        CharacterizationReport coverage = Json.read(characterization.resolve(CharacterizeStep.REPORT_JSON), CharacterizationReport.class);
+        return ConversionScore.of(map, coverage, differentCases, failedScenarios, replayed);
     }
 
     private static List<String> finish(StepContext context, VerificationReport report) throws IOException {

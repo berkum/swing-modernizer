@@ -5,6 +5,7 @@ import io.github.berkum.modernizer.ai.Pricing;
 import io.github.berkum.modernizer.config.ConfigLoader;
 import io.github.berkum.modernizer.run.StepRunner;
 import io.github.berkum.modernizer.run.Workspace;
+import io.github.berkum.modernizer.steps.verify.ConversionScore;
 import picocli.CommandLine.Option;
 import picocli.CommandLine.Parameters;
 import picocli.CommandLine.Spec;
@@ -32,6 +33,12 @@ public abstract class CommonOptions {
 
     Workspace workspace() {
         return new Workspace(ConfigLoader.load(config), runs);
+    }
+
+    /** Ends the output with the conversion rate of the last verification, when there is one. */
+    void printConversion(Workspace workspace) {
+        ConversionScore.lastOf(workspace).ifPresent(score -> spec.commandLine().getOut().print(score.toText()));
+        spec.commandLine().getOut().flush();
     }
 
     StepRunner runner(Workspace workspace) {

@@ -46,11 +46,14 @@ class VerifyUnitTest {
             List.of(new VerificationReport.Check("back-end : gradlew bootJar", false, "BUILD FAILED")), false, 3, 1,
             List.of(new VerificationReport.Difference("r-0001#1", "{\"a\":1}", "HTTP 500")),
             List.of(new VerificationReport.ScenarioCheck("s", "in.txt", false, "à la position 0")),
-            List.of(new VerificationReport.Check("la page du front-end est servie", false, null)));
+            List.of(new VerificationReport.Check("la page du front-end est servie", false, null)),
+            new ConversionScore(4, 1, 1, 1, 1));
 
         assertThat(report.equivalent()).isFalse();
         assertThat(report.toMarkdown()).contains("Équivalence non atteinte").contains("2 cas de référence sur 3")
-            .contains("**échec**").contains("BUILD FAILED").contains("| r-0001#1 |").contains("**non** — à la position 0");
+            .contains("**échec**").contains("BUILD FAILED").contains("| r-0001#1 |").contains("**non** — à la position 0")
+            .contains("**25,0 % des règles d'affaires converties automatiquement").contains("| à démêler de l'interface | 1 | 25,0 % |")
+            .contains(ConversionScore.SERVICES_URL);
         assertThat(VerificationReport.shorten("x".repeat(400))).hasSize(VerificationReport.MAX_TEXT + 1);
         assertThat(VerificationReport.percent(0, 0)).isEqualTo("—");
     }

@@ -204,7 +204,22 @@ class EndToEndTest {
         assertThat(report.differentCases()).isZero();
         assertThat(report.scenarios()).singleElement().satisfies(s -> assertThat(s.equivalent()).isTrue());
         assertThat(report.endToEnd()).isNotEmpty().allSatisfy(c -> assertThat(c.passed()).as(c.name()).isTrue());
-        assertThat(verifiedMarkdown).contains("Équivalence prouvée");
+        assertThat(verifiedMarkdown).contains("Équivalence prouvée").contains("## Taux de conversion");
+    }
+
+    @Test
+    void verification_endsWithTheConversionRate_everyRuleInOneBucket() {
+        ConversionScore score = verified.conversion();
+        assertThat(score.proven()).isPositive();
+        assertThat(score.failed()).isZero();
+        assertThat(score.proven() + score.failed() + score.tangled() + score.unproven()).isEqualTo(score.rules());
+        assertThat(verify.out()).contains("Conversion rate: " + score.rate()).contains(ConversionScore.SERVICES_URL);
+
+        assertThat(tamperedReport.conversion().failed()).isPositive();
+        assertThat(tamperedReport.conversion().proven()).isLessThan(score.proven());
+        assertThat(tampered.out()).contains("Conversion rate");
+        assertThat(unbuildableReport.conversion().proven()).isZero();
+        assertThat(unbuildableReport.conversion().failed()).isEqualTo(score.proven());
     }
 
     @Test

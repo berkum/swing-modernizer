@@ -1,66 +1,171 @@
+<div align="center">
+
 # Swing Modernizer
 
-Outil qui prend le code source d'une application **Java Swing** et en extrait la logique d'affaires vers un back-end **Spring Boot**, avec un front-end **React** de base. Il prouve l'équivalence de comportement par des tests de caractérisation.
+### Sortez la logique d'affaires de vos applications Java Swing, vers Spring Boot et React, avec la preuve que rien n'a changé.
 
-Il produit :
-1. un inventaire des règles d'affaires et de leur enchevêtrement avec l'interface ;
-2. des tests de caractérisation qui figent le comportement actuel ;
-3. un back-end Spring Boot (API REST) contenant la logique extraite ;
-4. un front-end React de base ;
-5. un rapport d'équivalence ;
-6. un rapport de métriques : temps, jetons, coût, part déterministe et part IA.
+[![Licence : Apache 2.0](https://img.shields.io/badge/licence-Apache%202.0-blue.svg)](LICENSE)
+![Java 21](https://img.shields.io/badge/Java-21-orange.svg)
+![Spring Boot 4.1](https://img.shields.io/badge/Spring%20Boot-4.1-6DB33F.svg)
+![React 19](https://img.shields.io/badge/React-19-61DAFB.svg)
+![Sans IA par défaut](https://img.shields.io/badge/IA-optionnelle-lightgrey.svg)
 
-L'outil est générique : ce qui est propre à une application passe par sa configuration. Il fonctionne en deux modes :
-- **Sans IA, par défaut** : analyse, inventaire, caractérisation, extraction de tout ce qui suit un motif connu, génération par gabarits et vérification. Le résultat est reproductible et gratuit, et le code ne quitte pas la machine. Ce que l'analyse statique ne sait pas trancher est listé précisément, à traiter à la main.
-- **Avec IA** (`ai.enabled: true`, par application ; **seule l'infrastructure est faite** : estimation, approbation, budget, passerelle Anthropic) : conversion complète avec preuve d'équivalence. Un modèle démêle les cas enchevêtrés, nomme les services et décrit les règles, toujours dans la limite d'une estimation de jetons approuvée. Il ne convertit pas Swing vers un autre framework d'interface : il **sort la logique d'affaires dans des services indépendants**.
+**[Résultats](#résultats-sur-de-vraies-applications)** · **[Comment ça marche](#comment-ça-marche)** · **[Essayer](#essayer-en-5-minutes)** · **[Finir la conversion avec nous](#finir-la-conversion)**
 
-## État d'avancement
+</div>
 
-| Phase | Statut |
-|---|---|
-| 0. Cadrage | **terminée** : [docs/phase-0-cadrage.md](docs/phase-0-cadrage.md) |
-| 1. Analyse et cartographie | **terminée** : [docs/phase-1-analyse-cartographie.md](docs/phase-1-analyse-cartographie.md) ; inventaires de [ProjectLibre](runs/projectlibre/02-map/inventaire-regles.md) et d'[uniCenta](runs/unicenta-opos/02-map/inventaire-regles.md) |
-| 2. Caractérisation | **terminée, périmètre réduit** : [docs/phase-2-caracterisation.md](docs/phase-2-caracterisation.md) ; 1 797 cas et 3 scénarios de référence pour ProjectLibre |
-| 3. Extraction et génération | **terminée** : [docs/phase-3-extraction-generation.md](docs/phase-3-extraction-generation.md) ; back-end Spring Boot et front-end React générés pour les deux applications |
-| 4. Vérification | **terminée** : [docs/phase-4-verification.md](docs/phase-4-verification.md) ; ProjectLibre **100 %** des références reproduites ([rapport](runs/projectlibre/06-verify/verification.md)), uniCenta 98,5 % ([rapport](runs/unicenta-opos/06-verify/verification.md)) |
-| 5. Publication | étude de cas rédigée : [docs/etude-de-cas.md](docs/etude-de-cas.md) ; dépôt public à créer |
+---
 
-## Utilisation
+Votre application de bureau tourne depuis quinze ans. Elle contient des années de règles d'affaires, souvent sans documentation, et mêlées aux écrans. La réécrire à la main coûte cher et comporte un risque : perdre une règle sans s'en rendre compte.
 
-Prérequis : JDK 21, et Node.js (npm) pour construire le front-end généré. Le wrapper Gradle télécharge Gradle.
+**Swing Modernizer automatise la partie mécanique de la migration et mesure le reste.** Sur votre code source, il :
 
-```bash
-./gradlew check                      # outil + tests (couverture minimale : 95 % lignes, 90 % branches)
-./gradlew :tool:installDist          # → tool/build/install/modernize/bin/modernize
+1. **inventorie** chaque règle d'affaires et mesure à quel point elle est mêlée à l'interface ;
+2. **fige le comportement actuel** en exécutant le code d'origine et en enregistrant ses résultats de référence ;
+3. **extrait** la logique et **génère** un back-end Spring Boot (API REST) et un front-end React ;
+4. **prouve l'équivalence** : chaque référence est rejouée sur le nouveau back-end et comparée au caractère près ;
+5. **calcule votre taux de conversion** : la part des règles convertie et prouvée, et la liste exacte de ce qu'il reste à faire.
 
-modernize analyze  corpus/projectlibre.modernize.yaml   # 1. analyse
-modernize map      corpus/projectlibre.modernize.yaml   # 2. cartographie
-modernize characterize corpus/projectlibre.modernize.yaml  # 3. cas et scénarios de référence
-modernize extract  corpus/projectlibre.modernize.yaml   # 4. extraction de la logique d'affaires
-modernize generate corpus/projectlibre.modernize.yaml   # 5. back-end Spring Boot + front-end React
-modernize verify   corpus/projectlibre.modernize.yaml   # 6. construction, démarrage, rejeu : rapport d'équivalence
-modernize metrics  corpus/projectlibre.modernize.yaml   # 7. rapport de métriques
+Tout tourne sur votre machine, sans IA, en quelques minutes. Le code ne sort jamais de chez vous.
 
-# Seulement pour une application qui active l'IA (ai.enabled: true) :
-modernize estimate corpus/projectlibre.modernize.yaml   # jetons et coût prévus ; rien n'est dépensé
-modernize approve  corpus/projectlibre.modernize.yaml   # plafond : l'estimé + 20 %, ou --max-tokens / --max-usd
+## Résultats sur de vraies applications
+
+Deux applications open source réelles, converties de bout en bout par l'outil, sans retouche manuelle du code produit :
+
+| | **ProjectLibre** | **uniCenta oPOS** | **Votre application** |
+|---|:---:|:---:|:---:|
+| Domaine | gestion de projet, ordonnancement | point de vente | ? |
+| Taille | ~1 000 fichiers Java | ~600 fichiers Java | |
+| Règles d'affaires inventoriées | 1 230 | 602 | |
+| Back-end Spring Boot et front-end React générés, construits, démarrés | ✅ | ✅ | |
+| Références reproduites par le nouveau back-end | **1 797 / 1 797 (100 %)** | 324 / 329 (98,5 %) | |
+| **Taux de conversion** | **68,9 %** | **19,6 %** | [à mesurer →](#finir-la-conversion) |
+| Durée du pipeline complet | 5 min | 2 min | |
+| Coût en IA | 0 $ | 0 $ | |
+
+### Le taux de conversion, c'est quoi ?
+
+C'est la part des règles d'affaires qui sont **converties automatiquement et dont l'équivalence est prouvée**. Chacune a été exécutée sur l'application d'origine, puis rejouée sur le back-end généré avec un résultat identique. Les autres règles se répartissent en catégories précises, chacune avec son travail à faire :
+
+**ProjectLibre** : 68,9 % converti et prouvé
+
+```
+████████████████████████████░░░░░░░░░░░░  68,9 %
 ```
 
-- **Idempotence** : chaque étape écrit ses sorties et un manifeste dans `runs/<application>/<NN-étape>/`. Elle n'est pas rejouée si ses entrées n'ont pas changé.
-- **IA en option** : avec `ai.enabled: true`, une étape assistée ne démarre pas sans estimation approuvée, et elle s'arrête une fois le plafond atteint. Les identifiants de l'API Anthropic viennent de l'environnement (`ANTHROPIC_API_KEY`).
+| Règles | Nombre | Part | Ce qu'il reste à faire |
+|---|---:|---:|---|
+| ✅ converties et prouvées | 848 | 68,9 % | rien |
+| 🔧 à démêler de l'interface | 59 | 4,8 % | séparer la logique du code d'écran, puis la vérifier |
+| 📝 extraites, sans référence | 323 | 26,3 % | écrire des cas de test métier, puis vérifier |
+| ⚠️ avec un écart | 0 | 0 % | — |
 
-## Résultats (sans IA)
+**uniCenta oPOS** : 19,6 % converti et prouvé
 
-| | ProjectLibre | uniCenta oPOS |
-|---|---:|---:|
-| Règles d'affaires inventoriées | 1 230 | 602 |
-| … mêlées à l'interface | 6,7 % | 22,8 % |
-| Règles extractibles sans IA | 93,3 % | 77,2 % |
-| Précision du classement (échantillon relu) | 89 % | 97 % |
-| Règles couvertes par la caractérisation | 68,9 % | 20,4 % |
-| Fichiers extraits / types d'interface encore tirés | 1 005 / 347 | 563 / 205 |
-| Références reproduites par le back-end généré | **1 797 / 1 797 (100 %)** | 324 / 329 (98,5 %) |
-| Durée du pipeline complet | 5 min | 2 min |
+```
+████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  19,6 %
+```
+
+| Règles | Nombre | Part | Ce qu'il reste à faire |
+|---|---:|---:|---|
+| ✅ converties et prouvées | 118 | 19,6 % | rien |
+| 🔧 à démêler de l'interface | 137 | 22,8 % | séparer la logique du code d'écran, puis la vérifier |
+| 📝 extraites, sans référence | 342 | 56,8 % | écrire des cas de test métier (base de données de test), puis vérifier |
+| ⚠️ avec un écart | 5 | 0,8 % | messages d'erreur du JDK 11 qui ont changé en JDK 21 |
+
+**Pourquoi un tel écart entre les deux ?** ProjectLibre est riche en calculs purs (dates, durées, chemin critique, coûts), que l'outil sait exécuter et figer seul. uniCenta est surtout un logiciel de formulaires et d'accès à une base de données : ses règles ont besoin de données réelles et de scénarios métier pour être vérifiées. Le taux dépend de votre application, et l'outil vous le donne en quelques minutes, chiffres à l'appui.
+
+> **Notre engagement d'honnêteté** : l'outil ne masque aucun écart et n'applique aucune tolérance. Ce qui n'est pas prouvé est présenté comme tel. Les rapports complets sont publiés : [ProjectLibre](runs/projectlibre/06-verify/verification.md), [uniCenta](runs/unicenta-opos/06-verify/verification.md), [étude de cas](docs/etude-de-cas.md).
+
+## Comment ça marche
+
+```
+ Code Swing ──► analyze ──► map ──► characterize ──► extract ──► generate ──► verify
+                 faits     règles    références      logique     Spring Boot   preuve +
+                                     d'origine       métier      + React       taux de conversion
+```
+
+| Étape | Ce que vous obtenez |
+|---|---|
+| `analyze` | les composants Swing, listeners, modèles, accès SQL et fichiers de chaque méthode |
+| `map` | **l'inventaire des règles d'affaires** et leur degré d'enchevêtrement avec l'interface : un document lisible par le métier |
+| `characterize` | des **tests de caractérisation** : le comportement actuel, figé, exécuté sur le code d'origine |
+| `extract` | la logique d'affaires et ce dont elle a besoin, compilée sans le reste de l'application |
+| `generate` | un **back-end Spring Boot 4.1** (API REST) et un **front-end React 19**, avec la licence et l'attribution d'origine conservées |
+| `verify` | le **rapport d'équivalence** et le **taux de conversion** |
+| `metrics` | le temps, les jetons et le coût de chaque étape, avec la part déterministe |
+
+**Ce qui distingue l'outil :**
+
+- 🔒 **Local et déterministe.** Sans IA par défaut : même résultat à chaque exécution, aucun coût, et votre code ne quitte pas votre poste.
+- 🎯 **Une preuve plutôt qu'une promesse.** L'équivalence se vérifie au caractère près sur des milliers de cas, pas « à l'œil ».
+- 🧭 **Un reste à faire mesuré.** Vous savez exactement quelles règles restent à traiter et pourquoi, ce qui permet de chiffrer la fin du projet.
+- 🧩 **Générique.** Ce qui est propre à une application tient dans un fichier YAML ; aucune ligne de l'outil n'est écrite pour une application donnée.
+- 💰 **IA sous contrôle** (en option, en cours de développement) : estimation des jetons et du coût **avant** toute dépense, approbation explicite, plafond strict.
+
+## Essayer en 5 minutes
+
+Prérequis : JDK 21 et Node.js. Le wrapper Gradle télécharge le reste.
+
+```bash
+git clone --recurse-submodules https://github.com/berkum/swing-modernizer.git
+cd swing-modernizer
+./gradlew :tool:installDist          # → tool/build/install/modernize/bin/modernize
+
+modernize analyze      corpus/projectlibre.modernize.yaml
+modernize map          corpus/projectlibre.modernize.yaml
+modernize characterize corpus/projectlibre.modernize.yaml
+modernize extract      corpus/projectlibre.modernize.yaml
+modernize generate     corpus/projectlibre.modernize.yaml
+modernize verify       corpus/projectlibre.modernize.yaml
+# Conversion rate: 68,9 % of the business rules converted with a proof of equivalence (848 of 1230); ...
+modernize metrics      corpus/projectlibre.modernize.yaml
+```
+
+Pour votre application, écrivez son fichier de configuration ([exemple ci-dessous](#configuration-dune-application)) et lancez les mêmes commandes. À la fin, `verify` et `metrics` affichent **votre taux de conversion**.
+
+---
+
+## Finir la conversion
+
+**L'outil fait la partie mécanique. Nous pouvons faire le reste.**
+
+À la fin d'une exécution, vous connaissez votre taux de conversion et la liste exacte des règles restantes. Il reste en général trois types de travail, que l'outil chiffre précisément :
+
+| Travail restant | Ce que nous faisons |
+|---|---|
+| 🔧 **Règles mêlées à l'interface** | nous séparons la logique du code d'écran, la plaçons dans des services métier nommés et la vérifions |
+| 📝 **Règles sans référence** | avec vos experts métier, nous écrivons les scénarios et jeux de données qui les figent, puis nous prouvons l'équivalence |
+| 🏗️ **Découplage et architecture cible** | nous retirons les dépendances d'interface encore tirées par le métier, nommons les services d'après votre domaine, et adaptons la persistance, la sécurité et le déploiement à votre contexte |
+
+### Nos offres
+
+| | **Diagnostic** | **Finition** | **Accompagnement** |
+|---|---|---|---|
+| Pour qui | vous évaluez la faisabilité | vous voulez un back-end complet et prouvé | vous migrez un parc d'applications |
+| Livrables | inventaire des règles, taux de conversion, chiffrage du reste à faire | 100 % des règles retenues converties, avec la preuve d'équivalence | méthode, outillage et formation de vos équipes, suivi des migrations |
+| Durée | quelques jours | selon le taux mesuré | sur mesure |
+
+**Pourquoi nous ?** Nous avons conçu l'outil, et chaque chiffre de cette page vient d'une exécution réelle, publiée et reproductible. Vous payez pour le reste à faire mesuré, pas pour une estimation au doigt mouillé.
+
+👉 **Parlons de votre application** : [ouvrez une demande](https://github.com/berkum/swing-modernizer/issues/new?title=Demande%20de%20conversion&labels=conversion) en décrivant votre application (domaine, taille, version de Java), ou écrivez-nous via [notre profil GitHub](https://github.com/berkum). Nous vous répondons avec une proposition de diagnostic.
+
+---
+
+## Prochaines démonstrations
+
+Nous voulons montrer le plus de conversions possible, mesurées de la même façon. Candidats retenus :
+
+| Application | Interface d'origine | Pourquoi |
+|---|---|---|
+| [GanttProject](https://github.com/bardsoftware/ganttproject) | Swing | même domaine que ProjectLibre : une comparaison directe |
+| [OpenRocket](https://github.com/openrocket/openrocket) | Swing | aérodynamique et simulation de vol : du calcul pur |
+| [Logisim-evolution](https://github.com/logisim-evolution/logisim-evolution) | Swing | simulation de circuits, déterministe |
+| [Portfolio Performance](https://github.com/portfolio-performance/portfolio) | SWT / Eclipse RCP | calcul financier ; ouvrirait l'outil à SWT |
+
+Vous avez une application Swing open source à proposer ? [Ouvrez une issue](https://github.com/berkum/swing-modernizer/issues/new?title=Application%20%C3%A0%20d%C3%A9montrer&labels=demo).
+
+---
 
 ## Configuration d'une application
 
@@ -83,12 +188,49 @@ domains:                               # où vit le métier ; ordre de l'inventa
 ai:                                    # facultatif ; sans ce bloc, aucune IA n'est appelée
   enabled: false
   model: claude-opus-5-5
-  bytesPerToken: 3.5
-  outputTokensPerInput: 0.25
-  approvalMargin: 0.2
 ```
 
-## Structure
+Configurations complètes : [`corpus/projectlibre.modernize.yaml`](corpus/projectlibre.modernize.yaml), [`corpus/unicenta-opos.modernize.yaml`](corpus/unicenta-opos.modernize.yaml).
+
+## Pour les curieux
+
+<details>
+<summary><b>Détails techniques, limites et état du projet</b></summary>
+
+### Les deux modes
+
+- **Sans IA, par défaut** : analyse, inventaire, caractérisation, extraction, génération par gabarits et vérification. Reproductible, gratuit et local. Ce que l'analyse statique ne sait pas trancher est listé précisément.
+- **Avec IA** (`ai.enabled: true`) : un modèle démêlera les cas enchevêtrés, nommera les services et décrira les règles, dans la limite d'une estimation de jetons approuvée (`modernize estimate`, puis `modernize approve`). **Seule l'infrastructure est faite** : estimation, approbation, budget, passerelle Anthropic. Aucune étape n'exploite encore le modèle, et tous les résultats de cette page sont ceux du mode sans IA.
+
+### Limites connues
+
+- L'équivalence est prouvée sur les règles qui ont une référence. Les autres sont comptées dans le reste à faire, jamais dans le taux.
+- Le couplage n'est pas défait : les types métier de ProjectLibre tirent encore 347 classes d'interface dans le back-end (la liste est dans `extraction.md`).
+- L'API expose les règles telles qu'elles sont dans le code (une méthode = une règle), pas sous forme de services nommés d'après le métier.
+- Le front-end React est générique (règles, scénarios) et ne reproduit pas les écrans d'origine.
+- Le back-end exige Java 17 ou plus (Spring Boot 4). Les messages d'erreur du JDK ont pu changer depuis la version d'origine.
+- Pour uniCenta, la première exécution a révélé des problèmes de démarrage : anciens Spring, logback et Jackson embarqués. Ils ont été corrigés de façon générale dans l'outil.
+
+### État d'avancement
+
+| Phase | Statut |
+|---|---|
+| 0. Cadrage | terminée : [docs/phase-0-cadrage.md](docs/phase-0-cadrage.md) |
+| 1. Analyse et cartographie | terminée : [docs/phase-1-analyse-cartographie.md](docs/phase-1-analyse-cartographie.md) |
+| 2. Caractérisation | terminée, périmètre réduit : [docs/phase-2-caracterisation.md](docs/phase-2-caracterisation.md) |
+| 3. Extraction et génération | terminée : [docs/phase-3-extraction-generation.md](docs/phase-3-extraction-generation.md) |
+| 4. Vérification | terminée : [docs/phase-4-verification.md](docs/phase-4-verification.md) |
+| 5. Publication | [étude de cas](docs/etude-de-cas.md) rédigée |
+
+Décisions d'architecture : [docs/decisions.md](docs/decisions.md).
+
+### Qualité de l'outil
+
+- `./gradlew check` : 203 tests ; la couverture minimale est imposée par le build (95 % des lignes, 90 % des branches).
+- **Idempotence** : chaque étape écrit ses sorties et un manifeste dans `runs/<application>/<NN-étape>/`. Elle n'est pas rejouée si ses entrées n'ont pas changé.
+- L'outil a été développé avec des agents Claude Code, pour 61,28 $ en équivalent API. Le détail est dans [scripts/dev-metrics/time.md](scripts/dev-metrics/time.md).
+
+### Structure
 
 ```
 tool/          code de l'outil (CLI et étapes du pipeline)
@@ -96,19 +238,21 @@ tool-tests/    tests de l'outil
 corpus/        applications de validation, jamais modifiées, et leur configuration
 runs/          sorties de l'outil par application
 spikes/        prototype de faisabilité de la phase 0 (hors outil)
-scripts/       métriques de développement (jetons des agents qui construisent l'outil)
-docs/          décisions d'architecture, fiches de phase, études de cas
+scripts/       métriques de développement
+docs/          décisions d'architecture, fiches de phase, étude de cas
 ```
 
-## Corpus
+### Corpus
 
 | Application | Rôle | Licence |
 |---|---|---|
 | [ProjectLibre](https://www.projectlibre.com) 1.9.8 | cas principal : gestion de projet, ordonnancement | CPAL 1.0 |
 | [uniCenta oPOS](https://unicenta.com) 5.0 | cas secondaire : point de vente, formulaires et SQL | GPL v3 |
 
-`corpus/projectlibre` est un sous-module git (`git clone --recurse-submodules`). La procédure pour obtenir uniCenta est dans la [fiche de cadrage](docs/phase-0-cadrage.md).
+`corpus/projectlibre` est un sous-module git. La procédure pour obtenir uniCenta est dans la [fiche de cadrage](docs/phase-0-cadrage.md).
+
+</details>
 
 ## Licence
 
-L'outil est sous licence Apache 2.0 ([LICENSE](LICENSE)). Les sorties générées pour une application portent la licence de celle-ci : voir [NOTICE.md](NOTICE.md).
+L'outil est sous licence Apache 2.0 ([LICENSE](LICENSE)). Le code généré pour une application conserve la licence et l'attribution de celle-ci ([NOTICE.md](NOTICE.md)) : ProjectLibre sous CPAL 1.0, uniCenta sous GPL v3.

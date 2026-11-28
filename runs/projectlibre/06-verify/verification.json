@@ -53,5 +53,12 @@
     "name" : "le logo d'attribution est servi",
     "passed" : true,
     "detail" : null
-  } ]
+  } ],
+  "conversion" : {
+    "rules" : 1230,
+    "proven" : 848,
+    "failed" : 0,
+    "tangled" : 59,
+    "unproven" : 323
+  }
 }

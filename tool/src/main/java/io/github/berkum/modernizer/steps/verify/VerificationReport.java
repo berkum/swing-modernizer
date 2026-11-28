@@ -14,9 +14,11 @@ import java.util.Locale;
  * @param differences the first differences
  * @param scenarios   scenarios replayed through the API
  * @param endToEnd    checks of the front-end served by the back-end
+ * @param conversion  share of the business rules converted with a proof, and what is left
  */
 public record VerificationReport(String application, List<Check> builds, boolean started, int cases, int differentCases,
-                                 List<Difference> differences, List<ScenarioCheck> scenarios, List<Check> endToEnd) {
+                                 List<Difference> differences, List<ScenarioCheck> scenarios, List<Check> endToEnd,
+                                 ConversionScore conversion) {
 
     static final int MAX_DIFFERENCES = 50;
     static final int MAX_TEXT = 300;
@@ -62,6 +64,7 @@ public record VerificationReport(String application, List<Check> builds, boolean
             differences.forEach(d -> md.append("| ").append(d.caseId()).append(" | `").append(d.expected().replace("|", "\\|"))
                 .append("` | `").append(d.actual().replace("|", "\\|")).append("` |\n"));
         }
+        md.append(conversion.toMarkdown());
         md.append("\n## Méthode\n\n")
             .append("- Le back-end généré est construit, démarré avec les options de la JVM de l'application, puis interrogé par HTTP.\n")
             .append("- Chaque cas de référence est rejoué par `POST /api/rules/{id}/invoke`, dans l'ordre où il a été enregistré sur le code d'origine. Le résultat doit être identique au caractère près, une fois écrit de la même façon.\n")

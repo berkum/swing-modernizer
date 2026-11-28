@@ -28,7 +28,13 @@ public abstract class StepCommand extends CommonOptions implements Callable<Inte
     @Override
     public Integer call() {
         Workspace workspace = workspace();
-        runner(workspace).run(step, action(), force);
+        try {
+            runner(workspace).run(step, action(), force);
+        } finally {
+            if (step == Step.VERIFY) {
+                printConversion(workspace);
+            }
+        }
         return ExitCode.SUCCESS;
     }
 

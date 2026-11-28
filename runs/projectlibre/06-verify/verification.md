@@ -29,6 +29,19 @@
 | l'API donne la licence et l'attribution de l'application d'origine | oui |
 | le logo d'attribution est servi | oui |
 
+## Taux de conversion
+
+**68,9 % des règles d'affaires converties automatiquement, avec preuve d'équivalence** (848 sur 1230).
+
+| Règles | Nombre | Part | Ce qu'il reste à faire |
+|---|---:|---:|---|
+| converties et prouvées | 848 | 68,9 % | rien |
+| à démêler de l'interface | 59 | 4,8 % | séparer la logique du code d'interface, puis la caractériser |
+| extraites, sans référence | 323 | 26,3 % | écrire des cas ou des scénarios de référence, puis vérifier |
+| avec un écart | 0 | 0,0 % | analyser l'écart (voir plus haut) |
+
+Pour finir la conversion avec nous : https://github.com/berkum/swing-modernizer#finir-la-conversion
+
 ## Méthode
 
 - Le back-end généré est construit, démarré avec les options de la JVM de l'application, puis interrogé par HTTP.

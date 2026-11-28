@@ -30,6 +30,7 @@ public final class MetricsCommand extends CommonOptions implements Callable<Inte
         Json.write(workspace.root().resolve(REPORT_JSON), report);
         Files.writeString(workspace.root().resolve(REPORT_MARKDOWN), report.toMarkdown());
         spec.commandLine().getOut().print(report.toMarkdown());
+        printConversion(workspace);
         return ExitCode.SUCCESS;
     }
 }

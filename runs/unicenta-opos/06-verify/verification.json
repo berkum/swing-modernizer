@@ -54,5 +54,12 @@
     "name" : "l'API donne la licence et l'attribution de l'application d'origine",
     "passed" : true,
     "detail" : null
-  } ]
+  } ],
+  "conversion" : {
+    "rules" : 602,
+    "proven" : 118,
+    "failed" : 5,
+    "tangled" : 137,
+    "unproven" : 342
+  }
 }
