@@ -14,6 +14,8 @@
 
 </div>
 
+> 💼 **Vous avez une application Swing à migrer ?** Nous mesurons ce que l'outil convertit sur votre code, puis nous finissons la migration avec vous. **[Écrivez-nous][contact]**, nous vous répondons avec une proposition de diagnostic.
+
 ---
 
 Votre application de bureau tourne depuis quinze ans. Elle contient des années de règles d'affaires, souvent sans documentation, et mêlées aux écrans. La réécrire à la main coûte cher et comporte un risque : perdre une règle sans s'en rendre compte.
@@ -30,22 +32,25 @@ Tout tourne sur votre machine, sans IA, en quelques minutes. Le code ne sort jam
 
 ## Résultats sur de vraies applications
 
-Deux applications open source réelles, converties de bout en bout par l'outil, sans retouche manuelle du code produit :
+Trois applications open source réelles. L'outil en a extrait la logique d'affaires vers Spring Boot et a prouvé son équivalence, sans retouche manuelle du code produit. Les écrans, eux, restent à refaire ([pourquoi](#limites-connues)).
 
-| | **ProjectLibre** | **uniCenta oPOS** | **Votre application** |
-|---|:---:|:---:|:---:|
-| Domaine | gestion de projet, ordonnancement | point de vente | ? |
-| Taille | ~1 000 fichiers Java | ~600 fichiers Java | |
-| Règles d'affaires inventoriées | 1 230 | 602 | |
-| Back-end Spring Boot et front-end React générés, construits, démarrés | ✅ | ✅ | |
-| Références reproduites par le nouveau back-end | **1 797 / 1 797 (100 %)** | 324 / 329 (98,5 %) | |
-| **Taux de conversion** | **68,9 %** | **19,6 %** | [à mesurer →](#finir-la-conversion) |
-| Durée du pipeline complet | 5 min | 2 min | |
-| Coût en IA | 0 $ | 0 $ | |
+| | **ProjectLibre** | **OpenRocket** | **uniCenta oPOS** | **Votre application** |
+|---|:---:|:---:|:---:|:---:|
+| Domaine | gestion de projet, ordonnancement | simulation de fusées : aérodynamique, vol | point de vente | ? |
+| Taille | ~1 000 fichiers Java | ~1 100 fichiers Java | ~600 fichiers Java | |
+| Règles d'affaires inventoriées | 1 230 | 2 088 | 602 | |
+| Back-end Spring Boot et front-end React générés, construits, démarrés | ✅ | ✅ | ✅ | |
+| Références reproduites par le nouveau back-end | **1 797 / 1 797 (100 %)** | **2 120 / 2 120 (100 %)** | 324 / 329 (98,5 %) | |
+| Scénarios complets reproduits | **3 / 3** | **15 / 15** | — | |
+| **Taux de conversion** | **68,9 %** | **64,5 %** | **19,6 %** | [à mesurer →](#finir-la-conversion) |
+| Durée du pipeline complet | 5 min | 12 min | 2 min | |
+| Coût en IA | 0 $ | 0 $ | 0 $ | |
+
+> 📊 **Et votre application ?** Le taux dépend de votre code, et il se mesure en quelques jours sur une copie, chez vous. **[Demandez un diagnostic][contact]** : inventaire des règles d'affaires, taux de conversion mesuré, et chiffrage précis du reste à faire.
 
 ### Le taux de conversion, c'est quoi ?
 
-C'est la part des règles d'affaires qui sont **converties automatiquement et dont l'équivalence est prouvée**. Chacune a été exécutée sur l'application d'origine, puis rejouée sur le back-end généré avec un résultat identique. Les autres règles se répartissent en catégories précises, chacune avec son travail à faire :
+C'est la part des règles d'affaires qui sont **converties automatiquement et dont l'équivalence est prouvée**. « Prouvée » veut dire : la règle a été exécutée sur l'application d'origine, par un cas de test ou au sein d'un scénario complet, et tout ce que ces exécutions ont produit est reproduit au caractère près par le back-end généré. Les autres règles se répartissent en catégories précises, chacune avec son travail à faire :
 
 **ProjectLibre** : 68,9 % converti et prouvé
 
@@ -58,6 +63,20 @@ C'est la part des règles d'affaires qui sont **converties automatiquement et do
 | ✅ converties et prouvées | 848 | 68,9 % | rien |
 | 🔧 à démêler de l'interface | 59 | 4,8 % | séparer la logique du code d'écran, puis la vérifier |
 | 📝 extraites, sans référence | 323 | 26,3 % | écrire des cas de test métier, puis vérifier |
+| ⚠️ avec un écart | 0 | 0 % | — |
+
+**OpenRocket** : 64,5 % converti et prouvé
+
+```
+██████████████████████████░░░░░░░░░░░░░░  64,5 %
+```
+
+| Règles | Nombre | Part | Ce qu'il reste à faire |
+|---|---:|---:|---|
+| ✅ converties et prouvées | 1 346 | 64,5 % | rien |
+| 🔧 à démêler de l'interface | 154 | 7,4 % | séparer la logique du code d'écran, puis la vérifier |
+| 📝 extraites, sans référence | 583 | 27,9 % | écrire des cas de test métier, puis vérifier |
+| 🌐 dépendant d'un service distant | 5 | 0,2 % | remplacer le service (thrustcurve.org) par un double de test, puis vérifier |
 | ⚠️ avec un écart | 0 | 0 % | — |
 
 **uniCenta oPOS** : 19,6 % converti et prouvé
@@ -73,9 +92,23 @@ C'est la part des règles d'affaires qui sont **converties automatiquement et do
 | 📝 extraites, sans référence | 342 | 56,8 % | écrire des cas de test métier (base de données de test), puis vérifier |
 | ⚠️ avec un écart | 5 | 0,8 % | messages d'erreur du JDK 11 qui ont changé en JDK 21 |
 
-**Pourquoi un tel écart entre les deux ?** ProjectLibre est riche en calculs purs (dates, durées, chemin critique, coûts), que l'outil sait exécuter et figer seul. uniCenta est surtout un logiciel de formulaires et d'accès à une base de données : ses règles ont besoin de données réelles et de scénarios métier pour être vérifiées. Le taux dépend de votre application, et l'outil vous le donne en quelques minutes, chiffres à l'appui.
+**Pourquoi de tels écarts ?** ProjectLibre et OpenRocket sont riches en calculs purs (dates, durées, chemin critique, coûts ; aérodynamique, masses, trajectoire), que l'outil sait exécuter et figer seul. uniCenta est surtout un logiciel de formulaires et d'accès à une base de données : ses règles ont besoin de données réelles et de scénarios métier pour être vérifiées. Le taux dépend de votre application, et l'outil vous le donne en quelques minutes, chiffres à l'appui.
 
-> **Notre engagement d'honnêteté** : l'outil ne masque aucun écart et n'applique aucune tolérance. Ce qui n'est pas prouvé est présenté comme tel. Les rapports complets sont publiés : [ProjectLibre](runs/projectlibre/06-verify/verification.md), [uniCenta](runs/unicenta-opos/06-verify/verification.md), [étude de cas](docs/etude-de-cas.md).
+> **Notre engagement d'honnêteté** : l'outil ne masque aucun écart et n'applique aucune tolérance. Ce qui n'est pas prouvé est présenté comme tel. Les rapports complets sont publiés : [ProjectLibre](runs/projectlibre/06-verify/verification.md), [OpenRocket](runs/openrocket/06-verify/verification.md), [uniCenta](runs/unicenta-opos/06-verify/verification.md), [étude de cas](docs/etude-de-cas.md).
+
+## Voir les applications converties
+
+[![Ouvrir dans GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/berkum/swing-modernizer?quickstart=1)
+
+- **En un clic, sans rien installer** : le bouton ci-dessus ouvre un Codespace où OpenRocket et ProjectLibre convertis démarrent tout seuls. Le guide [`DEMO.md`](.devcontainer/DEMO.md) s'ouvre avec. Il faut un compte GitHub, et le Codespace utilise votre quota gratuit.
+- **Sur votre machine** : téléchargez un paquet de la [dernière release](https://github.com/berkum/swing-modernizer/releases/latest), dézippez-le, puis lancez `./start.sh` (ou `start.bat`) et ouvrez http://localhost:8080. Il faut Java 21. Chaque paquet contient les fichiers d'exemple, la licence d'origine et le rapport d'équivalence. La CI les reconstruit depuis les sources et refait la preuve à chaque version.
+
+| OpenRocket : un vol rejoué sur le back-end Spring Boot | ProjectLibre : un planning recalculé |
+|---|---|
+| ![Scénario OpenRocket](docs/images/openrocket-scenario.png) | ![Scénario ProjectLibre](docs/images/projectlibre-scenario.png) |
+| ![Règles OpenRocket](docs/images/openrocket-regles.png) | ![Règles ProjectLibre](docs/images/projectlibre-regles.png) |
+
+Ce que vous voyez est le front-end React générique de l'outil : la liste des règles, que l'on peut exécuter une à une, et le lancement des scénarios. Les écrans d'origine ne sont pas reproduits ([pourquoi](#limites-connues)).
 
 ## Comment ça marche
 
@@ -148,7 +181,11 @@ Pour votre application, écrivez son fichier de configuration ([exemple ci-desso
 
 **Pourquoi nous ?** Nous avons conçu l'outil, et chaque chiffre de cette page vient d'une exécution réelle, publiée et reproductible. Vous payez pour le reste à faire mesuré, pas pour une estimation au doigt mouillé.
 
-👉 **Parlons de votre application** : [ouvrez une demande](https://github.com/berkum/swing-modernizer/issues/new?title=Demande%20de%20conversion&labels=conversion) en décrivant votre application (domaine, taille, version de Java), ou écrivez-nous via [notre profil GitHub](https://github.com/berkum). Nous vous répondons avec une proposition de diagnostic.
+👉 **Parlons de votre application : [écrivez-nous][contact]**, en décrivant votre application (domaine, taille, version de Java, échéance). Les échanges restent confidentiels, et nous vous répondons avec une proposition de diagnostic.
+
+Une question sur l'outil lui-même ? [Ouvrez une issue](https://github.com/berkum/swing-modernizer/issues/new) (publique).
+
+[contact]: mailto:berkumsystems@yahoo.ca?subject=Migration%20d%27une%20application%20Swing&body=Application%20et%20domaine%20%3A%20%0ATaille%20%28fichiers%20Java%2C%20environ%29%20%3A%20%0AVersion%20de%20Java%20%3A%20%0A%C3%89ch%C3%A9ance%20souhait%C3%A9e%20%3A%20%0A
 
 ---
 
@@ -158,10 +195,9 @@ Nous voulons montrer le plus de conversions possible, mesurées de la même faç
 
 | Application | Interface d'origine | Pourquoi |
 |---|---|---|
-| [GanttProject](https://github.com/bardsoftware/ganttproject) | Swing | même domaine que ProjectLibre : une comparaison directe |
-| [OpenRocket](https://github.com/openrocket/openrocket) | Swing | aérodynamique et simulation de vol : du calcul pur |
 | [Logisim-evolution](https://github.com/logisim-evolution/logisim-evolution) | Swing | simulation de circuits, déterministe |
 | [Portfolio Performance](https://github.com/portfolio-performance/portfolio) | SWT / Eclipse RCP | calcul financier ; ouvrirait l'outil à SWT |
+| [GanttProject](https://github.com/bardsoftware/ganttproject) | Swing, JavaFX et Kotlin | même domaine que ProjectLibre ; son cœur est passé en Kotlin : il faudra d'abord une analyse Kotlin |
 
 Vous avez une application Swing open source à proposer ? [Ouvrez une issue](https://github.com/berkum/swing-modernizer/issues/new?title=Application%20%C3%A0%20d%C3%A9montrer&labels=demo).
 
@@ -190,7 +226,7 @@ ai:                                    # facultatif ; sans ce bloc, aucune IA n'
   model: claude-opus-5-5
 ```
 
-Configurations complètes : [`corpus/projectlibre.modernize.yaml`](corpus/projectlibre.modernize.yaml), [`corpus/unicenta-opos.modernize.yaml`](corpus/unicenta-opos.modernize.yaml).
+Configurations complètes : [`corpus/projectlibre.modernize.yaml`](corpus/projectlibre.modernize.yaml), [`corpus/openrocket.modernize.yaml`](corpus/openrocket.modernize.yaml), [`corpus/unicenta-opos.modernize.yaml`](corpus/unicenta-opos.modernize.yaml).
 
 ## Pour les curieux
 
@@ -204,7 +240,9 @@ Configurations complètes : [`corpus/projectlibre.modernize.yaml`](corpus/projec
 
 ### Limites connues
 
+- Ce qui est migré et prouvé, c'est la **logique d'affaires**, appelée directement sous l'interface des deux côtés. Les parcours utilisateur (saisie, validation, affichage) ne sont pas encore rejoués sur les deux interfaces. Une recette de bout en bout, Swing contre React, est la prochaine étape de l'outil.
 - L'équivalence est prouvée sur les règles qui ont une référence. Les autres sont comptées dans le reste à faire, jamais dans le taux.
+- Les règles qui appellent un service distant sont isolées du réseau pendant la caractérisation, et comptées à part.
 - Le couplage n'est pas défait : les types métier de ProjectLibre tirent encore 347 classes d'interface dans le back-end (la liste est dans `extraction.md`).
 - L'API expose les règles telles qu'elles sont dans le code (une méthode = une règle), pas sous forme de services nommés d'après le métier.
 - Le front-end React est générique (règles, scénarios) et ne reproduit pas les écrans d'origine.
@@ -226,7 +264,7 @@ Décisions d'architecture : [docs/decisions.md](docs/decisions.md).
 
 ### Qualité de l'outil
 
-- `./gradlew check` : 203 tests ; la couverture minimale est imposée par le build (95 % des lignes, 90 % des branches).
+- `./gradlew check` : 206 tests ; la couverture minimale est imposée par le build (95 % des lignes, 90 % des branches).
 - **Idempotence** : chaque étape écrit ses sorties et un manifeste dans `runs/<application>/<NN-étape>/`. Elle n'est pas rejouée si ses entrées n'ont pas changé.
 - L'outil a été développé avec des agents Claude Code, pour 61,28 $ en équivalent API. Le détail est dans [scripts/dev-metrics/time.md](scripts/dev-metrics/time.md).
 
@@ -247,12 +285,13 @@ docs/          décisions d'architecture, fiches de phase, étude de cas
 | Application | Rôle | Licence |
 |---|---|---|
 | [ProjectLibre](https://www.projectlibre.com) 1.9.8 | cas principal : gestion de projet, ordonnancement | CPAL 1.0 |
+| [OpenRocket](https://openrocket.info) 24.12 | démonstration : simulation de fusées, calcul pur | GPL v3 |
 | [uniCenta oPOS](https://unicenta.com) 5.0 | cas secondaire : point de vente, formulaires et SQL | GPL v3 |
 
-`corpus/projectlibre` est un sous-module git. La procédure pour obtenir uniCenta est dans la [fiche de cadrage](docs/phase-0-cadrage.md).
+`corpus/projectlibre` et `corpus/openrocket` sont des sous-modules git. La procédure pour obtenir uniCenta est dans la [fiche de cadrage](docs/phase-0-cadrage.md).
 
 </details>
 
 ## Licence
 
-L'outil est sous licence Apache 2.0 ([LICENSE](LICENSE)). Le code généré pour une application conserve la licence et l'attribution de celle-ci ([NOTICE.md](NOTICE.md)) : ProjectLibre sous CPAL 1.0, uniCenta sous GPL v3.
+L'outil est sous licence Apache 2.0 ([LICENSE](LICENSE)). Le code généré pour une application conserve la licence et l'attribution de celle-ci ([NOTICE.md](NOTICE.md)) : ProjectLibre sous CPAL 1.0, OpenRocket et uniCenta sous GPL v3.
