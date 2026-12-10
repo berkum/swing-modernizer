@@ -14,7 +14,7 @@
 
 </div>
 
-> 💼 **Vous avez une application Swing à migrer ?** Nous mesurons ce que l'outil convertit sur votre code, puis nous finissons la migration avec vous. **[Écrivez-nous][contact]**, nous vous répondons avec une proposition de diagnostic.
+> 💼 **Services de consultation.** Vous voulez appliquer l'outil à votre application Swing ? Nous offrons des services payants pour l'implanter avec vous : diagnostic de votre code, finition de la conversion, accompagnement de vos équipes. **[Découvrez nos offres sur notre site][site]** ou **[écrivez-nous][contact]**, nous vous répondons avec une proposition de diagnostic.
 
 ---
 
@@ -161,7 +161,7 @@ Pour votre application, écrivez son fichier de configuration ([exemple ci-desso
 
 ## Finir la conversion
 
-**L'outil fait la partie mécanique. Nous pouvons faire le reste.**
+**L'outil fait la partie mécanique. Nous pouvons faire le reste.** L'outil est libre et gratuit ; l'aide à son implantation sur votre code est un service de consultation payant, présenté sur **[notre site][site]**.
 
 À la fin d'une exécution, vous connaissez votre taux de conversion et la liste exacte des règles restantes. Il reste en général trois types de travail, que l'outil chiffre précisément :
 
@@ -185,6 +185,7 @@ Pour votre application, écrivez son fichier de configuration ([exemple ci-desso
 
 Une question sur l'outil lui-même ? [Ouvrez une issue](https://github.com/berkum/swing-modernizer/issues/new) (publique).
 
+[site]: https://www.berkum-systems.workers.dev
 [contact]: mailto:berkumsystems@yahoo.ca?subject=Migration%20d%27une%20application%20Swing&body=Application%20et%20domaine%20%3A%20%0ATaille%20%28fichiers%20Java%2C%20environ%29%20%3A%20%0AVersion%20de%20Java%20%3A%20%0A%C3%89ch%C3%A9ance%20souhait%C3%A9e%20%3A%20%0A
 
 ---
